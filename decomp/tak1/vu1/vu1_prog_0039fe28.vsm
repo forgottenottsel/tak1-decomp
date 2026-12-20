@@ -1,0 +1,844 @@
+; OpenTak Clean-Room VU1 Microprogram: vu1_prog_0039fe28
+; Section: .vutext | Base VRAM: 0x0039fe28 | Slices: 4 | Total: 6480 bytes
+.vu
+
+; --- slice 12 @ 0x0039fe28 (vu_mem=0x0000, size=2048B) ---
+    NOP                                | LQ.y vf03, 0(vi00)
+    NOP                                | FCSET 0x03ffff
+    MAX.xyzw vf01, vf00, vf00          | IADDIU vi03, vi00, 1024
+    MAX.xyzw vf02, vf00, vf00          | MTIR vi02, vf03y
+L_0020:
+    NOP                                | NOP
+    NOP                                | NOP
+    NOP                                | NOP
+    NOP                                | NOP
+    NOP                                | NOP
+    NOP                                | NOP
+    NOP                                | XTOP vi01
+    NOP                                | XITOP vi05
+    NOP                                | LQ.xyzw vf03, 1(vi00)
+    NOP                                | LQ.x vf04, 0(vi01)
+    NOP                                | IADD vi05, vi01, vi05
+    NOP                                | IADDIU vi09, vi00, 27
+    NOP                                | MTIR vi06, vf03w
+    NOP                                | MTIR vi04, vf04x
+    NOP                                | IADD vi08, vi04, vi04
+    NOP                                | IADD vi08, vi08, vi04
+    NOP                                | ISUB vi05, vi05, vi08
+    NOP                                | ISUB vi05, vi05, vi06
+    NOP                                | MTIR vi06, vf03z
+    NOP                                | ISUB vi07, vi05, vi08
+    NOP                                | ISUB vi06, vi07, vi06
+    NOP                                | MTIR vi07, vf03y
+    NOP                                | ISUB vi10, vi06, vi08
+    NOP                                | ISUB vi07, vi10, vi07
+    NOP                                | MTIR vi10, vf03x
+    NOP                                | ISUB vi08, vi07, vi08
+    NOP                                | ISUB vi08, vi08, vi10
+    NOP                                | MTIR vi10, vf03x
+L_0100:
+    NOP                                | LQI.xyzw vf04, (vi09++)
+    NOP                                | ISUBIU vi10, vi10, 1
+    NOP                                | NOP
+    NOP                                | IBNE vi10, vi00, L_0100
+    NOP                                | SQI.xyzw vf04, (vi08++)
+    NOP                                | MTIR vi10, vf03y
+L_0130:
+    NOP                                | LQI.xyzw vf04, (vi09++)
+    NOP                                | ISUBIU vi10, vi10, 1
+    NOP                                | NOP
+    NOP                                | IBNE vi10, vi00, L_0130
+    NOP                                | SQI.xyzw vf04, (vi07++)
+    NOP                                | MTIR vi10, vf03z
+L_0160:
+    NOP                                | LQI.xyzw vf04, (vi09++)
+    NOP                                | ISUBIU vi10, vi10, 1
+    NOP                                | NOP
+    NOP                                | IBNE vi10, vi00, L_0160
+    NOP                                | SQI.xyzw vf04, (vi06++)
+    NOP                                | MTIR vi10, vf03w
+L_0190:
+    NOP                                | LQI.xyzw vf03, (vi09++)
+    NOP                                | ISUBIU vi10, vi10, 1
+    NOP                                | NOP
+    NOP                                | IBNE vi10, vi00, L_0190
+    NOP                                | SQI.xyzw vf03, (vi05++)
+    NOP                                | IADDIU vi09, vi00, 32767
+    NOP                                | IADDIU vi09, vi09, 1
+    NOP                                | IOR vi09, vi04, vi09
+    NOP                                | ISW.x vi04, -1(vi08)
+    NOP                                | ISW.x vi04, -1(vi07)
+    NOP                                | ISW.x vi04, -1(vi06)
+    NOP                                | ISW.x vi09, -1(vi05)
+    NOP                                | IADDIU vi09, vi01, 1
+    NOP                                | IADDIU vi10, vi00, 0
+L_0200:
+    NOP                                | LQ.xyzw vf03, 0(vi09)
+    NOP                                | LQ.xyzw vf08, 1(vi09)
+    NOP                                | LQ.xyz vf15, 2(vi09)
+    NOP                                | LQ.xyzw vf04, 3(vi00)
+    NOP                                | LQ.xyzw vf05, 4(vi00)
+    NOP                                | LQ.xyzw vf06, 5(vi00)
+    NOP                                | LQ.xyzw vf07, 6(vi00)
+    NOP                                | LQ.xy vf11, 11(vi00)
+    NOP                                | LQ.xy vf09, 12(vi00)
+    NOP                                | LQ.xy vf12, 14(vi00)
+    NOP                                | LQ.xy vf10, 13(vi00)
+    NOP                                | LQ.xy vf17, 15(vi00)
+    NOP                                | LQ.xy vf14, 16(vi00)
+    NOP                                | LQ.xy vf18, 18(vi00)
+    MULAw.xy ACC, vf12, vf00w          | LQ.xy vf13, 17(vi00)
+    MADDAw.xy ACC, vf11, vf03w         | LQ.xy vf11, 19(vi00)
+    MADDAx.xy ACC, vf09, vf08x         | LQ.xy vf09, 20(vi00)
+    MADDz.xy vf12, vf10, vf00z         | LQ.xy vf20, 22(vi00)
+    MULAw.xy ACC, vf18, vf00w          | LQ.xy vf10, 21(vi00)
+    MADDAy.xy ACC, vf17, vf08y         | LQ.xy vf19, 23(vi00)
+    MADDAz.xy ACC, vf14, vf08z         | LQ.xy vf18, 24(vi00)
+    MADDz.xy vf13, vf13, vf00z         | LQ.xy vf17, 25(vi00)
+    MULAw.xy ACC, vf20, vf00w          | LQ.xy vf20, 26(vi00)
+    MADDAw.xy ACC, vf11, vf08w         | LQ.xyzw vf08, 7(vi00)
+    MADDAx.xy ACC, vf09, vf15x         | LQ.xyzw vf09, 8(vi00)
+    MADDz.xy vf14, vf10, vf00z         | LQ.xyzw vf10, 9(vi00)
+    NOP                                | LQ.xyzw vf11, 10(vi00)
+    NOP                                | MR32.z vf12, vf00
+    NOP                                | MR32.z vf13, vf00
+    MULAw.xy ACC, vf20, vf00w          | IADDIU vi01, vi00, 3
+    MADDAy.xy ACC, vf19, vf15y         | IAND vi01, vi01, vi02
+    MADDAz.xy ACC, vf18, vf15z         | MR32.z vf14, vf00
+    MADDz.xy vf15, vf17, vf00z         | IBLEZ vi01, L_0450
+    MAX.xyzw vf16, vf03, vf03          | MR32.z vf15, vf00
+    NOP                                | ISUBIU vi01, vi01, 1
+    NOP                                | NOP
+    NOP                                | IBLEZ vi01, L_03f8
+    NOP                                | NOP
+    ADDAx.xyzw ACC, vf07, vf00x        | MTIR vi11, vf03x
+    MADDAx.xyzw ACC, vf04, vf03x       | IADDIU vi12, vi00, 1
+    MADDAy.xyzw ACC, vf05, vf03y       | IAND vi11, vi12, vi11
+    MADDz.xyzw vf18, vf06, vf03z       | IADDIU vi12, vi11, 32767
+    NOP                                | MFIR.w vf03, vi12
+    CLIPw.xyz vf18, vf18               | IADD vi10, vi10, vi10
+    NOP                                | NOP
+    NOP                                | NOP
+    NOP                                | IADDIU vi12, vi00, 7
+    NOP                                | FCAND vi01, 0x00003f
+    NOP                                | IOR vi10, vi10, vi01
+    NOP                                | IAND vi10, vi10, vi12
+    MAX.xyzw vf17, vf01, vf01          | IBNE vi11, vi00, L_03b0
+    MAX.xyzw vf01, vf02, vf02          | MOVE.xyzw vf02, vf18
+    NOP                                | IBGTZ vi10, L_0630
+    NOP                                | NOP
+L_03b0:
+    ADDAx.xyz ACC, vf11, vf00x         | DIV Q, vf00w, vf18w
+    MULq.xyz vf18, vf18, Q             | WAITQ
+    MULq.xyz vf17, vf12, Q             | NOP
+    MULq.xyz vf19, vf13, Q             | NOP
+    MULq.xyz vf20, vf14, Q             | NOP
+    MADDAx.xyz ACC, vf08, vf18x        | NOP
+    MADDAy.xyz ACC, vf09, vf18y        | NOP
+    MULq.xyz vf21, vf15, Q             | B L_04d0
+    MADDz.xyz vf22, vf10, vf18z        | NOP
+L_03f8:
+    ADDAx.xyzw ACC, vf07, vf00x        | MTIR vi01, vf03x
+    MADDAx.xyzw ACC, vf04, vf03x       | NOP
+    MADDAy.xyzw ACC, vf05, vf03y       | NOP
+    MADDz.xyzw vf22, vf06, vf03z       | NOP
+    NOP                                | DIV Q, vf00w, vf22w
+    NOP                                | WAITQ
+    MULq.xyz vf22, vf22, Q             | IADDIU vi11, vi00, 1
+    MULq.xyz vf17, vf12, Q             | IAND vi01, vi11, vi01
+    MULq.xyz vf19, vf13, Q             | IADDIU vi01, vi01, 32767
+    MULq.xyz vf20, vf14, Q             | B L_04d0
+    MULq.xyz vf21, vf15, Q             | MFIR.w vf03, vi01
+L_0450:
+    ADDAx.xyzw ACC, vf07, vf00x        | MTIR vi11, vf03x
+    MADDAx.xyzw ACC, vf04, vf03x       | IADDIU vi01, vi00, 1
+    MADDAy.xyzw ACC, vf05, vf03y       | NOP
+    MADDz.xyzw vf22, vf06, vf03z       | NOP
+    ADDAx.xyzw ACC, vf11, vf00x        | NOP
+    MADDAx.xyzw ACC, vf08, vf03x       | NOP
+    MADDAy.xyzw ACC, vf09, vf03y       | NOP
+    MADDz.xyzw vf10, vf10, vf03z       | DIV Q, vf00w, vf22w
+    CLIPw.xyz vf10, vf10               | NOP
+    NOP                                | NOP
+    NOP                                | WAITQ
+    MULq.xyz vf22, vf22, Q             | IAND vi11, vi01, vi11
+    MULq.xyz vf17, vf12, Q             | FCAND vi01, 0x03ffff
+    MULq.xyz vf19, vf13, Q             | IOR vi11, vi01, vi11
+    MULq.xyz vf20, vf14, Q             | IADDIU vi11, vi11, 32767
+    MULq.xyz vf21, vf15, Q             | MFIR.w vf03, vi11
+L_04d0:
+    NOP                                | SQ.xyzw vf16, 1(vi08)
+    NOP                                | SQ.xyzw vf16, 1(vi07)
+    NOP                                | SQ.xyzw vf16, 1(vi06)
+    FTOI4.xyz vf03, vf22               | SQ.xyzw vf16, 1(vi05)
+    NOP                                | SQ.xyz vf17, 0(vi08)
+    NOP                                | SQ.xyz vf19, 0(vi07)
+    NOP                                | SQ.xyz vf20, 0(vi06)
+    NOP                                | SQ.xyzw vf03, 2(vi08)
+    NOP                                | SQ.xyzw vf03, 2(vi07)
+    NOP                                | SQ.xyzw vf03, 2(vi06)
+    NOP                                | SQ.xyzw vf03, 2(vi05)
+    NOP                                | SQ.xyz vf21, 0(vi05)
+    NOP                                | IADDIU vi08, vi08, 3
+    NOP                                | ISUBIU vi04, vi04, 1
+    NOP                                | IADDIU vi07, vi07, 3
+    NOP                                | IADDIU vi06, vi06, 3
+    NOP                                | IADDIU vi05, vi05, 3
+    NOP                                | IBNE vi04, vi00, L_0200
+    NOP                                | IADDIU vi09, vi09, 3
+    NOP                                | XTOP vi01
+    NOP                                | LQ.x vf04, 0(vi01)
+    NOP                                | LQ.xyzw vf03, 1(vi00)
+    NOP                                | XITOP vi04
+    NOP                                | IADD vi04, vi01, vi04
+    NOP                                | MTIR vi01, vf04x
+    NOP                                | IADD vi05, vi01, vi01
+    NOP                                | IADD vi01, vi05, vi01
+    NOP                                | ISUB vi04, vi04, vi01
+    NOP                                | MTIR vi05, vf03w
+    NOP                                | ISUB vi04, vi04, vi05
+    NOP                                | ISUB vi04, vi04, vi01
+    NOP                                | MTIR vi05, vf03z
+    NOP                                | ISUB vi04, vi04, vi05
+    NOP                                | ISUB vi04, vi04, vi01
+    NOP                                | MTIR vi05, vf03y
+    NOP                                | ISUB vi04, vi04, vi05
+    NOP                                | ISUB vi01, vi04, vi01
+    NOP                                | MTIR vi04, vf03x
+    NOP                                | ISUB vi01, vi01, vi04
+    NOP                                | XGKICK vi01
+    NOP[E]                             | NOP
+    NOP                                | NOP
+    NOP                                | B L_0020
+    NOP                                | NOP
+L_0630:
+    NOP                                | MFIR.x vf03, vi04
+    NOP                                | MFIR.y vf03, vi09
+    NOP                                | MFIR.z vf03, vi10
+    NOP                                | MFIR.x vf04, vi08
+    NOP                                | IADDIU vi01, vi00, 821
+    NOP                                | MFIR.y vf04, vi07
+    NOP                                | MFIR.z vf04, vi06
+    NOP                                | MFIR.w vf04, vi05
+    NOP                                | SQD.xyz vf03, (--vi03)
+    NOP                                | IADDIU vi11, vi00, 255
+    NOP                                | MTIR vi05, vf16x
+    NOP                                | SQD.xyzw vf04, (--vi03)
+    NOP                                | SQD.xyzw vf18, (--vi03)
+    NOP                                | SQD.xyzw vf16, (--vi03)
+    NOP                                | SQD.xyz vf12, (--vi03)
+    NOP                                | SQD.xyz vf13, (--vi03)
+    NOP                                | SQD.xyz vf14, (--vi03)
+    NOP                                | SQD.xyz vf15, (--vi03)
+    NOP                                | SQD.xyzw vf17, (--vi03)
+    NOP                                | IAND vi05, vi05, vi11
+    NOP                                | MFIR.x vf16, vi05
+    NOP                                | MTIR vi05, vf16y
+    NOP                                | IAND vi05, vi05, vi11
+    NOP                                | MFIR.y vf16, vi05
+    NOP                                | MTIR vi05, vf16z
+    NOP                                | IAND vi05, vi05, vi11
+    NOP                                | MFIR.z vf16, vi05
+    NOP                                | MTIR vi05, vf16w
+    NOP                                | IAND vi11, vi05, vi11
+    NOP                                | MFIR.w vf16, vi11
+    NOP                                | SQD.xyzw vf01, (--vi03)
+    NOP                                | SQD.xyzw vf02, (--vi03)
+    NOP                                | SQ.xyzw vf02, 0(vi01)
+    ITOF0.xyzw vf02, vf16              | LQ.xyzw vf03, -3(vi09)
+    MAX.xyzw vf02, vf03, vf03          | SQ.xyzw vf02, 1(vi01)
+    NOP                                | IADDIU vi11, vi00, 629
+    NOP                                | SQ.xyzw vf17, 12(vi01)
+    NOP                                | IADDIU vi05, vi00, 255
+    NOP                                | MTIR vi06, vf02x
+    NOP                                | IAND vi06, vi06, vi05
+    NOP                                | MFIR.x vf02, vi06
+    NOP                                | MTIR vi06, vf02y
+    NOP                                | IAND vi06, vi06, vi05
+    NOP                                | MFIR.y vf02, vi06
+    NOP                                | MTIR vi06, vf02z
+    NOP                                | IAND vi06, vi06, vi05
+    NOP                                | MFIR.z vf02, vi06
+    NOP                                | MTIR vi06, vf02w
+    NOP                                | IAND vi05, vi06, vi05
+    NOP                                | MFIR.w vf02, vi05
+    NOP                                | SQ.xyzw vf01, 6(vi01)
+    NOP                                | SQ.xy vf12, 2(vi01)
+    NOP                                | SQ.xy vf13, 3(vi01)
+    ITOF0.xyzw vf02, vf02              | SQ.xy vf14, 4(vi01)
+    NOP                                | SQ.xy vf15, 5(vi01)
+    NOP                                | LQ.xyzw vf04, -2(vi09)
+    NOP                                | LQ.xyz vf05, -1(vi09)
+    NOP                                | SQ.xyzw vf02, 7(vi01)
+; --- slice 13 @ 0x003a0630 (vu_mem=0x0800, size=2048B) ---
+    NOP                                | LQ.xy vf06, 14(vi00)
+    NOP                                | LQ.xy vf02, 11(vi00)
+    NOP                                | LQ.xy vf01, 12(vi00)
+    NOP                                | LQ.xy vf03, 13(vi00)
+    MULAw.xy ACC, vf06, vf00w          | NOP
+    MADDAw.xy ACC, vf02, vf03w         | NOP
+    MADDAx.xy ACC, vf01, vf04x         | NOP
+    MADDz.xy vf03, vf03, vf00z         | NOP
+    NOP                                | SQ.xy vf03, 8(vi01)
+    NOP                                | LQ.xy vf06, 18(vi00)
+    NOP                                | LQ.xy vf03, 15(vi00)
+    NOP                                | LQ.xy vf02, 16(vi00)
+    NOP                                | LQ.xy vf01, 17(vi00)
+    MULAw.xy ACC, vf06, vf00w          | NOP
+    MADDAy.xy ACC, vf03, vf04y         | NOP
+    MADDAz.xy ACC, vf02, vf04z         | NOP
+    MADDz.xy vf04, vf01, vf00z         | NOP
+    NOP                                | SQ.xy vf04, 9(vi01)
+    NOP                                | LQ.xy vf03, 22(vi00)
+    NOP                                | LQ.xy vf02, 19(vi00)
+    NOP                                | LQ.xy vf01, 20(vi00)
+    NOP                                | LQ.xy vf04, 21(vi00)
+    MULAw.xy ACC, vf03, vf00w          | NOP
+    MADDAw.xy ACC, vf02, vf04w         | NOP
+    MADDAx.xy ACC, vf01, vf05x         | NOP
+    MADDz.xy vf04, vf04, vf00z         | NOP
+    NOP                                | SQ.xy vf04, 10(vi01)
+    NOP                                | LQ.xy vf04, 26(vi00)
+    NOP                                | LQ.xy vf03, 23(vi00)
+    NOP                                | LQ.xy vf02, 24(vi00)
+    NOP                                | LQ.xy vf01, 25(vi00)
+    MULAw.xy ACC, vf04, vf00w          | NOP
+    MADDAy.xy ACC, vf03, vf05y         | NOP
+    MADDAz.xy ACC, vf02, vf05z         | NOP
+    MADDz.xy vf05, vf01, vf00z         | NOP
+    NOP                                | SQ.xy vf05, 11(vi01)
+    NOP                                | LQ.xyzw vf01, -6(vi09)
+    MAX.xyzw vf04, vf01, vf01          | LQ.xyzw vf02, -5(vi09)
+    NOP                                | LQ.xyz vf03, -4(vi09)
+    NOP                                | IADDIU vi09, vi00, 255
+    NOP                                | MTIR vi06, vf04x
+    NOP                                | MTIR vi05, vf04y
+    NOP                                | MTIR vi04, vf04z
+    NOP                                | IAND vi06, vi06, vi09
+    NOP                                | IAND vi05, vi05, vi09
+    NOP                                | IAND vi04, vi04, vi09
+    NOP                                | MFIR.x vf04, vi06
+    NOP                                | MTIR vi06, vf04w
+    NOP                                | IAND vi09, vi06, vi09
+    NOP                                | MFIR.y vf04, vi05
+    NOP                                | MFIR.z vf04, vi04
+    NOP                                | MFIR.w vf04, vi09
+    ITOF0.xyzw vf04, vf04              | NOP
+    NOP                                | SQ.xyzw vf04, 13(vi01)
+    NOP                                | LQ.xy vf06, 14(vi00)
+    NOP                                | LQ.xy vf05, 11(vi00)
+    NOP                                | LQ.xy vf04, 12(vi00)
+    NOP                                | LQ.xy vf01, 13(vi00)
+    MULAw.xy ACC, vf06, vf00w          | NOP
+    MADDAw.xy ACC, vf05, vf01w         | NOP
+    MADDAx.xy ACC, vf04, vf02x         | NOP
+    MADDz.xy vf01, vf01, vf00z         | NOP
+    NOP                                | SQ.xy vf01, 14(vi01)
+    NOP                                | LQ.xy vf06, 18(vi00)
+    NOP                                | LQ.xy vf05, 15(vi00)
+    NOP                                | LQ.xy vf04, 16(vi00)
+    NOP                                | LQ.xy vf01, 17(vi00)
+    MULAw.xy ACC, vf06, vf00w          | NOP
+    MADDAy.xy ACC, vf05, vf02y         | NOP
+    MADDAz.xy ACC, vf04, vf02z         | NOP
+    MADDz.xy vf02, vf01, vf00z         | NOP
+    NOP                                | SQ.xy vf02, 15(vi01)
+    NOP                                | LQ.xy vf05, 22(vi00)
+    NOP                                | LQ.xy vf04, 19(vi00)
+    NOP                                | LQ.xy vf01, 20(vi00)
+    NOP                                | LQ.xy vf02, 21(vi00)
+    MULAw.xy ACC, vf05, vf00w          | NOP
+    MADDAw.xy ACC, vf04, vf02w         | NOP
+    MADDAx.xy ACC, vf01, vf03x         | NOP
+    MADDz.xy vf02, vf02, vf00z         | NOP
+    NOP                                | SQ.xy vf02, 16(vi01)
+    NOP                                | LQ.xy vf05, 26(vi00)
+    NOP                                | LQ.xy vf04, 23(vi00)
+    NOP                                | LQ.xy vf02, 24(vi00)
+    NOP                                | LQ.xy vf01, 25(vi00)
+    MULAw.xy ACC, vf05, vf00w          | NOP
+    MADDAy.xy ACC, vf04, vf03y         | NOP
+    MADDAz.xy ACC, vf02, vf03z         | NOP
+    MADDz.xy vf03, vf01, vf00z         | NOP
+    NOP                                | SQ.xy vf03, 17(vi01)
+    NOP                                | LQ.xyzw vf06, 0(vi01)
+    NOP                                | LQ.xyzw vf09, 1(vi01)
+    NOP                                | LQ.xyzw vf08, 2(vi01)
+    NOP                                | LQ.xyzw vf07, 3(vi01)
+    NOP                                | LQ.xyzw vf05, 4(vi01)
+    NOP                                | SQ.xyzw vf06, 18(vi01)
+    NOP                                | LQ.xyzw vf06, 5(vi01)
+    NOP                                | SQ.xyzw vf09, 19(vi01)
+    NOP                                | SQ.xyzw vf08, 20(vi01)
+    NOP                                | IADDIU vi05, vi01, 0
+    NOP                                | SQ.xyzw vf07, 21(vi01)
+    NOP                                | MFIR.x vf07, vi01
+    NOP                                | MFIR.y vf07, vi11
+    NOP                                | SQ.xyzw vf05, 22(vi01)
+    NOP                                | SQ.xyzw vf06, 23(vi01)
+    NOP                                | IADDIU vi04, vi00, 3
+    NOP                                | IADDIU vi06, vi11, 0
+    NOP                                | SQD.xy vf07, (--vi03)
+    NOP                                | LQI.xyzw vf05, (vi05++)
+    NOP                                | LQI.xyzw vf06, (vi05++)
+    NOP                                | LQI.xyzw vf07, (vi05++)
+    NOP                                | LQI.xyzw vf08, (vi05++)
+    NOP                                | LQI.xyzw vf09, (vi05++)
+    MINIx.x vf01, vf00, vf00x          | IADDIU vi07, vi00, 2048
+    MINIx.x vf02, vf00, vf00x          | IADDIU vi08, vi00, 32
+    MAXw.x vf03, vf00, vf00w           | IADDIU vi09, vi00, 0
+    SUBw.x vf04, vf00, vf00w           | LQI.xyzw vf10, (vi05++)
+L_0ba8:
+    NOP                                | ISUBIU vi04, vi04, 1
+    NOP                                | BAL vi10, L_1628
+    NOP                                | NOP
+    NOP                                | IBGTZ vi04, L_0ba8
+    NOP                                | NOP
+    NOP                                | LQI.xy vf01, (vi03++)
+    NOP                                | IADDIU vi04, vi09, 0
+    NOP                                | ISUBIU vi09, vi04, 2
+    NOP                                | MTIR vi01, vf01x
+    NOP                                | IBLEZ vi09, L_1558
+    NOP                                | MTIR vi10, vf01y
+    NOP                                | LQ.xyzw vf08, 0(vi10)
+    NOP                                | LQ.xyzw vf09, 1(vi10)
+    NOP                                | LQ.xyzw vf07, 2(vi10)
+    NOP                                | LQ.xyzw vf06, 3(vi10)
+    NOP                                | LQ.xyzw vf05, 4(vi10)
+    NOP                                | SQ.xyzw vf08, 0(vi06)
+    NOP                                | LQ.xyzw vf08, 5(vi10)
+    NOP                                | SQ.xyzw vf09, 1(vi06)
+    NOP                                | IADDIU vi05, vi10, 0
+    NOP                                | MFIR.x vf09, vi10
+    NOP                                | MFIR.y vf09, vi01
+    NOP                                | SQ.xyzw vf07, 2(vi06)
+    NOP                                | SQ.xyzw vf06, 3(vi06)
+    NOP                                | SQ.xyzw vf05, 4(vi06)
+    NOP                                | SQ.xyzw vf08, 5(vi06)
+    NOP                                | IADDIU vi06, vi01, 0
+    NOP                                | SQD.xy vf09, (--vi03)
+    NOP                                | LQI.xyzw vf05, (vi05++)
+    NOP                                | LQI.xyzw vf06, (vi05++)
+    NOP                                | LQI.xyzw vf07, (vi05++)
+    NOP                                | LQI.xyzw vf08, (vi05++)
+    NOP                                | LQI.xyzw vf09, (vi05++)
+    MINIx.x vf01, vf00, vf00x          | IADDIU vi07, vi00, 1024
+    MINIx.x vf02, vf00, vf00x          | IADDIU vi08, vi00, 16
+    MAXw.x vf03, vf00, vf00w           | IADDIU vi09, vi00, 0
+    MAXw.x vf04, vf00, vf00w           | LQI.xyzw vf10, (vi05++)
+L_0cd0:
+    NOP                                | ISUBIU vi04, vi04, 1
+    NOP                                | BAL vi10, L_1628
+    NOP                                | NOP
+    NOP                                | IBGTZ vi04, L_0cd0
+    NOP                                | NOP
+    NOP                                | LQI.xy vf01, (vi03++)
+    NOP                                | IADDIU vi04, vi09, 0
+    NOP                                | ISUBIU vi09, vi04, 2
+    NOP                                | MTIR vi01, vf01x
+    NOP                                | IBLEZ vi09, L_1558
+    NOP                                | MTIR vi10, vf01y
+    NOP                                | LQ.xyzw vf08, 0(vi10)
+    NOP                                | LQ.xyzw vf09, 1(vi10)
+    NOP                                | LQ.xyzw vf07, 2(vi10)
+    NOP                                | LQ.xyzw vf06, 3(vi10)
+    NOP                                | LQ.xyzw vf05, 4(vi10)
+    NOP                                | SQ.xyzw vf08, 0(vi06)
+    NOP                                | LQ.xyzw vf08, 5(vi10)
+    NOP                                | SQ.xyzw vf09, 1(vi06)
+    NOP                                | IADDIU vi05, vi10, 0
+    NOP                                | MFIR.x vf09, vi10
+    NOP                                | MFIR.y vf09, vi01
+    NOP                                | SQ.xyzw vf07, 2(vi06)
+    NOP                                | SQ.xyzw vf06, 3(vi06)
+    NOP                                | SQ.xyzw vf05, 4(vi06)
+    NOP                                | SQ.xyzw vf08, 5(vi06)
+    NOP                                | IADDIU vi06, vi01, 0
+    NOP                                | SQD.xy vf09, (--vi03)
+    NOP                                | LQI.xyzw vf05, (vi05++)
+    NOP                                | LQI.xyzw vf06, (vi05++)
+    NOP                                | LQI.xyzw vf07, (vi05++)
+    NOP                                | LQI.xyzw vf08, (vi05++)
+    NOP                                | LQI.xyzw vf09, (vi05++)
+    MAXw.x vf01, vf00, vf00w           | IADDIU vi07, vi00, 128
+    MINIx.x vf02, vf00, vf00x          | IADDIU vi08, vi00, 2
+    MINIx.x vf03, vf00, vf00x          | IADDIU vi09, vi00, 0
+    SUBw.x vf04, vf00, vf00w           | LQI.xyzw vf10, (vi05++)
+L_0df8:
+    NOP                                | ISUBIU vi04, vi04, 1
+    NOP                                | BAL vi10, L_1628
+    NOP                                | NOP
+    NOP                                | IBGTZ vi04, L_0df8
+    NOP                                | NOP
+    NOP                                | LQI.xy vf01, (vi03++)
+    NOP                                | IADDIU vi04, vi09, 0
+    NOP                                | ISUBIU vi09, vi04, 2
+    NOP                                | MTIR vi01, vf01x
+    NOP                                | IBLEZ vi09, L_1558
+    NOP                                | MTIR vi10, vf01y
+    NOP                                | LQ.xyzw vf08, 0(vi10)
+    NOP                                | LQ.xyzw vf09, 1(vi10)
+    NOP                                | LQ.xyzw vf07, 2(vi10)
+    NOP                                | LQ.xyzw vf06, 3(vi10)
+    NOP                                | LQ.xyzw vf05, 4(vi10)
+    NOP                                | SQ.xyzw vf08, 0(vi06)
+    NOP                                | LQ.xyzw vf08, 5(vi10)
+    NOP                                | SQ.xyzw vf09, 1(vi06)
+    NOP                                | IADDIU vi05, vi10, 0
+    NOP                                | MFIR.x vf09, vi10
+    NOP                                | MFIR.y vf09, vi01
+    NOP                                | SQ.xyzw vf07, 2(vi06)
+    NOP                                | SQ.xyzw vf06, 3(vi06)
+    NOP                                | SQ.xyzw vf05, 4(vi06)
+    NOP                                | SQ.xyzw vf08, 5(vi06)
+    NOP                                | IADDIU vi06, vi01, 0
+    NOP                                | SQD.xy vf09, (--vi03)
+    NOP                                | LQI.xyzw vf05, (vi05++)
+    NOP                                | LQI.xyzw vf06, (vi05++)
+    NOP                                | LQI.xyzw vf07, (vi05++)
+    NOP                                | LQI.xyzw vf08, (vi05++)
+    NOP                                | LQI.xyzw vf09, (vi05++)
+    MAXw.x vf01, vf00, vf00w           | IADDIU vi07, vi00, 64
+    MINIx.x vf02, vf00, vf00x          | IADDIU vi08, vi00, 1
+    MINIx.x vf03, vf00, vf00x          | IADDIU vi09, vi00, 0
+    MAXw.x vf04, vf00, vf00w           | LQI.xyzw vf10, (vi05++)
+L_0f20:
+    NOP                                | ISUBIU vi04, vi04, 1
+    NOP                                | BAL vi10, L_1628
+    NOP                                | NOP
+    NOP                                | IBGTZ vi04, L_0f20
+    NOP                                | NOP
+    NOP                                | LQI.xy vf01, (vi03++)
+    NOP                                | IADDIU vi04, vi09, 0
+    NOP                                | ISUBIU vi09, vi04, 2
+    NOP                                | MTIR vi01, vf01x
+    NOP                                | IBLEZ vi09, L_1558
+    NOP                                | MTIR vi10, vf01y
+    NOP                                | LQ.xyzw vf08, 0(vi10)
+    NOP                                | LQ.xyzw vf09, 1(vi10)
+    NOP                                | LQ.xyzw vf07, 2(vi10)
+    NOP                                | LQ.xyzw vf06, 3(vi10)
+    NOP                                | LQ.xyzw vf05, 4(vi10)
+    NOP                                | SQ.xyzw vf08, 0(vi06)
+    NOP                                | LQ.xyzw vf08, 5(vi10)
+    NOP                                | SQ.xyzw vf09, 1(vi06)
+    NOP                                | IADDIU vi05, vi10, 0
+    NOP                                | MFIR.x vf09, vi10
+    NOP                                | MFIR.y vf09, vi01
+    NOP                                | SQ.xyzw vf07, 2(vi06)
+    NOP                                | SQ.xyzw vf06, 3(vi06)
+    NOP                                | SQ.xyzw vf05, 4(vi06)
+    NOP                                | SQ.xyzw vf08, 5(vi06)
+    NOP                                | IADDIU vi06, vi01, 0
+    NOP                                | SQD.xy vf09, (--vi03)
+; --- slice 14 @ 0x003a0e38 (vu_mem=0x1000, size=2048B) ---
+    NOP                                | LQI.xyzw vf05, (vi05++)
+    NOP                                | LQI.xyzw vf06, (vi05++)
+    NOP                                | LQI.xyzw vf07, (vi05++)
+    NOP                                | LQI.xyzw vf08, (vi05++)
+    NOP                                | LQI.xyzw vf09, (vi05++)
+    MINIx.x vf01, vf00, vf00x          | IADDIU vi07, vi00, 512
+    MAXw.x vf02, vf00, vf00w           | IADDIU vi08, vi00, 8
+    MINIx.x vf03, vf00, vf00x          | IADDIU vi09, vi00, 0
+    SUBw.x vf04, vf00, vf00w           | LQI.xyzw vf10, (vi05++)
+L_1048:
+    NOP                                | ISUBIU vi04, vi04, 1
+    NOP                                | BAL vi10, L_1628
+    NOP                                | NOP
+    NOP                                | IBGTZ vi04, L_1048
+    NOP                                | NOP
+    NOP                                | LQI.xy vf01, (vi03++)
+    NOP                                | IADDIU vi04, vi09, 0
+    NOP                                | ISUBIU vi09, vi04, 2
+    NOP                                | MTIR vi01, vf01x
+    NOP                                | IBLEZ vi09, L_1558
+    NOP                                | MTIR vi10, vf01y
+    NOP                                | LQ.xyzw vf08, 0(vi10)
+    NOP                                | LQ.xyzw vf09, 1(vi10)
+    NOP                                | LQ.xyzw vf07, 2(vi10)
+    NOP                                | LQ.xyzw vf06, 3(vi10)
+    NOP                                | LQ.xyzw vf05, 4(vi10)
+    NOP                                | SQ.xyzw vf08, 0(vi06)
+    NOP                                | LQ.xyzw vf08, 5(vi10)
+    NOP                                | SQ.xyzw vf09, 1(vi06)
+    NOP                                | IADDIU vi05, vi10, 0
+    NOP                                | MFIR.x vf09, vi10
+    NOP                                | MFIR.y vf09, vi01
+    NOP                                | SQ.xyzw vf07, 2(vi06)
+    NOP                                | SQ.xyzw vf06, 3(vi06)
+    NOP                                | SQ.xyzw vf05, 4(vi06)
+    NOP                                | SQ.xyzw vf08, 5(vi06)
+    NOP                                | IADDIU vi06, vi01, 0
+    NOP                                | SQD.xy vf09, (--vi03)
+    NOP                                | LQI.xyzw vf05, (vi05++)
+    NOP                                | LQI.xyzw vf06, (vi05++)
+    NOP                                | LQI.xyzw vf07, (vi05++)
+    NOP                                | LQI.xyzw vf08, (vi05++)
+    NOP                                | LQI.xyzw vf09, (vi05++)
+    MINIx.x vf01, vf00, vf00x          | IADDIU vi07, vi00, 256
+    MAXw.x vf02, vf00, vf00w           | IADDIU vi08, vi00, 4
+    MINIx.x vf03, vf00, vf00x          | IADDIU vi09, vi00, 0
+    MAXw.x vf04, vf00, vf00w           | LQI.xyzw vf10, (vi05++)
+L_1170:
+    NOP                                | ISUBIU vi04, vi04, 1
+    NOP                                | BAL vi10, L_1628
+    NOP                                | NOP
+    NOP                                | IBGTZ vi04, L_1170
+    NOP                                | NOP
+    NOP                                | LQI.xy vf01, (vi03++)
+    NOP                                | IADDIU vi01, vi09, 0
+    NOP                                | ISUBIU vi09, vi01, 2
+    NOP                                | MTIR vi04, vf01x
+    NOP                                | IBLEZ vi09, L_1558
+    NOP                                | MTIR vi05, vf01y
+    NOP                                | IADDIU vi06, vi00, 32767
+    NOP                                | IADDIU vi08, vi00, 1
+    MAX.zw vf02, vf00, vf00            | LOI 0x10000000  ; 2.524354896707238e-29
+    MAXi.y vf02, vf00, I               | IADDIU vi07, vi00, 93
+    NOP                                | MFIR.x vf02, vi08
+    NOP                                | IADDIU vi06, vi06, 1
+    NOP                                | ISW.x vi07, 1(vi04)
+    NOP                                | LQ.xyzw vf01, 1(vi00)
+    NOP                                | SQ.xyzw vf02, 0(vi04)
+    NOP                                | LQ.xyzw vf02, 2(vi00)
+    NOP                                | LQ.xyz vf03, 7(vi00)
+    NOP                                | LQ.xyz vf04, 8(vi00)
+    NOP                                | LQ.xyz vf05, 9(vi00)
+    NOP                                | LQ.xyz vf06, 10(vi00)
+    NOP                                | IADDIU vi07, vi00, 27
+    NOP                                | IADDIU vi08, vi00, 0
+    NOP                                | IADDIU vi09, vi00, 4
+L_1250:
+    NOP                                | IADDIU vi10, vi04, 2
+    NOP                                | MTIR vi11, vf01x
+    NOP                                | MR32.xyz vf01, vf01
+    NOP                                | MR32.w vf01, vf02
+    NOP                                | MR32.xyz vf02, vf02
+L_1278:
+    NOP                                | LQI.xyzw vf07, (vi07++)
+    NOP                                | ISUBIU vi11, vi11, 1
+    NOP                                | NOP
+    NOP                                | IBNE vi11, vi00, L_1278
+    NOP                                | SQI.xyzw vf07, (vi10++)
+    NOP                                | ILW.x vi12, 2(vi04)
+    NOP                                | ISUBIU vi11, vi10, 1
+    NOP                                | IADDIU vi10, vi06, 1
+    NOP                                | LQ.yzw vf07, 0(vi11)
+    NOP                                | MFIR.x vf07, vi10
+    NOP                                | IADD vi10, vi12, vi06
+    NOP                                | IADDIU vi12, vi11, 4
+    NOP                                | ISW.x vi10, 2(vi04)
+    NOP                                | SQ.xyzw vf07, 0(vi11)
+    NOP                                | SQ.xyzw vf07, 0(vi12)
+    NOP                                | NOP
+    NOP                                | NOP
+    NOP                                | NOP
+    NOP                                | IADDIU vi10, vi05, 0
+    NOP                                | LQ.xyzw vf07, 0(vi10)
+    MINIx.w vf07, vf00, vf00x          | DIV Q, vf00w, vf07w
+    NOP                                | WAITQ
+    MULq.xyz vf07, vf07, Q             | IADDIU vi13, vi10, 2
+    NOP                                | IADD vi13, vi13, vi08
+    ADDAx.xyz ACC, vf06, vf00x         | LQ.xyzw vf09, 1(vi10)
+    MADDAx.xyz ACC, vf03, vf07x        | MR32.z vf08, vf00
+    MADDAy.xyz ACC, vf04, vf07y        | LQ.xy vf08, 0(vi13)
+    MADDz.xyz vf07, vf05, vf07z        | XGKICK vi04
+    FTOI0.xyzw vf09, vf09              | NOP
+    MULq.xyz vf08, vf08, Q             | NOP
+    FTOI4.xyz vf07, vf07               | NOP
+    NOP                                | SQ.xyzw vf09, 2(vi11)
+    NOP                                | SQ.xyz vf08, 1(vi11)
+    NOP                                | SQ.xyzw vf07, 3(vi11)
+    NOP                                | NOP
+    NOP                                | NOP
+    NOP                                | NOP
+    NOP                                | IADDIU vi14, vi10, 6
+    NOP                                | LQ.xyzw vf07, 0(vi14)
+    MINIx.w vf07, vf00, vf00x          | DIV Q, vf00w, vf07w
+    NOP                                | LQ.xyzw vf08, 1(vi14)
+    NOP                                | WAITQ
+    MULq.xyz vf07, vf07, Q             | XGKICK vi11
+    FTOI0.xyzw vf09, vf08              | NOP
+    ADDAx.xyz ACC, vf06, vf00x         | IADDIU vi15, vi13, 6
+    MADDAx.xyz ACC, vf03, vf07x        | MR32.z vf08, vf00
+    MADDAy.xyz ACC, vf04, vf07y        | LQ.xy vf08, 0(vi15)
+    MADDz.xyz vf07, vf05, vf07z        | SQ.xyzw vf09, 2(vi12)
+    MULq.xyz vf08, vf08, Q             | NOP
+    FTOI4.xyz vf07, vf07               | NOP
+    NOP                                | SQ.xyz vf08, 1(vi12)
+    NOP                                | SQ.xyzw vf07, 3(vi12)
+    NOP                                | NOP
+    NOP                                | NOP
+    NOP                                | NOP
+    NOP                                | XGKICK vi12
+    NOP                                | ISUBIU vi10, vi01, 2
+L_1440:
+    ADDAx.xyz ACC, vf06, vf00x         | LQ.xyzw vf07, 6(vi14)
+    MINIx.w vf07, vf00, vf00x          | DIV Q, vf00w, vf07w
+    NOP                                | LQ.xyzw vf08, 7(vi14)
+    NOP                                | WAITQ
+    MULq.xyz vf07, vf07, Q             | IADDIU vi15, vi15, 6
+    FTOI0.xyzw vf09, vf08              | NOP
+    MADDAx.xyz ACC, vf03, vf07x        | MR32.z vf08, vf00
+    MADDAy.xyz ACC, vf04, vf07y        | LQ.xy vf08, 0(vi15)
+    MADDz.xyz vf07, vf05, vf07z        | SQ.xyzw vf09, 2(vi11)
+    MULq.xyz vf08, vf08, Q             | NOP
+    FTOI4.xyz vf07, vf07               | IADDIU vi14, vi14, 6
+    NOP                                | SQ.xyz vf08, 1(vi11)
+    NOP                                | SQ.xyzw vf07, 3(vi11)
+    NOP                                | NOP
+    NOP                                | NOP
+    NOP                                | NOP
+    NOP                                | IADD vi13, vi00, vi12
+    NOP                                | ISUBIU vi10, vi10, 1
+    NOP                                | XGKICK vi11
+    NOP                                | IADD vi12, vi00, vi11
+    NOP                                | IBGTZ vi10, L_1440
+    NOP                                | IADD vi11, vi00, vi13
+    NOP                                | IADDIU vi08, vi08, 1
+    NOP                                | NOP
+    NOP                                | IBNE vi08, vi09, L_1250
+    NOP                                | NOP
+    NOP                                | IADDIU vi01, vi00, 92
+    NOP                                | IADDIU vi06, vi06, 1
+    NOP                                | ISW.x vi01, 1(vi04)
+    NOP                                | ISW.x vi06, 0(vi04)
+    NOP                                | NOP
+    NOP                                | NOP
+    NOP                                | NOP
+    NOP                                | XGKICK vi04
+    NOP                                | XGKICK vi00
+L_1558:
+    NOP                                | LQI.xyzw vf02, (vi03++)
+    NOP                                | LQI.xyzw vf01, (vi03++)
+    NOP                                | LQI.xyzw vf00, (vi03++)
+    NOP                                | LQI.xyz vf15, (vi03++)
+    NOP                                | LQI.xyz vf14, (vi03++)
+    NOP                                | LQI.xyz vf13, (vi03++)
+    NOP                                | LQI.xyz vf12, (vi03++)
+    NOP                                | LQI.xyzw vf16, (vi03++)
+    NOP                                | LQI.xyzw vf18, (vi03++)
+    NOP                                | LQI.xyzw vf10, (vi03++)
+    NOP                                | LQI.xyz vf03, (vi03++)
+    NOP                                | LQ.xyz vf08, 7(vi00)
+    NOP                                | LQ.xyz vf09, 8(vi00)
+    NOP                                | MTIR vi08, vf10x
+    NOP                                | MTIR vi07, vf10y
+    NOP                                | MTIR vi06, vf10z
+    NOP                                | MTIR vi05, vf10w
+    NOP                                | LQ.xyz vf10, 9(vi00)
+    NOP                                | IADDIU vi04, vi00, 32767
+    NOP                                | IADDIU vi01, vi04, 1
+    NOP                                | LQ.xyz vf11, 10(vi00)
+    NOP                                | MTIR vi04, vf03x
+    NOP                                | MTIR vi09, vf03y
+    NOP                                | MTIR vi10, vf03z
+    NOP                                | B L_03b0
+    NOP                                | MFIR.w vf03, vi01
+L_1628:
+    MAX.xyzw vf11, vf05, vf05          | LQI.xyzw vf05, (vi05++)
+    CLIPw.xyz vf11, vf11               | NOP
+    CLIPw.xyz vf05, vf05               | MOVE.xyzw vf12, vf06
+    NOP                                | LQI.xyzw vf06, (vi05++)
+    MAX.xyzw vf13, vf07, vf07          | LQI.xyzw vf07, (vi05++)
+    MAX.xyzw vf14, vf08, vf08          | LQI.xyzw vf08, (vi05++)
+    NOP                                | FCGET vi01
+    NOP                                | IAND vi11, vi01, vi07
+    MAX.xyzw vf15, vf09, vf09          | LQI.xyzw vf09, (vi05++)
+    NOP                                | IBEQ vi11, vi00, L_17d0
+    MAX.xyzw vf16, vf10, vf10          | LQI.xyzw vf10, (vi05++)
+    NOP                                | IAND vi01, vi01, vi08
+    NOP                                | NOP
+    NOP                                | IBEQ vi01, vi00, L_16b0
+    NOP                                | NOP
+    NOP                                | B L_1938
+    NOP                                | NOP
+L_16b0:
+    MULx.w vf19, vf11, vf04x           | NOP
+    MULx.w vf20, vf05, vf04x           | NOP
+    SUBw.xyz vf22, vf11, vf19w         | NOP
+    SUBw.xyz vf21, vf05, vf20w         | NOP
+    MULAx.x ACC, vf01, vf22x           | NOP
+    MADDAy.x ACC, vf02, vf22y          | NOP
+    MADDz.x vf23, vf03, vf22z          | NOP
+    MULAx.x ACC, vf01, vf21x           | NOP
+    MADDAy.x ACC, vf02, vf21y          | NOP
+    MADDz.x vf24, vf03, vf21z          | NOP
+    SUB.x vf24, vf24, vf23             | NOP
+    SUB.xyzw vf18, vf05, vf11          | DIV Q, vf23x, vf24x
+    ADDq.x vf24, vf00, Q               | WAITQ
+    SUB.xyzw vf17, vf06, vf12          | NOP
+    SUB.xyzw vf20, vf07, vf13          | NOP
+    ABS.x vf23, vf24                   | NOP
+    SUB.xyzw vf19, vf08, vf14          | NOP
+    SUB.xyzw vf22, vf09, vf15          | NOP
+    SUB.xyzw vf21, vf10, vf16          | NOP
+    MULx.xyzw vf25, vf18, vf23x        | NOP
+    MULx.xyzw vf24, vf17, vf23x        | NOP
+    MULx.xyzw vf20, vf20, vf23x        | NOP
+    MULx.xyzw vf18, vf19, vf23x        | NOP
+    MULx.xyzw vf17, vf22, vf23x        | NOP
+    ADD.xyzw vf19, vf25, vf11          | NOP
+    MULx.xyzw vf11, vf21, vf23x        | NOP
+    ADD.xyzw vf12, vf24, vf12          | NOP
+    ADD.xyzw vf13, vf20, vf13          | NOP
+    ADD.xyzw vf14, vf18, vf14          | IADDIU vi09, vi09, 1
+    ADD.xyzw vf15, vf17, vf15          | SQI.xyzw vf19, (vi06++)
+    NOP                                | SQI.xyzw vf12, (vi06++)
+    ADD.xyzw vf16, vf11, vf16          | SQI.xyzw vf13, (vi06++)
+    NOP                                | SQI.xyzw vf14, (vi06++)
+    NOP                                | SQI.xyzw vf15, (vi06++)
+    NOP                                | B L_1938
+    NOP                                | SQI.xyzw vf16, (vi06++)
+L_17d0:
+    NOP                                | SQI.xyzw vf11, (vi06++)
+    NOP                                | IAND vi01, vi01, vi08
+    NOP                                | SQI.xyzw vf12, (vi06++)
+    NOP                                | SQI.xyzw vf13, (vi06++)
+    NOP                                | SQI.xyzw vf14, (vi06++)
+    NOP                                | SQI.xyzw vf15, (vi06++)
+; --- slice 15 @ 0x003a1640 (vu_mem=0x1800, size=336B) ---
+    NOP                                | IBEQ vi01, vi00, L_1930
+    NOP                                | SQI.xyzw vf16, (vi06++)
+    MULx.w vf02, vf05, vf04x           | NOP
+    MULx.w vf01, vf11, vf04x           | NOP
+    SUBw.xyz vf19, vf05, vf02w         | NOP
+    SUB.xyzw vf17, vf11, vf05          | NOP
+    SUBw.xyz vf18, vf11, vf01w         | NOP
+    MULAx.x ACC, vf01, vf19x           | NOP
+    MADDAy.x ACC, vf02, vf19y          | NOP
+    MADDz.x vf11, vf03, vf19z          | NOP
+    MULAx.x ACC, vf01, vf18x           | NOP
+    MADDAy.x ACC, vf02, vf18y          | NOP
+    MADDz.x vf18, vf03, vf18z          | NOP
+    SUB.x vf18, vf18, vf11             | NOP
+    SUB.xyzw vf12, vf12, vf06          | DIV Q, vf11x, vf18x
+    ADDq.x vf11, vf00, Q               | WAITQ
+    SUB.xyzw vf13, vf13, vf07          | NOP
+    ABS.x vf11, vf11                   | NOP
+    SUB.xyzw vf14, vf14, vf08          | NOP
+    SUB.xyzw vf15, vf15, vf09          | NOP
+    SUB.xyzw vf16, vf16, vf10          | NOP
+    MULx.xyzw vf17, vf17, vf11x        | NOP
+    MULx.xyzw vf12, vf12, vf11x        | NOP
+    MULx.xyzw vf13, vf13, vf11x        | NOP
+    MULx.xyzw vf14, vf14, vf11x        | NOP
+    MULx.xyzw vf15, vf15, vf11x        | NOP
+    ADD.xyzw vf17, vf17, vf05          | NOP
+    MULx.xyzw vf16, vf16, vf11x        | NOP
+    ADD.xyzw vf12, vf12, vf06          | NOP
+    ADD.xyzw vf13, vf13, vf07          | NOP
+    ADD.xyzw vf14, vf14, vf08          | IADDIU vi09, vi09, 2
+    ADD.xyzw vf15, vf15, vf09          | SQI.xyzw vf17, (vi06++)
+    NOP                                | SQI.xyzw vf12, (vi06++)
+    ADD.xyzw vf16, vf16, vf10          | SQI.xyzw vf13, (vi06++)
+    NOP                                | SQI.xyzw vf14, (vi06++)
+    NOP                                | SQI.xyzw vf15, (vi06++)
+    NOP                                | B L_1938
+    NOP                                | SQI.xyzw vf16, (vi06++)
+L_1930:
+    NOP                                | IADDIU vi09, vi09, 1
+L_1938:
+    NOP                                | JR vi10
+    NOP                                | NOP
+    ADDx. vf00, vf00, vf00x            | LQ. vf00, 0(vi00)

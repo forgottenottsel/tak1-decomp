@@ -1,0 +1,327 @@
+; OpenTak Clean-Room VU1 Microprogram: vu1_data_003ec468
+; Section: .vudata | Base VRAM: 0x003ec468 | Slices: 2 | Total: 2528 bytes
+.vu
+
+; --- slice 24 @ 0x003ec468 (vu_mem=0x0000, size=2048B) ---
+    ADDx. vf00, vf00, vf00x            | LQ. vf00, 0(vi00)
+    MULA.xyz ACC, vf01, vf01           | LOI 0x3fb504f3  ; 1.4142135381698608
+    MULi.xyzw vf19, vf01, I            | NOP
+    MADD.xyz vf16, vf01, vf01          | NOP
+    ADDw.xyz vf17, vf00, vf00w         | NOP
+    MAX.xyzw vf04, vf00, vf00          | NOP
+    OPMULA.xyz ACC, vf19, vf19         | NOP
+    MSUBw.xyz vf18, vf19, vf19w        | NOP
+    MADDw.xyz vf19, vf19, vf19w        | MR32.w vf01, vf00
+    ADDAw.xyz ACC, vf00, vf00w         | MR32.w vf02, vf00
+    MSUBAx.yz ACC, vf17, vf16x         | MR32.w vf03, vf00
+    MSUBy.z vf03, vf17, vf16y          | MR32.y vf20, vf18
+    MSUBAy.x ACC, vf17, vf16y          | MR32.w vf19, vf19
+    MSUBz.y vf02, vf17, vf16z          | MR32.y vf01, vf19
+    MSUBz.x vf01, vf17, vf16z          | MR32.x vf03, vf19
+    ADDy.z[E] vf01, vf00, vf18y        | MR32.x vf02, vf20
+    ADDx.y vf03, vf00, vf18x           | MR32.z vf02, vf19
+    NOP                                | LOI 0x3fc90fdb  ; 1.5707963705062866
+    SUBi.xyzw vf01, vf01, I            | BAL vi01, L_0178
+    NOP                                | NOP
+    NOP[E]                             | NOP
+    NOP                                | NOP
+    NOP                                | BAL vi01, L_0178
+    NOP                                | NOP
+    NOP[E]                             | NOP
+    NOP                                | NOP
+    MAXw.xyzw vf16, vf00, vf00w        | LOI 0x3fc90fdb  ; 1.5707963705062866
+    NOP                                | MR32.yw vf01, vf01
+    SUBi.xz vf01, vf01, I              | BAL vi01, L_0178
+    NOP                                | NOP
+    NOP[E]                             | NOP
+    MULw.xyzw vf03, vf16, vf02w        | NOP
+    NOP                                | LOI 0x3fc90fdb  ; 1.5707963705062866
+    SUBi.xyzw vf01, vf01, I            | BAL vi01, L_0228
+    NOP                                | NOP
+    NOP[E]                             | NOP
+    NOP                                | NOP
+    NOP                                | BAL vi01, L_0228
+    NOP                                | NOP
+    NOP[E]                             | NOP
+    NOP                                | NOP
+    MAXw.xyzw vf16, vf00, vf00w        | LOI 0x3fc90fdb  ; 1.5707963705062866
+    NOP                                | MR32.yw vf01, vf01
+    SUBi.xz vf01, vf01, I              | BAL vi01, L_0228
+    NOP                                | NOP
+    NOP[E]                             | NOP
+    MULw.xyzw vf03, vf16, vf02w        | NOP
+L_0178:
+    ABS.xyzw vf18, vf01                | LOI 0xbe22f983  ; -0.15915493667125702
+    MAXw.xyzw vf17, vf00, vf00w        | NOP
+    MULAi.xyzw ACC, vf18, I            | LOI 0x4b400000  ; 12582912.0
+    MSUBAi.xyzw ACC, vf17, I           | NOP
+    MADDAi.xyzw ACC, vf17, I           | LOI 0xbe22f983  ; -0.15915493667125702
+    MSUBAi.xyzw ACC, vf18, I           | LOI 0x3f000000  ; 0.5
+    MSUBi.xyzw vf17, vf17, I           | LOI 0x3e800000  ; 0.25
+    ABS.xyzw vf17, vf17                | NOP
+    SUBi.xyzw vf17, vf17, I            | NOP
+    MUL.xyzw vf20, vf17, vf17          | LOI 0xc2992661  ; -76.57495880126953
+    MULi.xyzw vf22, vf17, I            | LOI 0xc2255de0  ; -41.3416748046875
+    MULi.xyzw vf21, vf17, I            | LOI 0x42a33457  ; 81.60222625732422
+    MULi.xyzw vf18, vf17, I            | NOP
+    MUL.xyzw vf19, vf20, vf20          | NOP
+    MUL.xyzw vf22, vf22, vf20          | NOP
+    MULA.xyzw ACC, vf21, vf20          | LOI 0x421ed7b7  ; 39.71065902709961
+    MULi.xyzw vf20, vf17, I            | NOP
+    MUL.xyzw vf21, vf19, vf19          | NOP
+    MADDA.xyzw ACC, vf22, vf19         | NOP
+    MADDA.xyzw ACC, vf18, vf19         | LOI 0x40c90fda  ; 6.283185005187988
+    MADDAi.xyzw ACC, vf17, I           | JR vi01
+    MADD.xyzw vf02, vf20, vf21         | NOP
+L_0228:
+    ABS.xyzw vf18, vf01                | LOI 0xbe22f983  ; -0.15915493667125702
+    MAXw.xyzw vf17, vf00, vf00w        | NOP
+    MULAi.xyzw ACC, vf18, I            | LOI 0x4b400000  ; 12582912.0
+    MSUBAi.xyzw ACC, vf17, I           | NOP
+    MADDAi.xyzw ACC, vf17, I           | LOI 0xbe22f983  ; -0.15915493667125702
+    MSUBAi.xyzw ACC, vf18, I           | LOI 0x3f000000  ; 0.5
+    MSUBi.xyzw vf17, vf17, I           | LOI 0x3e800000  ; 0.25
+    ABS.xyzw vf17, vf17                | NOP
+    SUBi.xyzw vf17, vf17, I            | NOP
+    MUL.xyzw vf20, vf17, vf17          | LOI 0xc2992661  ; -76.57495880126953
+    MULi.xyzw vf22, vf17, I            | LOI 0xc2255de0  ; -41.3416748046875
+    MULi.xyzw vf21, vf17, I            | LOI 0x42a33457  ; 81.60222625732422
+    MULi.xyzw vf18, vf17, I            | NOP
+    MUL.xyzw vf19, vf20, vf20          | NOP
+    MUL.xyzw vf22, vf22, vf20          | NOP
+    MULA.xyzw ACC, vf21, vf20          | LOI 0x421ed7b7  ; 39.71065902709961
+    MULi.xyzw vf20, vf17, I            | NOP
+    MUL.xyzw vf21, vf19, vf19          | NOP
+    MADDA.xyzw ACC, vf22, vf19         | NOP
+    MADDA.xyzw ACC, vf18, vf19         | LOI 0x40c90fda  ; 6.283185005187988
+    MADDAi.xyzw ACC, vf17, I           | JR vi01
+    MADD.xyzw vf02, vf20, vf21         | NOP
+    ADDA.xyz ACC, vf00, vf01           | LOI 0x4cbebc20  ; 100000000.0
+    MADDi.xyz vf02, vf03, I            | NOP
+    NOP[E]                             | NOP
+    SUB.xyz vf04, vf02, vf01           | IADDIU vi13, vi00, 0
+    SUB.xyz vf03, vf02, vf01           | NOP
+    MUL.xyz vf03, vf03, vf03           | NOP
+    MAXw.x vf05, vf00, vf00w           | NOP
+    ADDAy.x ACC, vf03, vf03y           | NOP
+    MADDz.x vf05, vf05, vf03z          | NOP
+    SUB.xyz vf04, vf02, vf01           | DIV Q, vf00w, vf05x
+    NOP[E]                             | WAITQ
+    MULq.xyz vf03, vf03, Q             | IADDIU vi13, vi00, 0
+    NOP                                | NOP
+    NOP                                | NOP
+    SUB.xyz vf16, vf05, vf01           | NOP
+    SUB.xyz vf17, vf06, vf01           | NOP
+    SUB.xyz vf18, vf07, vf01           | NOP
+    SUB.xyz vf20, vf07, vf05           | NOP
+    MAXw.x vf13, vf00, vf00w           | NOP
+    SUB.xyz vf21, vf01, vf05           | NOP
+    SUB.xyz vf19, vf02, vf05           | NOP
+    SUB.xyz vf07, vf06, vf05           | NOP
+    OPMULA.xyz ACC, vf18, vf16         | NOP
+    OPMSUB.xyz vf05, vf16, vf18        | NOP
+    OPMULA.xyz ACC, vf20, vf19         | NOP
+    OPMSUB.xyz vf06, vf19, vf20        | NOP
+    OPMULA.xyz ACC, vf20, vf21         | MOVE.xyz vf19, vf16
+    MUL.xyz vf05, vf05, vf04           | NOP
+    OPMSUB.xyz vf20, vf21, vf20        | NOP
+    MUL.xyz vf06, vf06, vf07           | NOP
+    MULAx.w ACC, vf05, vf19x           | NOP
+    OPMULA.xyz ACC, vf17, vf18         | NOP
+    MUL.xyz vf07, vf20, vf07           | NOP
+    OPMSUB.xyz vf18, vf18, vf17        | NOP
+    OPMULA.xyz ACC, vf16, vf17         | NOP
+    OPMSUB.xyz vf17, vf17, vf16        | NOP
+    MADDAy.w ACC, vf06, vf19y          | NOP
+    MUL.xyz vf16, vf18, vf04           | NOP
+    MADDz.w vf16, vf07, vf19z          | NOP
+    MUL.xyz vf17, vf17, vf04           | NOP
+    MULAx.w ACC, vf05, vf03x           | NOP
+    MADDAy.w ACC, vf06, vf03y          | NOP
+    MADDz.w vf07, vf07, vf03z          | NOP
+    ADDAy.x ACC, vf17, vf17y           | NOP
+    MADDz.x vf00, vf13, vf17z          | IADDIU vi05, vi00, 8
+    ADDAy.x ACC, vf16, vf16y           | IADDIU vi04, vi00, 128
+    MADDz.x vf00, vf13, vf16z          | DIV Q, vf16w, vf07w
+    ADDAy.x ACC, vf05, vf05y           | IADDIU vi06, vi00, 136
+    MADDz.x vf00, vf13, vf05z          | FMAND vi03, vi06
+    ADDAy.x ACC, vf06, vf06y           | IAND vi05, vi00, vi05
+    MADDz.x vf00, vf13, vf06z          | FMAND vi02, vi06
+    ADDAy.x ACC, vf07, vf07y           | IOR vi07, vi03, vi02
+    MADDz.x vf00, vf13, vf07z          | FMAND vi01, vi06
+    SUBq.x vf00, vf14, Q               | IOR vi08, vi07, vi01
+    NOP                                | FMAND vi07, vi06
+    NOP                                | IAND vi05, vi08, vi05
+    NOP                                | FMAND vi06, vi06
+    NOP                                | FMAND vi04, vi04
+    ADDA.xyz ACC, vf00, vf01           | IBEQ vi06, vi07, L_0538
+    MADDq.xyz vf13, vf03, Q            | IADDIU vi12, vi00, 0
+    NOP                                | IBNE vi05, vi00, L_0508
+    NOP                                | NOP
+    NOP                                | IBNE vi03, vi02, L_0538
+    NOP                                | NOP
+    NOP                                | IBNE vi03, vi01, L_0538
+    NOP                                | NOP
+L_04e8:
+    NOP                                | IBNE vi04, vi00, L_0538
+    NOP                                | IADDIU vi12, vi00, 1
+    ADDq.x[E] vf14, vf00, Q            | IADDIU vi15, vi13, 0
+    MAX.xyzw vf15, vf13, vf13          | IADDIU vi13, vi13, 1
+L_0508:
+    NOP                                | IBEQ vi03, vi02, L_04e8
+    NOP                                | NOP
+    NOP                                | IBEQ vi02, vi01, L_04e8
+    NOP                                | NOP
+    NOP                                | IBEQ vi03, vi01, L_04e8
+    NOP                                | NOP
+L_0538:
+    NOP[E]                             | IADDIU vi13, vi13, 1
+    NOP                                | NOP
+    NOP                                | SQ.xyzw vf21, 5(vi01)
+    NOP                                | SQ.xyzw vf20, 4(vi01)
+    NOP                                | SQ.xyzw vf19, 3(vi01)
+    NOP                                | SQ.xyzw vf18, 2(vi01)
+    NOP                                | SQ.xyzw vf17, 1(vi01)
+    NOP                                | SQ.xyzw vf16, 0(vi01)
+    NOP[E]                             | SQ.xyzw vf22, 6(vi01)
+    NOP                                | NOP
+    NOP                                | LOI 0x3f000000  ; 0.5
+    MULAi.xyz ACC, vf17, I             | LQ.xyzw vf20, 4(vi00)
+    MSUBi.xyz vf19, vf16, I            | LQ.xyzw vf23, 3(vi00)
+    NOP                                | NOP
+    NOP                                | LQ.xyzw vf22, 5(vi00)
+    MADDi.xyz vf17, vf16, I            | LQ.xyzw vf21, 6(vi00)
+    MULAx.xyzw ACC, vf23, vf19x        | LQ.xyzw vf23, 0(vi00)
+    MADDAy.xyzw ACC, vf20, vf19y       | LQ.xyzw vf20, 1(vi00)
+    MADDz.xyzw vf25, vf22, vf19z       | LQ.xyzw vf22, 2(vi00)
+    MULAw.xyzw ACC, vf21, vf00w        | NOP
+    MADDAx.xyzw ACC, vf23, vf17x       | NOP
+    MADDAy.xyzw ACC, vf20, vf17y       | NOP
+    MADDAz.xyzw ACC, vf22, vf17z       | NOP
+    MSUBw.xyzw vf00, vf25, vf00w       | NOP
+    MAXw.xyzw vf16, vf00, vf00w        | NOP
+    MULAw.xyzw ACC, vf21, vf00w        | LQ.xyzw vf25, 10(vi00)
+    MADDAx.xyzw ACC, vf23, vf18x       | LQ.xyzw vf21, 12(vi00)
+    MADDAy.xyzw ACC, vf20, vf18y       | LQ.xyzw vf20, 11(vi00)
+    MADDAz.xyzw ACC, vf22, vf18z       | FMOR vi05, vi00
+    MSUBw.xyzw vf00, vf16, vf18w       | LQ.xyzw vf24, 13(vi00)
+    MULAx.xyzw ACC, vf25, vf19x        | LQ.xyzw vf23, 7(vi00)
+    MADDAy.xyzw ACC, vf20, vf19y       | LQ.xyzw vf22, 8(vi00)
+    MADDz.xyzw vf25, vf21, vf19z       | LQ.xyzw vf20, 9(vi00)
+    MULAw.xyzw ACC, vf24, vf00w        | FMAND vi05, vi05
+    MADDAx.xyzw ACC, vf23, vf17x       | NOP
+    MADDAy.xyzw ACC, vf22, vf17y       | NOP
+    MADDAz.xyzw ACC, vf20, vf17z       | NOP
+    MSUBw.xyzw vf00, vf25, vf00w       | LQ.xyzw vf26, 24(vi00)
+    MULAw.xyzw ACC, vf24, vf00w        | LQ.xyzw vf21, 27(vi00)
+    MADDAx.xyzw ACC, vf23, vf18x       | LQ.xyzw vf25, 26(vi00)
+    MADDAy.xyzw ACC, vf22, vf18y       | LQ.xyzw vf24, 25(vi00)
+    MADDAz.xyzw ACC, vf20, vf18z       | FMOR vi06, vi00
+    MSUBw.xyzw vf00, vf16, vf18w       | IOR vi01, vi05, vi01
+    MULAx.xyzw ACC, vf26, vf19x        | LQ.xyzw vf23, 21(vi00)
+    MADDAy.xyzw ACC, vf24, vf19y       | LQ.xyzw vf24, 22(vi00)
+    MADDz.xyzw vf25, vf25, vf19z       | LQ.xyzw vf22, 23(vi00)
+    MULAw.xyzw ACC, vf21, vf00w        | FMAND vi06, vi06
+    MADDAx.xyzw ACC, vf23, vf17x       | IADDIU vi05, vi00, 16
+    MADDAy.xyzw ACC, vf24, vf17y       | LQ.xyzw vf20, 20(vi00)
+    MADDAz.xyzw ACC, vf22, vf17z       | IOR vi02, vi06, vi02
+    MADDw.xyzw vf00, vf25, vf00w       | IAND vi01, vi01, vi02
+    MULAw.xyzw ACC, vf21, vf00w        | LQ.xyzw vf25, 19(vi00)
+    MADDAx.xyzw ACC, vf23, vf18x       | LQ.xyzw vf23, 17(vi00)
+    MADDAy.xyzw ACC, vf24, vf18y       | LQ.xyzw vf24, 18(vi00)
+    MADDAz.xyzw ACC, vf22, vf18z       | FMOR vi04, vi04
+    MADDw.xyzw vf00, vf16, vf18w       | IAND vi02, vi02, vi05
+    MULAx.xyzw ACC, vf23, vf19x        | LQ.xyzw vf23, 14(vi00)
+    MADDAy.xyzw ACC, vf24, vf19y       | LQ.xyzw vf22, 15(vi00)
+    MADDz.xyzw vf19, vf25, vf19z       | LQ.xyzw vf21, 16(vi00)
+    MULAw.xyzw ACC, vf20, vf00w        | FMOR vi05, vi04
+    MADDAx.xyzw ACC, vf23, vf17x       | IADDIU vi01, vi01, 1
+    MADDAy.xyzw ACC, vf22, vf17y       | IADDIU vi06, vi00, 64
+    MADDAz.xyzw ACC, vf21, vf17z       | IAND vi04, vi05, vi06
+    MADDw.xyzw vf00, vf19, vf00w       | NOP
+    MULAw.xyzw ACC, vf20, vf00w        | NOP
+    MADDAx.xyzw ACC, vf23, vf18x       | NOP
+    MADDAy.xyzw ACC, vf22, vf18y       | NOP
+    MADDAz.xyzw ACC, vf21, vf18z       | FMOR vi03, vi03
+    MADDw.xyzw vf28, vf16, vf18w       | NOP
+    ABS.x vf00, vf28                   | FMOR vi03, vi03
+    NOP[E]                             | IAND vi03, vi03, vi05
+    NOP                                | IADDIU vi03, vi03, 1
+    NOP                                | LOI 0x3f000000  ; 0.5
+    MULAi.xyz ACC, vf17, I             | LQ.xyzw vf20, 5(vi00)
+    MADDi.xyz vf17, vf16, I            | LQ.xyzw vf19, 3(vi00)
+    MSUBi.xyz vf16, vf16, I            | LQ.xyzw vf21, 4(vi00)
+    NOP                                | NOP
+    NOP                                | LQ.xyzw vf22, 6(vi00)
+    NOP                                | LQ.xyzw vf18, 2(vi00)
+    MULAx.xyzw ACC, vf19, vf16x        | LQ.xyzw vf19, 0(vi00)
+    MADDAy.xyzw ACC, vf21, vf16y       | LQ.xyzw vf21, 1(vi00)
+    MADDz.xyzw vf23, vf20, vf16z       | LQ.xyzw vf24, 13(vi00)
+    MULAw.xyzw ACC, vf22, vf00w        | LQ.xyzw vf20, 9(vi00)
+    MADDAx.xyzw ACC, vf19, vf17x       | LQ.xyzw vf22, 10(vi00)
+    MADDAy.xyzw ACC, vf21, vf17y       | LQ.xyzw vf19, 11(vi00)
+    MADDAz.xyzw ACC, vf18, vf17z       | LQ.xyzw vf21, 12(vi00)
+    MSUBw.xyzw vf00, vf23, vf00w       | LQ.xyzw vf18, 23(vi00)
+    MULAx.xyzw ACC, vf22, vf16x        | LQ.xyzw vf23, 7(vi00)
+    MADDAy.xyzw ACC, vf19, vf16y       | LQ.xyzw vf22, 8(vi00)
+; --- slice 25 @ 0x003ecc70 (vu_mem=0x0800, size=480B) ---
+    MADDz.xyzw vf21, vf21, vf16z       | LQ.xyzw vf19, 22(vi00)
+    MULAw.xyzw ACC, vf24, vf00w        | FMOR vi05, vi00
+    MADDAx.xyzw ACC, vf23, vf17x       | LQ.xyzw vf24, 24(vi00)
+    MADDAy.xyzw ACC, vf22, vf17y       | LQ.xyzw vf23, 25(vi00)
+    MADDAz.xyzw ACC, vf20, vf17z       | LQ.xyzw vf20, 26(vi00)
+    MSUBw.xyzw vf00, vf21, vf00w       | LQ.xyzw vf22, 27(vi00)
+    MULAx.xyzw ACC, vf24, vf16x        | LQ.xyzw vf21, 21(vi00)
+    MADDAy.xyzw ACC, vf23, vf16y       | IOR vi01, vi05, vi01
+    MADDz.xyzw vf20, vf20, vf16z       | IADDIU vi05, vi00, 16
+    MULAw.xyzw ACC, vf22, vf00w        | FMOR vi06, vi00
+    MADDAx.xyzw ACC, vf21, vf17x       | IOR vi02, vi06, vi02
+    MADDAy.xyzw ACC, vf19, vf17y       | IAND vi01, vi01, vi02
+    MADDAz.xyzw ACC, vf18, vf17z       | LQ.xyzw vf18, 17(vi00)
+    NOP                                | IAND vi02, vi02, vi05
+    MADDw.xyzw vf25, vf20, vf00w       | LQ.xyzw vf19, 18(vi00)
+    NOP                                | LQ.xyzw vf21, 20(vi00)
+    MULAx.xyzw ACC, vf18, vf16x        | LQ.xyzw vf18, 19(vi00)
+    NOP                                | LQ.xyzw vf20, 14(vi00)
+    ABS.x vf00, vf25                   | FMOR vi05, vi04
+    MADDAy.xyzw ACC, vf19, vf16y       | LQ.xyzw vf19, 15(vi00)
+    MADDz.xyzw vf16, vf18, vf16z       | LQ.xyzw vf18, 16(vi00)
+    MULAw.xyzw ACC, vf21, vf00w        | IADDIU vi01, vi01, 1
+    MADDAx.xyzw ACC, vf20, vf17x       | IADDIU vi06, vi00, 64
+    MADDAy.xyzw ACC, vf19, vf17y       | IAND vi04, vi05, vi06
+    MADDAz.xyzw ACC, vf18, vf17z       | NOP
+    MADDw.xyzw vf26, vf16, vf00w       | NOP
+    ABS.x vf00, vf26                   | FMOR vi03, vi03
+    NOP[E]                             | IAND vi03, vi03, vi05
+    NOP                                | IADDIU vi03, vi03, 1
+    NOP                                | LQ.xyzw vf24, 6(vi00)
+    NOP                                | LQ.xyzw vf20, 0(vi00)
+    NOP                                | LQ.xyzw vf21, 1(vi00)
+    MAXw.xyzw vf16, vf00, vf00w        | LQ.xyzw vf19, 2(vi00)
+    MULAw.xyzw ACC, vf24, vf00w        | LQ.xyzw vf23, 7(vi00)
+    MADDAx.xyzw ACC, vf20, vf18x       | LQ.xyzw vf24, 13(vi00)
+    MADDAy.xyzw ACC, vf21, vf18y       | LQ.xyzw vf17, 8(vi00)
+    MADDAz.xyzw ACC, vf19, vf18z       | LQ.xyzw vf22, 9(vi00)
+    MSUBw.xyzw vf00, vf16, vf18w       | IADDIU vi05, vi00, 16
+    MULAw.xyzw ACC, vf24, vf00w        | LQ.xyzw vf21, 21(vi00)
+    MADDAx.xyzw ACC, vf23, vf18x       | LQ.xyzw vf24, 27(vi00)
+    MADDAy.xyzw ACC, vf17, vf18y       | LQ.xyzw vf20, 22(vi00)
+    MADDAz.xyzw ACC, vf22, vf18z       | FMOR vi07, vi00
+    MSUBw.xyzw vf25, vf16, vf18w       | LQ.xyzw vf19, 23(vi00)
+    MULAw.xyzw ACC, vf24, vf00w        | LQ.xyzw vf17, 14(vi00)
+    MADDAx.xyzw ACC, vf21, vf18x       | IOR vi01, vi07, vi01
+    MADDAy.xyzw ACC, vf20, vf18y       | LQ.xyzw vf20, 20(vi00)
+    ABS.x vf00, vf25                   | FMOR vi07, vi00
+    MADDAz.xyzw ACC, vf19, vf18z       | LQ.xyzw vf22, 15(vi00)
+    MADDw.xyzw vf00, vf16, vf18w       | LQ.xyzw vf21, 16(vi00)
+    MULAw.xyzw ACC, vf20, vf00w        | IOR vi02, vi07, vi02
+    MADDAx.xyzw ACC, vf17, vf18x       | IAND vi01, vi01, vi02
+    MADDAy.xyzw ACC, vf22, vf18y       | IAND vi02, vi02, vi05
+    MADDAz.xyzw ACC, vf21, vf18z       | FMOR vi05, vi04
+    MADDw.xyzw vf26, vf16, vf18w       | IADDIU vi06, vi00, 64
+    NOP                                | IAND vi04, vi05, vi06
+    NOP                                | IADDIU vi01, vi01, 1
+    ABS.x vf00, vf26                   | FMOR vi03, vi03
+    NOP[E]                             | IAND vi03, vi03, vi05
+    NOP                                | IADDIU vi03, vi03, 1
+    ADDx. vf00, vf00, vf00x            | LQ. vf00, 0(vi00)

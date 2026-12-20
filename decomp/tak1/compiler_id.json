@@ -1,0 +1,57 @@
+{
+  "compiler": "ee-gcc-2.95.2 (Cygnus 2.9-ee-991111-01)",
+  "assembler": "ee-as / dvp-as (GNU binutils 2.9-ee-991111-01)",
+  "confidence": "high",
+  "sdk_version": "Sony PS2 SDK 2.4.3 (IOPRP243.IMG)",
+  "ioprp_images": [
+    "IOPRP243.IMG"
+  ],
+  "elf_flags": "0x20924001",
+  "elf_abi": "EABI64 (64-bit GPRs, 32-bit pointers, 128-bit MMI)",
+  "entry_point": "0x00100008",
+  "gp_value": "0x00427ef0",
+  "cpp_features": {
+    "gcc_except_table_format": "gcc_2.95_ee_triplet_table",
+    "gcc_except_table_size": 328,
+    "rtti_detected": false,
+    "likely_flags": [
+      "-O2",
+      "-G8",
+      "-fno-rtti",
+      "-fno-common",
+      "-mips3",
+      "-mcpu=r5900",
+      "-mabi=eabi"
+    ]
+  },
+  "dvp_vu1_overlays": {
+    "present": true,
+    "count": 31,
+    "vutext_size": 258720,
+    "vudata_size": 3152
+  },
+  "text_instruction_stats": {
+    "total_instructions": 682738,
+    "jr_ra_count": 9806,
+    "addiu_sp_neg_count": 6856,
+    "sd_ra_sp_count": 6469,
+    "sq_ra_sp_count": 75,
+    "sw_ra_sp_count": 0,
+    "mmi_instruction_count": 8316,
+    "cop2_vu0_instruction_count": 24626
+  },
+  "embedded_source_paths": [
+    "C:/dev/avalanche/gamelibnew/Physics/RigidBody.cpp"
+  ],
+  "sce_sdk_references": [
+    "sceCdCbfunc",
+    "sceCdCbfunc_num",
+    "sceGsDefDispEnv",
+    "sceGsExecStoreImage",
+    "sceMcUdCheckNewCard",
+    "sceMpegGetPicture",
+    "sceSifBindRpc",
+    "sceSifRemoveRPC",
+    "sceSifSetDma"
+  ]
+}

@@ -1,0 +1,75 @@
+; OpenTak Clean-Room VU1 Microprogram: vu1_data_003ece80
+; Section: .vudata | Base VRAM: 0x003ece80 | Slices: 1 | Total: 528 bytes
+.vu
+
+; --- slice 30 @ 0x003ece80 (vu_mem=0x0000, size=528B) ---
+    NOP                                | LQ.xyzw vf05, 0(vi00)
+    NOP                                | LQ.xyzw vf06, 1(vi00)
+    NOP                                | LQ.xyzw vf07, 2(vi00)
+    NOP                                | LQ.xyzw vf08, 3(vi00)
+    ADDw.z vf14, vf00, vf00w           | IADDIU vi01, vi00, 16384
+    NOP                                | IADDIU vi01, vi01, 16384
+    NOP                                | MFIR.w vf01, vi01
+    NOP                                | MFIR.w vf02, vi01
+    NOP                                | MFIR.w vf03, vi00
+    NOP                                | MFIR.w vf04, vi00
+    NOP                                | IADDIU vi07, vi00, 5
+    SUB.w vf15, vf15, vf15             | IADDIU vi01, vi00, 66
+    NOP                                | MFIR.z vf15, vi01
+    NOP                                | IADDIU vi01, vi00, 128
+    NOP                                | MFIR.y vf15, vi01
+    NOP                                | IADDIU vi01, vi00, 68
+    NOP                                | MFIR.x vf15, vi01
+    NOP                                | IADDIU vi08, vi00, 1
+L_0090:
+    NOP                                | NOP
+    NOP[E]                             | NOP
+    NOP                                | NOP
+    NOP                                | XTOP vi02
+    NOP                                | IADDIU vi03, vi02, 1
+    NOP                                | ILW.x vi04, 0(vi02)
+    NOP                                | IADDIU vi02, vi02, 2
+    NOP                                | LQ.xyz vf10, 3(vi02)
+    NOP                                | LQ.xyz vf11, 7(vi02)
+    NOP                                | LQ.xyz vf12, 11(vi02)
+    NOP                                | LQ.xyz vf13, 15(vi02)
+    MULAx.xyzw ACC, vf05, vf10x        | ILW.x vi05, 1(vi02)
+    MADDAy.xyzw ACC, vf06, vf10y       | NOP
+    MADDAz.xyzw ACC, vf07, vf10z       | NOP
+    MADDw.xyz vf01, vf08, vf00w        | LQ.xyz vf10, 19(vi02)
+    MULAx.xyzw ACC, vf05, vf11x        | IAND vi05, vi05, vi08
+    MADDAy.xyzw ACC, vf06, vf11y       | NOP
+    MADDAz.xyzw ACC, vf07, vf11z       | NOP
+L_0120:
+    NOP                                | IBEQ vi05, vi06, L_0150
+    NOP                                | IADD vi06, vi05, vi00
+    NOP                                | IBEQ vi05, vi08, L_0148
+    NOP                                | IADDIU vi01, vi00, 72
+    NOP                                | IADDIU vi01, vi00, 68
+L_0148:
+    NOP                                | MFIR.x vf15, vi01
+L_0150:
+    MADDw.xyz vf02, vf08, vf00w        | LQ.xyz vf11, 23(vi02)
+    MULAx.xyzw ACC, vf05, vf12x        | ISUBIU vi04, vi04, 4
+    MADDAy.xyzw ACC, vf06, vf12y       | ILW.x vi05, 17(vi02)
+    MADDAz.xyzw ACC, vf07, vf12z       | SQ.xyzw vf15, 4(vi02)
+    MADDw.xyz vf03, vf08, vf00w        | LQ.xyz vf12, 27(vi02)
+    MULAx.xyzw ACC, vf05, vf13x        | NOP
+    MADDAy.xyzw ACC, vf06, vf13y       | IAND vi05, vi05, vi08
+    MADDAz.xyzw ACC, vf07, vf13z       | NOP
+    MADDw.xyz vf04, vf08, vf00w        | LQ.xyz vf13, 31(vi02)
+    FTOI4.xyz vf01, vf01               | SQ.z vf14, 1(vi02)
+    FTOI4.xyz vf02, vf02               | SQ.z vf14, 5(vi02)
+    FTOI4.xyz vf03, vf03               | SQ.z vf14, 9(vi02)
+    FTOI4.xyz vf04, vf04               | SQ.z vf14, 13(vi02)
+    MULAx.xyzw ACC, vf05, vf10x        | SQ.xyzw vf01, 3(vi02)
+    MADDAy.xyzw ACC, vf06, vf10y       | SQ.xyzw vf02, 7(vi02)
+    MADDAz.xyzw ACC, vf07, vf10z       | SQ.xyzw vf03, 11(vi02)
+    MADDw.xyz vf01, vf08, vf00w        | LQ.xyz vf10, 35(vi02)
+    MULAx.xyzw ACC, vf05, vf11x        | SQ.xyzw vf04, 15(vi02)
+    MADDAy.xyzw ACC, vf06, vf11y       | IBGTZ vi04, L_0120
+    MADDAz.xyzw ACC, vf07, vf11z       | IADDIU vi02, vi02, 16
+    NOP                                | XGKICK vi03
+    NOP                                | XGKICK vi07
+    NOP                                | B L_0090
+    NOP                                | NOP

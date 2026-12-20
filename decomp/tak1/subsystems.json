@@ -1,0 +1,520 @@
+{
+  "game_id": "tak1",
+  "serial": "SLUS-20519",
+  "elf_sha256": "cc22e74d465b99dd97bc7dac3be7156f608aea91ba02298e1f2d00340249dae6",
+  "total_functions": 10071,
+  "auto_named_symbols": 157,
+  "known_decomp_symbols": 6709,
+  "ee_syscalls_identified": 149,
+  "sce_sdk_xrefs_identified": 0,
+  "subsystems": {
+    "avalanche_gameplay_core": {
+      "function_count": 8423,
+      "code_bytes": 1515188,
+      "sample_symbols": [
+        {
+          "name": "av1_s6c1_fn_00105950",
+          "vram": "0x00105950",
+          "size": 76
+        },
+        {
+          "name": "av1_s6c1_fn_001059a0",
+          "vram": "0x001059a0",
+          "size": 44
+        },
+        {
+          "name": "av1_s7gc_001059d0",
+          "vram": "0x001059d0",
+          "size": 60
+        },
+        {
+          "name": "av1_wrap_00105ae8",
+          "vram": "0x00105ae8",
+          "size": 28
+        },
+        {
+          "name": "av1_sn_00105dc0",
+          "vram": "0x00105dc0",
+          "size": 12
+        },
+        {
+          "name": "av1_s6lf_00105e00_v_o2_uI",
+          "vram": "0x00105e00",
+          "size": 24
+        },
+        {
+          "name": "av1_ret_00105f78",
+          "vram": "0x00105f78",
+          "size": 8
+        },
+        {
+          "name": "av1_noop_00105f80",
+          "vram": "0x00105f80",
+          "size": 8
+        }
+      ]
+    },
+    "avalanche_vu0_renderer": {
+      "function_count": 805,
+      "code_bytes": 933884,
+      "sample_symbols": []
+    },
+    "sony_sdk_and_libc_tail": {
+      "function_count": 553,
+      "code_bytes": 151192,
+      "sample_symbols": [
+        {
+          "name": "av1_s72as_003700a0",
+          "vram": "0x003700a0",
+          "size": 96
+        },
+        {
+          "name": "av1_sdk_003701c0",
+          "vram": "0x003701c0",
+          "size": 16
+        },
+        {
+          "name": "av1_mpeg_warn_003701D0",
+          "vram": "0x003701d0",
+          "size": 52
+        },
+        {
+          "name": "av1_mpeg_error_00370208",
+          "vram": "0x00370208",
+          "size": 84
+        },
+        {
+          "name": "av1_s7as_00370260",
+          "vram": "0x00370260",
+          "size": 32
+        },
+        {
+          "name": "av1_mpeg_gop_header_00370938",
+          "vram": "0x00370938",
+          "size": 140
+        },
+        {
+          "name": "av1_s7as_003709c8",
+          "vram": "0x003709c8",
+          "size": 12
+        },
+        {
+          "name": "av1_s7as_003709d8",
+          "vram": "0x003709d8",
+          "size": 12
+        }
+      ]
+    },
+    "avalanche_mmi_math": {
+      "function_count": 121,
+      "code_bytes": 90564,
+      "sample_symbols": [
+        {
+          "name": "av1_mat4x4_identity_00228db8",
+          "vram": "0x00228db8",
+          "size": 88
+        },
+        {
+          "name": "av1_AABB_ExpandByPoint_002894c0",
+          "vram": "0x002894c0",
+          "size": 180
+        },
+        {
+          "name": "av1_AABB_ExpandByPoints_00289578",
+          "vram": "0x00289578",
+          "size": 208
+        },
+        {
+          "name": "av1_strcat_00380ef8",
+          "vram": "0x00380ef8",
+          "size": 308
+        },
+        {
+          "name": "av1_strchr_0038102c",
+          "vram": "0x0038102c",
+          "size": 420
+        },
+        {
+          "name": "av1_libc_strcmp_003811d0",
+          "vram": "0x003811d0",
+          "size": 332
+        },
+        {
+          "name": "av1_strcpy_0038131c",
+          "vram": "0x0038131c",
+          "size": 284
+        },
+        {
+          "name": "av1_strlen_00381438",
+          "vram": "0x00381438",
+          "size": 328
+        }
+      ]
+    },
+    "avalanche_cutscene": {
+      "function_count": 3,
+      "code_bytes": 22912,
+      "sample_symbols": [
+        {
+          "name": "avalanche_cutscene_0010D280",
+          "vram": "0x0010d280",
+          "size": 668
+        },
+        {
+          "name": "avalanche_cutscene_001123C0",
+          "vram": "0x001123c0",
+          "size": 1488
+        },
+        {
+          "name": "Cutscene__Play",
+          "vram": "0x0015a1d8",
+          "size": 20748
+        }
+      ]
+    },
+    "avalanche_physics": {
+      "function_count": 4,
+      "code_bytes": 7560,
+      "sample_symbols": [
+        {
+          "name": "avalanche_physics_0025EAA8",
+          "vram": "0x0025eaa8",
+          "size": 1792
+        },
+        {
+          "name": "avalanche_physics_0027D390",
+          "vram": "0x0027d390",
+          "size": 3904
+        },
+        {
+          "name": "avalanche_physics_002F8D28",
+          "vram": "0x002f8d28",
+          "size": 1848
+        },
+        {
+          "name": "av1_sn_002fb560",
+          "vram": "0x002fb560",
+          "size": 12
+        }
+      ]
+    },
+    "avalanche_audio": {
+      "function_count": 3,
+      "code_bytes": 4836,
+      "sample_symbols": [
+        {
+          "name": "av1_sn_0034fe28",
+          "vram": "0x0034fe28",
+          "size": 12
+        }
+      ]
+    },
+    "sony_sdk_ee_syscalls": {
+      "function_count": 149,
+      "code_bytes": 2432,
+      "sample_symbols": [
+        {
+          "name": "av1_ee_sys_0038b040",
+          "vram": "0x0038b040",
+          "size": 16
+        },
+        {
+          "name": "av1_ee_ResetEE",
+          "vram": "0x0038b050",
+          "size": 16
+        },
+        {
+          "name": "av1_ee_SetGsCrt",
+          "vram": "0x0038b060",
+          "size": 16
+        },
+        {
+          "name": "av1_ee_sys_0038b070",
+          "vram": "0x0038b070",
+          "size": 16
+        },
+        {
+          "name": "av1_ee_Exit",
+          "vram": "0x0038b080",
+          "size": 16
+        },
+        {
+          "name": "av1_ee_sys_0038b090",
+          "vram": "0x0038b090",
+          "size": 16
+        },
+        {
+          "name": "av1_ee_LoadExecPS2",
+          "vram": "0x0038b0a0",
+          "size": 16
+        },
+        {
+          "name": "av1_ee_ExecPS2",
+          "vram": "0x0038b0b0",
+          "size": 16
+        }
+      ]
+    },
+    "sony_sdk_sce": {
+      "function_count": 2,
+      "code_bytes": 1552,
+      "sample_symbols": [
+        {
+          "name": "av1_main_002d8000",
+          "vram": "0x002d8000",
+          "size": 1228
+        }
+      ]
+    },
+    "crt0_startup": {
+      "function_count": 7,
+      "code_bytes": 832,
+      "sample_symbols": [
+        {
+          "name": "av1_crt0_start_00100008",
+          "vram": "0x00100008",
+          "size": 172
+        },
+        {
+          "name": "av1_crt0_exit_thread_001000b8",
+          "vram": "0x001000b8",
+          "size": 16
+        },
+        {
+          "name": "av1_crt0_obj_ctor_00100108",
+          "vram": "0x00100108",
+          "size": 144
+        },
+        {
+          "name": "av1_crt0_obj_dtor_00100198",
+          "vram": "0x00100198",
+          "size": 120
+        },
+        {
+          "name": "av1_crt0_obj_clear_17c_00100210",
+          "vram": "0x00100210",
+          "size": 48
+        },
+        {
+          "name": "av1_crt0_obj_cleanup_00100240",
+          "vram": "0x00100240",
+          "size": 256
+        }
+      ]
+    },
+    "avalanche_renderer3": {
+      "function_count": 1,
+      "code_bytes": 544,
+      "sample_symbols": [
+        {
+          "name": "av1_renderer3_entry_003D9E70",
+          "vram": "0x003d9e70",
+          "size": 540
+        }
+      ]
+    }
+  },
+  "syscalls": [
+    {
+      "vram": "0x0038b040",
+      "syscall": 0,
+      "name": "ee_syscall_0x00"
+    },
+    {
+      "vram": "0x0038b050",
+      "syscall": 1,
+      "name": "ResetEE"
+    },
+    {
+      "vram": "0x0038b060",
+      "syscall": 2,
+      "name": "SetGsCrt"
+    },
+    {
+      "vram": "0x0038b070",
+      "syscall": 3,
+      "name": "ee_syscall_0x03"
+    },
+    {
+      "vram": "0x0038b080",
+      "syscall": 4,
+      "name": "Exit"
+    },
+    {
+      "vram": "0x0038b090",
+      "syscall": 5,
+      "name": "ee_syscall_0x05"
+    },
+    {
+      "vram": "0x0038b0a0",
+      "syscall": 6,
+      "name": "LoadExecPS2"
+    },
+    {
+      "vram": "0x0038b0b0",
+      "syscall": 7,
+      "name": "ExecPS2"
+    },
+    {
+      "vram": "0x0038b0c0",
+      "syscall": 8,
+      "name": "ee_syscall_0x08"
+    },
+    {
+      "vram": "0x0038b0d0",
+      "syscall": 9,
+      "name": "ee_syscall_0x09"
+    },
+    {
+      "vram": "0x0038b0e0",
+      "syscall": 10,
+      "name": "ee_syscall_0x0a"
+    },
+    {
+      "vram": "0x0038b0f0",
+      "syscall": 11,
+      "name": "ee_syscall_0x0b"
+    },
+    {
+      "vram": "0x0038b100",
+      "syscall": 12,
+      "name": "ee_syscall_0x0c"
+    },
+    {
+      "vram": "0x0038b110",
+      "syscall": 13,
+      "name": "ee_syscall_0x0d"
+    },
+    {
+      "vram": "0x0038b120",
+      "syscall": 14,
+      "name": "ee_syscall_0x0e"
+    },
+    {
+      "vram": "0x0038b130",
+      "syscall": 15,
+      "name": "ee_syscall_0x0f"
+    },
+    {
+      "vram": "0x0038b140",
+      "syscall": 16,
+      "name": "AddIntcHandler"
+    },
+    {
+      "vram": "0x0038b150",
+      "syscall": 16,
+      "name": "AddIntcHandler"
+    },
+    {
+      "vram": "0x0038b160",
+      "syscall": 17,
+      "name": "RemoveIntcHandler"
+    },
+    {
+      "vram": "0x0038b170",
+      "syscall": 18,
+      "name": "AddDmacHandler"
+    },
+    {
+      "vram": "0x0038b180",
+      "syscall": 18,
+      "name": "AddDmacHandler"
+    },
+    {
+      "vram": "0x0038b190",
+      "syscall": 19,
+      "name": "RemoveDmacHandler"
+    },
+    {
+      "vram": "0x0038b1a0",
+      "syscall": 20,
+      "name": "_EnableIntc"
+    },
+    {
+      "vram": "0x0038b1b0",
+      "syscall": 21,
+      "name": "_DisableIntc"
+    },
+    {
+      "vram": "0x0038b1c0",
+      "syscall": 22,
+      "name": "_EnableDmac"
+    },
+    {
+      "vram": "0x0038b1d0",
+      "syscall": 23,
+      "name": "_DisableDmac"
+    },
+    {
+      "vram": "0x0038b1e0",
+      "syscall": 252,
+      "name": "ee_syscall_0xfc"
+    },
+    {
+      "vram": "0x0038b1f0",
+      "syscall": 253,
+      "name": "ee_syscall_0xfd"
+    },
+    {
+      "vram": "0x0038b200",
+      "syscall": 65510,
+      "name": "ee_syscall_0xffe6"
+    },
+    {
+      "vram": "0x0038b210",
+      "syscall": 65509,
+      "name": "ee_syscall_0xffe5"
+    },
+    {
+      "vram": "0x0038b220",
+      "syscall": 65508,
+      "name": "ee_syscall_0xffe4"
+    },
+    {
+      "vram": "0x0038b230",
+      "syscall": 65507,
+      "name": "ee_syscall_0xffe3"
+    },
+    {
+      "vram": "0x0038b240",
+      "syscall": 65282,
+      "name": "ee_syscall_0xff02"
+    },
+    {
+      "vram": "0x0038b250",
+      "syscall": 65281,
+      "name": "ee_syscall_0xff01"
+    },
+    {
+      "vram": "0x0038b260",
+      "syscall": 32,
+      "name": "CreateThread"
+    },
+    {
+      "vram": "0x0038b270",
+      "syscall": 33,
+      "name": "DeleteThread"
+    },
+    {
+      "vram": "0x0038b280",
+      "syscall": 34,
+      "name": "StartThread"
+    },
+    {
+      "vram": "0x0038b290",
+      "syscall": 35,
+      "name": "ExitThread"
+    },
+    {
+      "vram": "0x0038b2a0",
+      "syscall": 36,
+      "name": "ExitDeleteThread"
+    },
+    {
+      "vram": "0x0038b2b0",
+      "syscall": 37,
+      "name": "TerminateThread"
+    }
+  ],
+  "sce_xrefs": []
+}

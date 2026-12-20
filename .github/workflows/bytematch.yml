@@ -1,0 +1,109 @@
+name: ByteMatch Report
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bytematch-report:
+    name: Verify & Upload ByteMatch Report
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Clean-Room & Asset Guard
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+          from pathlib import Path
+
+          forbidden_ext = {".iso", ".elf", ".bin", ".dbl", ".dbu", ".pak", ".pss"}
+          # Build regex dynamically to avoid matching this inline script's own patterns.
+          pat_home = re.compile(r"/" + r"home" + r"/")
+          pat_users = re.compile(r"/" + r"Users" + r"/")
+          bad = []
+          root = Path(".")
+          for p in sorted(root.rglob("*")):
+              if ".git" in p.parts or not p.is_file():
+                  continue
+              if p.suffix.lower() in forbidden_ext or p.name.startswith("SLUS_"):
+                  bad.append(f"forbidden file: {p}")
+                  continue
+              if p.parts[:2] == (".github", "workflows"):
+                  continue
+              try:
+                  text = p.read_text(encoding="utf-8")
+              except UnicodeDecodeError:
+                  continue
+              if pat_home.search(text) or pat_users.search(text):
+                  bad.append(f"personal path detected: {p}")
+          if bad:
+              for line in bad:
+                  print(line, file=sys.stderr)
+              sys.exit(1)
+          print("Clean-room guard passed.")
+          PY
+
+      - name: Validate Objdiff/ByteMatch Report (report.json)
+        run: |
+          python3 - <<'PY'
+          import json, shutil, sys
+          from pathlib import Path
+
+          src = Path("decomp/tak1/progress/report.json")
+          data = json.loads(src.read_text(encoding="utf-8"))
+          if data.get("version") != 2:
+              print(f"Expected version 2, got {data.get('version')!r}", file=sys.stderr)
+              sys.exit(1)
+          measures = data.get("measures")
+          units = data.get("units")
+          if not isinstance(measures, dict) or not isinstance(units, list) or not units:
+              print("Invalid report.json structure.", file=sys.stderr)
+              sys.exit(1)
+          shutil.copy2(src, Path("report.json"))
+          print(
+              f"Validated report.json: "
+              f"{measures.get('matched_functions')}/{measures.get('total_functions')} functions "
+              f"({measures.get('matched_functions_percent')}%), "
+              f"{measures.get('matched_code')}/{measures.get('total_code')} bytes "
+              f"({measures.get('matched_code_percent')}%), "
+              f"{len(units)} units"
+          )
+          PY
+
+      - name: Host C11 Syntax Check
+        run: |
+          gcc --version
+          python3 - <<'PY'
+          import concurrent.futures, glob, subprocess, sys
+          files = sorted(glob.glob("decomp/tak1/src/*.c"))
+          if not files:
+              print("No C files found under decomp/tak1/src/", file=sys.stderr)
+              sys.exit(1)
+          def check(path):
+              r = subprocess.run(
+                  ["gcc", "-std=c11", "-fsyntax-only", "-I", "decomp/common", "-I", "decomp/tak1/include", path],
+                  capture_output=True, text=True,
+              )
+              return path, r.returncode, r.stderr.strip()
+          with concurrent.futures.ThreadPoolExecutor() as ex:
+              results = list(ex.map(check, files))
+          failed = [x for x in results if x[1] != 0]
+          print(f"Host C11 syntax check: {len(results)} checked, {len(failed)} failed")
+          for path, _, err in failed[:10]:
+              print(f"FAIL: {path}\n{err}", file=sys.stderr)
+          sys.exit(1 if failed else 0)
+          PY
+
+      - name: Upload ByteMatch Report Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: us_report
+          path: report.json
+          if-no-files-found: error

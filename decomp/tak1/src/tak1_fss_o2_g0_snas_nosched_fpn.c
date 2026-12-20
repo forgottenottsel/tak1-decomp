@@ -1,0 +1,103 @@
+#include "ps2_vu0_mmi.h"
+
+extern s32 av1_fn_001be1d8(s32, s32, s32, s32);
+extern u8 av1_g_004262f0[];
+extern u8 av1_g_0043f9c8[];
+
+void func_001D5728(s32 a0) {
+f32 fk0 = 0.0f;
+s32 a1 = 0;
+s32 a2 = 0;
+s32 a3 = 0;
+s32 at = 0;
+s32 s0 = 0;
+s32 v0 = 0;
+s32 v1 = 0;
+f32 f0 = 0.0f;
+f32 f1 = 0.0f;
+f32 f2 = 0.0f;
+f32 f3 = 0.0f;
+f32 f20 = 0.0f;
+f32 fk1 = 0.0f;
+f32 fk2 = 0.0f;
+ps2_u128 stk_[2];
+(void)fk0;
+(void)fk1;
+(void)fk2;
+(void)a1;
+(void)a2;
+(void)a3;
+(void)at;
+(void)s0;
+(void)v0;
+(void)v1;
+(void)f0;
+(void)f1;
+(void)f2;
+(void)f3;
+(void)f20;
+(void)a0;
+v0 = (s32)0x440000U;
+a1 = PS2_ADDR(((u8 *)stk_));
+s0 = a0;
+f20 = *(f32 *)PS2_PTR(PS2_ADDR(av1_g_0043f9c8));
+v1 = *(s32 *)PS2_PTR(s0 + 0);
+a2 = *(s32 *)PS2_PTR(v1 + 1056);
+v0 = *(s32 *)PS2_PTR(a2 + 4);
+a0 = *(s16 *)PS2_PTR(v0 + 16);
+v1 = *(s32 *)PS2_PTR(v0 + 20);
+{ s32 t_46 = a2 + a0; a0 = t_46; }
+v0 = PS2_CALLFN(s32, (s32, s32, s32), v1)(a0, a1, a2);
+f0 = *(f32 *)PS2_PTR(PS2_ADDR(((u8 *)stk_) + 8));
+f1 = *(f32 *)PS2_PTR(PS2_ADDR(((u8 *)stk_) + 4));
+at = (s32)0x3f800000U;
+f2 = 1.0f;
+f0 = f0 - f1;
+f3 = 0.0f;
+if (!(f0 < f2)) { f3 = *(f32 *)PS2_PTR(s0 + 240); goto L_001d578c; }
+L_001d578c:;
+f1 = *(f32 *)PS2_PTR(s0 + 248);
+fk0 = f2;
+f2 = f3 * f20;
+fk1 = f0;
+f0 = *(f32 *)PS2_PTR(s0 + 208);
+f3 = f1 + f20;
+f0 = f0 * f1;
+v0 = ((union { f32 f; s32 i; }){f3}).i;
+v0 = (s32)((u32)v0 >> 23);
+v1 = v0 & 0xff;
+f0 = f0 + f2;
+if (v1 == 0) goto L_001d57d8;
+v1 = v1 + 127;
+v0 = ((union { f32 f; s32 i; }){f0}).i;
+v0 = (s32)((u32)v0 >> 23);
+v0 = v0 & 0xff;
+v0 = (u32)v0 < (u32)v1;
+v0 = v0 ^ 0x1;
+if (0 == 0) goto L_001d57dc;
+L_001d57d8:;
+v0 = 1;
+L_001d57dc:;
+v0 = v0 & 0xff;
+if (v0 != 0) { f0 = *(f32 *)PS2_PTR(s0 + 212); goto L_001d57fc; }
+f0 = f0 / f3;
+*(f32 *)PS2_PTR(s0 + 208) = f0;
+f0 = *(f32 *)PS2_PTR(s0 + 212);
+L_001d57fc:;
+f1 = 0.0f;
+if (!(f1 < f0)) {  goto L_001d5848; }
+fk2 = f0;
+f0 = f0 - f20;
+*(f32 *)PS2_PTR(s0 + 212) = f0;
+if (!(f0 <= f1)) goto L_001d5844;
+a1 = (s32)0x420000U;
+a0 = *(s32 *)PS2_PTR(s0 + 0);
+*(f32 *)PS2_PTR(s0 + 212) = f1;
+a1 = PS2_ADDR(av1_g_004262f0);
+a2 = 0;
+a3 = 0;
+v0 = av1_fn_001be1d8(a0, a1, a2, a3);
+L_001d5844:;
+L_001d5848:;
+return;
+}

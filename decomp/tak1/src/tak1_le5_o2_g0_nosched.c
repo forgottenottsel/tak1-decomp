@@ -1,0 +1,87 @@
+#include "ps2_vu0_mmi.h"
+
+extern s32 av1_fn_001f1d90(s32, s32, s32, s32);
+extern u8 av1_g_00402af8[];
+extern u8 av1_g_00402b28[];
+
+s32 func_001F1C40(s32 a0, s32 a1) {
+s32 a0_1 = 0;
+s32 a0_2 = 0;
+s32 a2 = 0;
+s32 a3 = 0;
+s32 s0 = 0;
+s32 v0 = 0;
+s32 v0_1 = 0;
+s32 v0_2 = 0;
+s32 v0_4 = 0;
+s32 v1 = 0;
+s32 v1_1 = 0;
+(void)a0_1;
+(void)a0_2;
+(void)a2;
+(void)a3;
+(void)s0;
+(void)v0;
+(void)v0_1;
+(void)v0_2;
+(void)v0_4;
+(void)v1;
+(void)v1_1;
+(void)a0;
+(void)a1;
+v0 = (s32)0x400000U;
+v0_1 = PS2_ADDR(av1_g_00402af8);
+s0 = a0;
+v1 = (s32)0x400000U;
+v1_1 = PS2_ADDR(av1_g_00402b28);
+*(s32 *)PS2_PTR(s0 + 0) = v0_1;
+a0_1 = 2;
+a2 = s0 + 16;
+*(s32 *)PS2_PTR(s0 + 8) = v1_1;
+*(s32 *)PS2_PTR(s0 + 16) = a0_1;
+a3 = s0 + 56;
+v0_2 = s0 + 92;
+*(s32 *)PS2_PTR(a2 + 32) = a3;
+*(s32 *)PS2_PTR(a2 + 36) = v0_2;
+a0_2 = s0 + 8;
+*(s8 *)PS2_PTR(s0 + 4) = 0;
+v0 = av1_fn_001f1d90(a0_2, a1, a2, a3);
+v0_4 = s0;
+return v0_4;
+return 0;
+}
+void func_003240A8(s32 a0) {
+s32 a0_1 = 0;
+s32 a1 = 0;
+s32 a2 = 0;
+s32 v0 = 0;
+s32 v0_1 = 0;
+s32 v1 = 0;
+s32 v1_1 = 0;
+(void)a0_1;
+(void)a1;
+(void)a2;
+(void)v0;
+(void)v0_1;
+(void)v1;
+(void)v1_1;
+(void)a0;
+v0 = *(s32 *)PS2_PTR(a0 + 1688);
+v1 = *(s32 *)PS2_PTR(a0 + 1196);
+a2 = *(s32 *)PS2_PTR(a0 + 1728);
+v0_1 = v0 << 6;
+a0_1 = *(s32 *)PS2_PTR(a2 + 28);
+v1_1 = v1 + v0_1;
+a1 = *(s32 *)PS2_PTR(a2 + 100);
+PS2_VU0_LQC2(vf2, 48, v1_1);
+PS2_VU0_LQC2(vf1, 16, a0_1);
+PS2_VU0_LQC2(vf3, 16, a1);
+PS2_VU0_SQC2(vf2, 16, a0_1);
+PS2_VU0_V3(sub, xyzw, vf3, vf3, vf1);
+PS2_VU0_V3(add, xyzw, vf2, vf2, vf3);
+PS2_VU0_SQC2(vf2, 16, a1);
+PS2_VU0_LQC2(vf1, 16, a0_1);
+PS2_VU0_V3(sub, xyzw, vf1, vf1, vf3);
+PS2_VU0_SQC2(vf1, 32, a1);
+return;
+}

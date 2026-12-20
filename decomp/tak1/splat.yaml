@@ -1,0 +1,59 @@
+name: Tak and the Power of Juju (USA)
+sha256: cc22e74d465b99dd97bc7dac3be7156f608aea91ba02298e1f2d00340249dae6
+options:
+  basename: tak1
+  target_path: ../../build/elf_cache/tak1/SLUS_205.19
+  base_path: .
+  platform: ps2
+  arch: mips
+  compiler: EEGCC
+  compiler_version: "2.9-ee-991111-01 (ee-gcc 2.95.2 / Sony PS2 SDK 2.4.3 IOPRP243.IMG)"
+  endian: little
+  entry_point: 0x00100008
+  gp_value: 0x00427EF0
+  file_size: 3398900
+  find_file_boundaries: false
+  header_encoding: ASCII
+  section_order:
+    - ".text"
+    - ".vutext"
+    - "text.renderer3"
+    - ".data"
+    - ".vudata"
+    - ".rodata"
+    - ".gcc_except_table"
+    - ".sdata"
+    - ".sbss"
+    - ".bss"
+    - ".spad"
+  asm_path: asm
+  src_path: src
+  build_path: build
+  symbol_addrs_path: symbol_addrs.txt
+segments:
+  - name: main
+    type: code
+    start: 0x001000
+    vram: 0x00100000
+    bss_size: 0x0333CC
+    subsegments:
+      - [0x001000, asm, crt0]
+      - [0x0101A8, c, util]
+      - [0x023868, c, core]
+      - [0x024158, c, functional]
+      - [0x29BBD0, asm, vutext]
+      - [0x2DAE70, asm, renderer3]
+      - [0x2DB100, data, main_data]
+      - [0x2ED450, data, vudata]
+      - [0x2EE100, rodata, main_rodata]
+      - [0x320D80, rodata, gcc_except_table]
+      - [0x320F00, sdata, main_sdata]
+      - { start: 0x32D380, type: sbss, vram: 0x0042C380, name: main_sbss }
+      - { start: 0x32D3B4, type: bss, vram: 0x0042D300, name: main_bss }
+  - name: spad
+    type: code
+    start: 0x33A400
+    vram: 0x70000000
+    subsegments:
+      - [0x33A400, data, spad_data]
+  - [0x33D060]

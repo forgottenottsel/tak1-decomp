@@ -1,0 +1,397 @@
+{
+  "version": 1,
+  "game_id": "tak1",
+  "programs": [
+    {
+      "name": "vu1_prog_0039abe8",
+      "source": "vu1/vu1_prog_0039abe8.vsm",
+      "section": ".vutext",
+      "base_vram": "0x0039abe8",
+      "total_size": 4792,
+      "slices": [
+        {
+          "overlay_index": 0,
+          "ovlytab_name": ".DVP.overlay..0x0.900248251.13.0",
+          "vram": "0x0039abe8",
+          "vu_mem_offset": "0x0000",
+          "slice_offset": 0,
+          "size": 2048,
+          "section": ".vutext",
+          "matched": true
+        },
+        {
+          "overlay_index": 1,
+          "ovlytab_name": ".DVP.overlay..unknvma.900248251.312.1",
+          "vram": "0x0039b3f0",
+          "vu_mem_offset": "0x0800",
+          "slice_offset": 2048,
+          "size": 2048,
+          "section": ".vutext",
+          "matched": true
+        },
+        {
+          "overlay_index": 2,
+          "ovlytab_name": ".DVP.overlay..unknvma.900248251.624.2",
+          "vram": "0x0039bbf8",
+          "vu_mem_offset": "0x1000",
+          "slice_offset": 4096,
+          "size": 696,
+          "section": ".vutext",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "name": "vu1_prog_0039bec8",
+      "source": "vu1/vu1_prog_0039bec8.vsm",
+      "section": ".vutext",
+      "base_vram": "0x0039bec8",
+      "total_size": 4840,
+      "slices": [
+        {
+          "overlay_index": 3,
+          "ovlytab_name": ".DVP.overlay..0x0.900248315.13.0",
+          "vram": "0x0039bec8",
+          "vu_mem_offset": "0x0000",
+          "slice_offset": 0,
+          "size": 2048,
+          "section": ".vutext",
+          "matched": true
+        },
+        {
+          "overlay_index": 4,
+          "ovlytab_name": ".DVP.overlay..unknvma.900248315.312.1",
+          "vram": "0x0039c6d0",
+          "vu_mem_offset": "0x0800",
+          "slice_offset": 2048,
+          "size": 2048,
+          "section": ".vutext",
+          "matched": true
+        },
+        {
+          "overlay_index": 5,
+          "ovlytab_name": ".DVP.overlay..unknvma.900248315.624.2",
+          "vram": "0x0039ced8",
+          "vu_mem_offset": "0x1000",
+          "slice_offset": 4096,
+          "size": 744,
+          "section": ".vutext",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "name": "vu1_prog_0039d1d8",
+      "source": "vu1/vu1_prog_0039d1d8.vsm",
+      "section": ".vutext",
+      "base_vram": "0x0039d1d8",
+      "total_size": 5368,
+      "slices": [
+        {
+          "overlay_index": 6,
+          "ovlytab_name": ".DVP.overlay..0x0.900248507.13.0",
+          "vram": "0x0039d1d8",
+          "vu_mem_offset": "0x0000",
+          "slice_offset": 0,
+          "size": 2048,
+          "section": ".vutext",
+          "matched": true
+        },
+        {
+          "overlay_index": 7,
+          "ovlytab_name": ".DVP.overlay..unknvma.900248507.313.1",
+          "vram": "0x0039d9e0",
+          "vu_mem_offset": "0x0800",
+          "slice_offset": 2048,
+          "size": 2048,
+          "section": ".vutext",
+          "matched": true
+        },
+        {
+          "overlay_index": 8,
+          "ovlytab_name": ".DVP.overlay..unknvma.900248507.616.2",
+          "vram": "0x0039e1e8",
+          "vu_mem_offset": "0x1000",
+          "slice_offset": 4096,
+          "size": 1272,
+          "section": ".vutext",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "name": "vu1_prog_0039e6f8",
+      "source": "vu1/vu1_prog_0039e6f8.vsm",
+      "section": ".vutext",
+      "base_vram": "0x0039e6f8",
+      "total_size": 5896,
+      "slices": [
+        {
+          "overlay_index": 9,
+          "ovlytab_name": ".DVP.overlay..0x0.900248763.13.0",
+          "vram": "0x0039e6f8",
+          "vu_mem_offset": "0x0000",
+          "slice_offset": 0,
+          "size": 2048,
+          "section": ".vutext",
+          "matched": true
+        },
+        {
+          "overlay_index": 10,
+          "ovlytab_name": ".DVP.overlay..unknvma.900248763.314.1",
+          "vram": "0x0039ef00",
+          "vu_mem_offset": "0x0800",
+          "slice_offset": 2048,
+          "size": 2048,
+          "section": ".vutext",
+          "matched": true
+        },
+        {
+          "overlay_index": 11,
+          "ovlytab_name": ".DVP.overlay..unknvma.900248763.612.2",
+          "vram": "0x0039f708",
+          "vu_mem_offset": "0x1000",
+          "slice_offset": 4096,
+          "size": 1800,
+          "section": ".vutext",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "name": "vu1_prog_0039fe28",
+      "source": "vu1/vu1_prog_0039fe28.vsm",
+      "section": ".vutext",
+      "base_vram": "0x0039fe28",
+      "total_size": 6480,
+      "slices": [
+        {
+          "overlay_index": 12,
+          "ovlytab_name": ".DVP.overlay..0x0.900249019.13.0",
+          "vram": "0x0039fe28",
+          "vu_mem_offset": "0x0000",
+          "slice_offset": 0,
+          "size": 2048,
+          "section": ".vutext",
+          "matched": true
+        },
+        {
+          "overlay_index": 13,
+          "ovlytab_name": ".DVP.overlay..unknvma.900249019.312.1",
+          "vram": "0x003a0630",
+          "vu_mem_offset": "0x0800",
+          "slice_offset": 2048,
+          "size": 2048,
+          "section": ".vutext",
+          "matched": true
+        },
+        {
+          "overlay_index": 14,
+          "ovlytab_name": ".DVP.overlay..unknvma.900249019.607.2",
+          "vram": "0x003a0e38",
+          "vu_mem_offset": "0x1000",
+          "slice_offset": 4096,
+          "size": 2048,
+          "section": ".vutext",
+          "matched": true
+        },
+        {
+          "overlay_index": 15,
+          "ovlytab_name": ".DVP.overlay..unknvma.900249019.909.3",
+          "vram": "0x003a1640",
+          "vu_mem_offset": "0x1800",
+          "slice_offset": 6144,
+          "size": 336,
+          "section": ".vutext",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "name": "vu1_prog_003a17a8",
+      "source": "vu1/vu1_prog_003a17a8.vsm",
+      "section": ".vutext",
+      "base_vram": "0x003a17a8",
+      "total_size": 14672,
+      "slices": [
+        {
+          "overlay_index": 16,
+          "ovlytab_name": ".DVP.overlay..0x0.73148443.13.0",
+          "vram": "0x003a17a8",
+          "vu_mem_offset": "0x0000",
+          "slice_offset": 0,
+          "size": 2048,
+          "section": ".vutext",
+          "matched": true
+        },
+        {
+          "overlay_index": 17,
+          "ovlytab_name": ".DVP.overlay..unknvma.73148443.320.1",
+          "vram": "0x003a1fb0",
+          "vu_mem_offset": "0x0800",
+          "slice_offset": 2048,
+          "size": 2048,
+          "section": ".vutext",
+          "matched": true
+        },
+        {
+          "overlay_index": 18,
+          "ovlytab_name": ".DVP.overlay..unknvma.73148443.609.2",
+          "vram": "0x003a27b8",
+          "vu_mem_offset": "0x1000",
+          "slice_offset": 4096,
+          "size": 2048,
+          "section": ".vutext",
+          "matched": true
+        },
+        {
+          "overlay_index": 19,
+          "ovlytab_name": ".DVP.overlay..unknvma.73148443.890.3",
+          "vram": "0x003a2fc0",
+          "vu_mem_offset": "0x1800",
+          "slice_offset": 6144,
+          "size": 2048,
+          "section": ".vutext",
+          "matched": true
+        },
+        {
+          "overlay_index": 20,
+          "ovlytab_name": ".DVP.overlay..unknvma.73148443.1194.4",
+          "vram": "0x003a37c8",
+          "vu_mem_offset": "0x2000",
+          "slice_offset": 8192,
+          "size": 2048,
+          "section": ".vutext",
+          "matched": true
+        },
+        {
+          "overlay_index": 21,
+          "ovlytab_name": ".DVP.overlay..unknvma.73148443.1478.5",
+          "vram": "0x003a3fd0",
+          "vu_mem_offset": "0x2800",
+          "slice_offset": 10240,
+          "size": 2048,
+          "section": ".vutext",
+          "matched": true
+        },
+        {
+          "overlay_index": 22,
+          "ovlytab_name": ".DVP.overlay..unknvma.73148443.1787.6",
+          "vram": "0x003a47d8",
+          "vu_mem_offset": "0x3000",
+          "slice_offset": 12288,
+          "size": 2048,
+          "section": ".vutext",
+          "matched": true
+        },
+        {
+          "overlay_index": 23,
+          "ovlytab_name": ".DVP.overlay..unknvma.73148443.2085.7",
+          "vram": "0x003a4fe0",
+          "vu_mem_offset": "0x3800",
+          "slice_offset": 14336,
+          "size": 336,
+          "section": ".vutext",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "name": "vu1_prog_003d8468",
+      "source": "vu1/vu1_prog_003d8468.vsm",
+      "section": ".vutext",
+      "base_vram": "0x003d8468",
+      "total_size": 6640,
+      "slices": [
+        {
+          "overlay_index": 26,
+          "ovlytab_name": ".DVP.overlay..0x0.1651855787.13.0",
+          "vram": "0x003d8468",
+          "vu_mem_offset": "0x0000",
+          "slice_offset": 0,
+          "size": 2048,
+          "section": ".vutext",
+          "matched": true
+        },
+        {
+          "overlay_index": 27,
+          "ovlytab_name": ".DVP.overlay..unknvma.1651855787.310.1",
+          "vram": "0x003d8c70",
+          "vu_mem_offset": "0x0800",
+          "slice_offset": 2048,
+          "size": 2048,
+          "section": ".vutext",
+          "matched": true
+        },
+        {
+          "overlay_index": 28,
+          "ovlytab_name": ".DVP.overlay..unknvma.1651855787.594.2",
+          "vram": "0x003d9478",
+          "vu_mem_offset": "0x1000",
+          "slice_offset": 4096,
+          "size": 2048,
+          "section": ".vutext",
+          "matched": true
+        },
+        {
+          "overlay_index": 29,
+          "ovlytab_name": ".DVP.overlay..unknvma.1651855787.901.3",
+          "vram": "0x003d9c80",
+          "vu_mem_offset": "0x1800",
+          "slice_offset": 6144,
+          "size": 496,
+          "section": ".vutext",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "name": "vu1_data_003ec468",
+      "source": "vu1/vu1_data_003ec468.vsm",
+      "section": ".vudata",
+      "base_vram": "0x003ec468",
+      "total_size": 2528,
+      "slices": [
+        {
+          "overlay_index": 24,
+          "ovlytab_name": ".DVP.overlay..0x0.304417731.11.0",
+          "vram": "0x003ec468",
+          "vu_mem_offset": "0x0000",
+          "slice_offset": 0,
+          "size": 2048,
+          "section": ".vudata",
+          "matched": true
+        },
+        {
+          "overlay_index": 25,
+          "ovlytab_name": ".DVP.overlay..0x800.3995619851.283.1",
+          "vram": "0x003ecc70",
+          "vu_mem_offset": "0x0800",
+          "slice_offset": 2048,
+          "size": 480,
+          "section": ".vudata",
+          "matched": true
+        }
+      ]
+    },
+    {
+      "name": "vu1_data_003ece80",
+      "source": "vu1/vu1_data_003ece80.vsm",
+      "section": ".vudata",
+      "base_vram": "0x003ece80",
+      "total_size": 528,
+      "slices": [
+        {
+          "overlay_index": 30,
+          "ovlytab_name": ".DVP.overlay..0x0.3541269358.104.0",
+          "vram": "0x003ece80",
+          "vu_mem_offset": "0x0000",
+          "slice_offset": 0,
+          "size": 528,
+          "section": ".vudata",
+          "matched": true
+        }
+      ]
+    }
+  ]
+}

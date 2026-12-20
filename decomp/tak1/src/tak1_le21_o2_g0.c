@@ -1,0 +1,92 @@
+#include "ps2_vu0_mmi.h"
+
+s32 func_00336280(s32 a0, s32 a1) {
+s32 a0_1 = 0;
+s32 a0_2 = 0;
+s32 a1_1 = 0;
+s32 v0 = 0;
+s32 v0_2 = 0;
+s32 v0_3 = 0;
+s32 v1 = 0;
+(void)a0_1;
+(void)a0_2;
+(void)a1_1;
+(void)v0;
+(void)v0_2;
+(void)v0_3;
+(void)v1;
+(void)a0;
+(void)a1;
+v0 = 1408;
+a1_1 = a1 * v0;
+v0 = a1_1 + a0;
+v1 = *(s32 *)PS2_PTR(v0 + 848);
+a1_1 = a1_1 + 432;
+a0_1 = a0 + a1_1;
+v0_2 = *(s16 *)PS2_PTR(v1 + 232);
+a1_1 = *(s32 *)PS2_PTR(v1 + 236);
+a0_2 = a0_1 + v0_2;
+v0_3 = PS2_CALLFN(s32, (s32), a1_1)(a0_2);
+return v0_3;
+return 0;
+}
+s32 func_0033E048(s32 a0, s32 a1) {
+s32 a0_1 = 0;
+s32 a0_2 = 0;
+s32 a1_1 = 0;
+s32 v0 = 0;
+s32 v0_2 = 0;
+s32 v0_3 = 0;
+s32 v1 = 0;
+(void)a0_1;
+(void)a0_2;
+(void)a1_1;
+(void)v0;
+(void)v0_2;
+(void)v0_3;
+(void)v1;
+(void)a0;
+(void)a1;
+v0 = 1408;
+a1_1 = a1 * v0;
+v0 = a1_1 + a0;
+v1 = *(s32 *)PS2_PTR(v0 + 29344);
+a1_1 = a1_1 + 28928;
+a0_1 = a0 + a1_1;
+v0_2 = *(s16 *)PS2_PTR(v1 + 160);
+a1_1 = *(s32 *)PS2_PTR(v1 + 164);
+a0_2 = a0_1 + v0_2;
+v0_3 = PS2_CALLFN(s32, (s32), a1_1)(a0_2);
+return v0_3;
+return 0;
+}
+s32 func_0033E088(s32 a0, s32 a1) {
+s32 a0_1 = 0;
+s32 a0_2 = 0;
+s32 a1_1 = 0;
+s32 v0 = 0;
+s32 v0_2 = 0;
+s32 v0_3 = 0;
+s32 v1 = 0;
+(void)a0_1;
+(void)a0_2;
+(void)a1_1;
+(void)v0;
+(void)v0_2;
+(void)v0_3;
+(void)v1;
+(void)a0;
+(void)a1;
+v0 = 1408;
+a1_1 = a1 * v0;
+v0 = a1_1 + a0;
+v1 = *(s32 *)PS2_PTR(v0 + 29344);
+a1_1 = a1_1 + 28928;
+a0_1 = a0 + a1_1;
+v0_2 = *(s16 *)PS2_PTR(v1 + 224);
+a1_1 = *(s32 *)PS2_PTR(v1 + 228);
+a0_2 = a0_1 + v0_2;
+v0_3 = PS2_CALLFN(s32, (s32), a1_1)(a0_2);
+return v0_3;
+return 0;
+}
