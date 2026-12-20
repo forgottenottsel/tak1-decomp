@@ -1,6 +1,11 @@
 # Tak and the Power of Juju (PS2 US / SLUS-20519) — Clean-Room Decompilation
 
-Track live progress on [ByteMatch](https://bytematch.dev/projects/forgottenottsel/tak1-decomp).
+[![Matched Functions](https://img.shields.io/endpoint?url=https%3A%2F%2Fforgottenottsel.github.io%2Ftak1-decomp%2Fbadges%2Ffunctions.json)](https://forgottenottsel.github.io/tak1-decomp/)
+[![Matched Code](https://img.shields.io/endpoint?url=https%3A%2F%2Fforgottenottsel.github.io%2Ftak1-decomp%2Fbadges%2Fcode.json)](https://forgottenottsel.github.io/tak1-decomp/)
+[![Complete Units](https://img.shields.io/endpoint?url=https%3A%2F%2Fforgottenottsel.github.io%2Ftak1-decomp%2Fbadges%2Funits.json)](https://forgottenottsel.github.io/tak1-decomp/)
+
+- **Live Progress Dashboard:** [https://forgottenottsel.github.io/tak1-decomp/](https://forgottenottsel.github.io/tak1-decomp/)
+- **Raw Objdiff Report:** [`decomp/tak1/progress/report.json`](decomp/tak1/progress/report.json) (also uploaded as the `us_report` CI artifact)
 
 ## Current Progress
 
