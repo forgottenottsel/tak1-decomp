@@ -5,20 +5,20 @@ typedef struct {
     u8 pad[8];
     s16 adj;
     u16 pada;
-    void (*fn)(void *self, s32 flags);
+    s32 fn;
 } Vt_2e64f8;
 
 typedef struct Node_2e64f8 {
-    struct Node_2e64f8 *free_next;
+    s32 free_next; /* struct Node_2e64f8 * */
     u32 pad4;
-    Vt_2e64f8 *vt;
-    struct Node_2e64f8 *prev;
-    struct Node_2e64f8 *next;
+    s32 vt; /* Vt_2e64f8 * */
+    s32 prev; /* struct Node_2e64f8 * */
+    s32 next; /* struct Node_2e64f8 * */
 } Node_2e64f8;
 
 typedef struct {
-    Node_2e64f8 *head;
-    Node_2e64f8 *tail;
+    s32 head; /* Node_2e64f8 * */
+    s32 tail; /* Node_2e64f8 * */
     u32 pad8;
     s32 count;
 } List_2e64f8;
@@ -26,7 +26,7 @@ typedef struct {
 typedef struct {
     u8 pad[0x3c];
     List_2e64f8 list;
-    Node_2e64f8 *free;
+    s32 free; /* Node_2e64f8 * */
 } Pool_2e64f8;
 
 void func_002E64F8(Pool_2e64f8 *self, Node_2e64f8 *n) {
@@ -35,22 +35,22 @@ void func_002E64F8(Pool_2e64f8 *self, Node_2e64f8 *n) {
         return;
     }
     l = &self->list;
-    if (self->list.head == n) {
+    if (((Node_2e64f8 *)PS2_PTR(self->list.head)) == n) {
         self->list.head = n->next;
     } else {
-        n->prev->next = n->next;
+        ((struct Node_2e64f8 *)PS2_PTR(n->prev))->next = n->next;
     }
-    if (l->tail == n) {
+    if (((Node_2e64f8 *)PS2_PTR(l->tail)) == n) {
         l->tail = n->prev;
     } else {
-        n->next->prev = n->prev;
+        ((struct Node_2e64f8 *)PS2_PTR(n->next))->prev = n->prev;
     }
     n->prev = 0;
     n->next = 0;
     l->count--;
     if (n != 0) {
-        n->vt->fn((u8 *)n + n->vt->adj, 2);
+        PS2_CALLFN(void, (void *self, s32 flags), ((Vt_2e64f8 *)PS2_PTR(n->vt))->fn)((u8 *)n + ((Vt_2e64f8 *)PS2_PTR(n->vt))->adj, 2);
         n->free_next = self->free;
-        self->free = n;
+        self->free = PS2_ADDR(n);
     }
 }

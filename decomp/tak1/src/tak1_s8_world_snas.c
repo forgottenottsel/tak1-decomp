@@ -226,9 +226,6 @@ void av1_s8wh_002a01a0(void) {
 }
 
 /* 0x002af1f8 (8 B) */
-s32 av1_s8wh_002af1f8(void) {
-    return 1;
-}
 
 /* 0x002d64d8 (76 B) */
 u8 *av1_s8wh_002d64d8(u8 *dst, const u8 *src) {

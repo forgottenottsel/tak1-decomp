@@ -1,4 +1,5 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 
 /*
  * Tak 1 (SLUS-20519) Sprint 8 GameCore functions in 0x00100000..0x0015ffff
@@ -18,7 +19,7 @@ u8 *av1_s8gc_ptr32_read(const void *base, s32 off);
 typedef struct {
     s16 delta;
     u16 pad;
-    void (*fn)(void);
+    s32 fn;
 } Av1S8GcG8BVtSlot;
 
 typedef struct {
@@ -37,13 +38,6 @@ extern s32 av1_s8gc_g_00420b00;
 extern u8 *av1_s8gc_g_00421508;
 extern u8 *av1_s8gc_g_0042151c;
 extern u8 *av1_s8gc_g_00421520;
-#if defined(__mips__)
-extern void *av1_s8gc_g_00421548[2];
-extern void *av1_s8gc_g_00421598[2];
-#else
-extern void *av1_s8gc_g_00421548[4];
-extern void *av1_s8gc_g_00421598[4];
-#endif
 extern u8 *av1_s8gc_g_00421628;
 extern u8 av1_s8gc_g_00421634;
 extern Av1S8GcG8B434930 av1_s8gc_g_00434930;
@@ -77,14 +71,14 @@ void av1_s8gc_0011f118(void) {
     if (av1_s8gc_g_0042151c != NULL) {
         const u8 *vt = AV1_S8G8B_RD_PTR(av1_s8gc_g_0042151c, 0x1a0);
         const Av1S8GcG8BVtSlot *slot = (const Av1S8GcG8BVtSlot *)(vt + 8);
-        ((FnVpi)slot->fn)(av1_s8gc_g_0042151c + (s32)slot->delta, 3);
+        ((FnVpi)PS2_CALLFN(void, (void), slot->fn))(av1_s8gc_g_0042151c + (s32)slot->delta, 3);
     }
     for (i = 0; i < 7; i++) {
         u8 *obj = (u8 *)av1_s8gc_g_00434b50[i];
         if (obj != NULL) {
             const u8 *vt = AV1_S8G8B_RD_PTR(obj, 0x1a0);
             const Av1S8GcG8BVtSlot *slot = (const Av1S8GcG8BVtSlot *)(vt + 8);
-            ((FnVpi)slot->fn)(obj + (s32)slot->delta, 3);
+            ((FnVpi)PS2_CALLFN(void, (void), slot->fn))(obj + (s32)slot->delta, 3);
             av1_s8gc_g_00434b50[i] = NULL;
         }
     }
@@ -95,34 +89,6 @@ void av1_s8gc_0011f118(void) {
     }
 }
 
-void av1_s8gc_0011db60(void) {
-    typedef void (*FnVpi)(void *, s32);
-    s32 i;
-    u8 *p = av1_s8gc_g_00421508;
-    if (p != NULL) {
-        const u8 *vt = AV1_S8G8B_RD_PTR(p, 0x1a0);
-        const Av1S8GcG8BVtSlot *slot = (const Av1S8GcG8BVtSlot *)(vt + 8);
-        ((FnVpi)slot->fn)(p + (s32)slot->delta, 3);
-        av1_s8gc_g_00421508 = NULL;
-    }
-    for (i = 0; i < 4; i++) {
-        u8 *q1 = (u8 *)av1_s8gc_g_00421548[i];
-        u8 *q2;
-        if (q1 != NULL) {
-            const u8 *vt = AV1_S8G8B_RD_PTR(q1, 0x1a0);
-            const Av1S8GcG8BVtSlot *slot = (const Av1S8GcG8BVtSlot *)(vt + 8);
-            ((FnVpi)slot->fn)(q1 + (s32)slot->delta, 3);
-            av1_s8gc_g_00421548[i] = NULL;
-        }
-        q2 = (u8 *)av1_s8gc_g_00421598[i];
-        if (q2 != NULL) {
-            const u8 *vt = AV1_S8G8B_RD_PTR(q2, 0x1a0);
-            const Av1S8GcG8BVtSlot *slot = (const Av1S8GcG8BVtSlot *)(vt + 8);
-            ((FnVpi)slot->fn)(q2 + (s32)slot->delta, 3);
-            av1_s8gc_g_00421598[i] = NULL;
-        }
-    }
-}
 
 void av1_s8gc_001400e0(u8 *a0) {
     u8 *g = av1_s8gc_g_00421628;

@@ -1,4 +1,5 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 
 extern s32 av1_s9w7s1_fn_0021d158(s32 a0);
 extern void *av1_s9w7s1_fn_00364310(s32 a0, s32 a1, u32 a2);
@@ -32,13 +33,13 @@ struct av1_s9w7s1_dst_elem {
 
 struct av1_s9w7s1_obj {
     u8 pad0[8];
-    struct av1_s9w7s1_dst_elem *elems;
+    s32 elems; /* struct av1_s9w7s1_dst_elem * */
     u32 count;
 };
 
 struct av1_s9w7s1_self {
-    u8 *vtbl;
-    struct av1_s9w7s1_obj *f4;
+    s32 vtbl; /* u8 * */
+    s32 f4; /* struct av1_s9w7s1_obj * */
 };
 
 s32 av1_s9w7s1_002fd448(void *arg0_raw, void *arg1_raw, u32 arg2) {
@@ -47,16 +48,16 @@ s32 av1_s9w7s1_002fd448(void *arg0_raw, void *arg1_raw, u32 arg2) {
     s32 tmp_s0;
     u32 i;
 
-    if (arg0->f4 != NULL) {
-        av1_s9w7s1_fn_003643c0(arg0->f4, 3);
+    if (arg0->f4 != 0) {
+        av1_s9w7s1_fn_003643c0((struct av1_s9w7s1_obj *)PS2_PTR(arg0->f4), 3);
     }
     if (arg1_raw == NULL) {
-        arg0->f4 = NULL;
+        arg0->f4 = 0;
         return 1;
     }
-    tmp_s0 = (*(s32 (**)(void *))(arg0->vtbl + 0x7C))((u8 *)arg0 + *(s16 *)(arg0->vtbl + 0x78));
+    tmp_s0 = (*(s32 (**)(void *))(((u8 *)PS2_PTR(arg0->vtbl)) + 0x7C))((u8 *)arg0 + *(s16 *)(((u8 *)PS2_PTR(arg0->vtbl)) + 0x78));
     obj = (struct av1_s9w7s1_obj *)av1_s9w7s1_fn_00364310(av1_s9w7s1_fn_0021d158(0x18), tmp_s0, arg2);
-    arg0->f4 = obj;
+    arg0->f4 = PS2_ADDR(obj);
     if (obj == NULL) {
         return 0;
     }

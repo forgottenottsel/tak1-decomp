@@ -1,4 +1,5 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 
 typedef struct {
     u8 pad[0x10];
@@ -13,7 +14,7 @@ typedef struct {
     u8 pad24[0x2c];
     u8 f50;
     u8 pad51[0x13];
-    Sub102338 *f64;
+    s32 f64; /* Sub102338 * */
     u8 pad68[0x104];
     s32 f16c;
     f32 prev_pos[3];
@@ -31,7 +32,7 @@ void av1_gp1_00102338(register Obj102338 *a0, f32 f12, u32 *a1, s32 a2) {
     av1_fn_00380e38(a1, 0, 0x14);
     if (a0->f50 != 0) {
         if (av1_fn_00105130(a0) == 2 ||
-            (a0->f64 != 0 && a0->f64->f10 != 5) ||
+            (a0->f64 != 0 && ((Sub102338 *)PS2_PTR(a0->f64))->f10 != 5) ||
             a0->f16c != 0) {
             av1_fn_00102f60(a0, 1, 0, a1);
         }

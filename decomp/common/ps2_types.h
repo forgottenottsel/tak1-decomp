@@ -54,6 +54,17 @@ typedef s32      b32;
 #define OPENTAK_PACKED
 #endif
 
+#ifdef __cplusplus
+typedef bool ps2_bool8;
+#define PS2_BOOL8_FALSE false
+#define PS2_BOOL8_TRUE  true
+#else
+typedef enum {
+    PS2_BOOL8_FALSE = 0,
+    PS2_BOOL8_TRUE = 1
+} OPENTAK_PACKED ps2_bool8;
+#endif
+
 /* Host-only: a struct type that may alias any object (block copies through a typed stack array).
  * ee-gcc 2.95 has no may_alias and needs none, so it expands to nothing there and the PS2 code is unchanged. */
 #if (defined(__GNUC__) && (__GNUC__ >= 3)) || defined(__clang__)

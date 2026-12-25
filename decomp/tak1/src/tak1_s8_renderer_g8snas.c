@@ -1,15 +1,16 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 
 /* Tak 1 (SLUS-20519) Sprint 8 Renderer (-O2 -G8 -snas -fno-common). */
 
 typedef struct {
-    char *pat;
-    char *rep;
+    s32 pat; /* char * */
+    s32 rep; /* char * */
 } Av1S8RnPair;
 
 typedef struct Av1S8RnNode8440 {
     u32 f0;
-    struct Av1S8RnNode8440 *next;
+    s32 next; /* struct Av1S8RnNode8440 * */
     u32 pad8;
     char name[0x0c];
     s32 f18;
@@ -24,15 +25,15 @@ typedef struct OPENTAK_PACKED {
 typedef struct {
     u16 f0;
     u16 pad2;
-    u8 *f4;
-    u8 *f8;
+    s32 f4; /* u8 * */
+    s32 f8; /* u8 * */
     u8 buf[1];
 } Av1S8RnObj9408;
 
 typedef struct Av1S8RnNode8DE8 {
-    void *f0;
-    struct Av1S8RnNode8DE8 *child;
-    struct Av1S8RnNode8DE8 *next;
+    s32 f0;
+    s32 child; /* struct Av1S8RnNode8DE8 * */
+    s32 next; /* struct Av1S8RnNode8DE8 * */
     u8 padc[8];
     s32 f14;
 } Av1S8RnNode8DE8;
@@ -67,11 +68,11 @@ void av1_s8rn_00286dc0(char *dst, char *src) {
     av1_s8rn_c_0038131c_vpp(dst, src);
     av1_s8rn_c_00385348_vp(dst);
     if (p != NULL) {
-        while (p->pat != NULL) {
-            char *hit = av1_s8rn_c_003854b0_ppp(dst, p->pat);
+        while (p->pat != 0) {
+            char *hit = av1_s8rn_c_003854b0_ppp(dst, (char *)PS2_PTR(p->pat));
             if (hit != NULL) {
                 *hit = '\0';
-                av1_s8rn_c_00380ef8_vpp(dst, p->rep);
+                av1_s8rn_c_00380ef8_vpp(dst, (char *)PS2_PTR(p->rep));
                 return;
             }
             p++;
@@ -82,8 +83,8 @@ void av1_s8rn_00286dc0(char *dst, char *src) {
 s32 av1_s8rn_00299408(Av1S8RnObj9408 *a0, Av1S8RnRelocTbl8 *a1, void **out0, u32 *out1) {
     u32 n = a0->f0;
     u8 *p = a0->buf;
-    a0->f4 = p;
-    a0->f8 = p + (n * 0x11U);
+    a0->f4 = PS2_ADDR(p);
+    a0->f8 = PS2_ADDR(p + (n * 0x11U));
     if (av1_s8rn_gp_00429bfc != 0U) {
         a1->flags |= 1U;
         *out0 = NULL;
@@ -103,7 +104,7 @@ Av1S8RnNode8440 *av1_s8rn_00298360(void *a0, void *a1, void *a2) {
         if (av1_s8rn_c_00298878_ipp(p, a0) != 0) {
             return p;
         }
-        p = p->next;
+        p = (struct Av1S8RnNode8440 *)PS2_PTR(p->next);
     }
     p = av1_s8rn_gp_00429b78;
     while (p != NULL) {
@@ -111,11 +112,11 @@ Av1S8RnNode8440 *av1_s8rn_00298360(void *a0, void *a1, void *a2) {
             av1_s8rn_c_002988b0_vpp(p, a0);
             return p;
         }
-        p = p->next;
+        p = (struct Av1S8RnNode8440 *)PS2_PTR(p->next);
     }
     p = (Av1S8RnNode8440 *)av1_s8rn_c_002982a8_vp(av1_s8rn_c_0021d158_pu(0x4cU));
     p->f0 = 0U;
-    p->next = av1_s8rn_gp_00429b78;
+    p->next = PS2_ADDR(av1_s8rn_gp_00429b78);
     av1_s8rn_gp_00429b78 = p;
     av1_s8rn_c_002984d0_vppp(p, a1, a2);
     av1_s8rn_c_002988b0_vpp(p, a0);

@@ -1,4 +1,5 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 
 #ifndef OPENTAK_I2P
 #if defined(__mips__)
@@ -17,7 +18,7 @@ typedef struct {
     u8 pad0[0xF0];
     s32 unkF0[4];
     u8 pad1[0x174 - 0x100];
-    u8 *unk174;
+    s32 unk174; /* u8 * */
 } A4Struct;
 
 extern u32 av1_s9w1s3_gp_0042ab6c;
@@ -44,7 +45,7 @@ void av1_s9w1s3_002dc2c0(u8 *arg0, s32 arg1) {
     if (temp_a0 != NULL) {
         av1_s9w1s3_fn_002db418(temp_a0, 3);
     }
-    av1_s9w1s3_fn_002c23d0((*(A4Struct **)(arg0 + 0xA4))->unk174);
+    av1_s9w1s3_fn_002c23d0((u8 *)PS2_PTR((*(A4Struct **)(arg0 + 0xA4))->unk174));
     for (var_s0 = 0; var_s0 < 4; var_s0++) {
         temp_a0_2 = *(A4Struct **)(arg0 + 0xA4);
         if (temp_a0_2->unkF0[var_s0] != 0) {

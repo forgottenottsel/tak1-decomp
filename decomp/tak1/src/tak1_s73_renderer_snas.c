@@ -3443,11 +3443,7 @@ extern const f32 av1_s73rn_ro_0042b864;
 extern void av1_s73rn_c_0028df88_vpp(void *a0, void *a1);
 extern void av1_s73rn_c_0028e020_vpp(void *a0, void *a1); /* also av1_s73rn_0028e020 */
 extern void av1_s73rn_c_002912a0_vp(void *p);
-#if defined(__mips__)
 extern void av1_s73rn_c_00292a90_vp4(void *a0, void *a1, void *a2, ...);
-#else
-extern void av1_s73rn_c_00292a90_vp4(void *a0, void *a1, void *a2, s32 a3);
-#endif
 extern void av1_s73rn_c_00297138_vpp(void *a0, void *a1);
 extern void av1_s73rn_c_00297228_vp(void *p);
 extern f32 av1_s73rn_c_0037cbc8_ff(f32 x);

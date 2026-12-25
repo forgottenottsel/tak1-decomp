@@ -5,7 +5,7 @@ extern void *av1_g_0042cca4;
 extern void av1_fn_0027edf0(void *a0, ps2_u128 a1);
 
 typedef struct {
-    void **data;
+    s32 data;
     s32 count;
 } Hand6VecB2e8;
 
@@ -16,7 +16,7 @@ static __inline__ void **hand6_vec_at_b2e8(Hand6VecB2e8 *v, s32 idx)
     } else if (idx >= v->count) {
         return NULL;
     }
-    return v->data + idx;
+    return ((void **)PS2_PTR(v->data)) + idx;
 }
 
 void func_0027B2E8(Hand6VecB2e8 **a0, s32 a1, ps2_u128 a2)

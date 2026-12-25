@@ -1,4 +1,5 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 
 /*
  * Tak 1 (SLUS-20519) Sprint 8 GameCore functions in 0x00100000..0x0015ffff
@@ -18,7 +19,7 @@ u8 *av1_s8gc_ptr32_read(const void *base, s32 off);
 typedef struct {
     s16 d;
     u16 pad;
-    void (*fn)(void);
+    s32 fn;
 } Av1S8GcG0BVtSlot;
 
 extern const char av1_s8gc_ro_003f0560[];
@@ -45,7 +46,7 @@ extern void *av1_s8gc_c_00345850_vpifffff(void *, s32, f32, f32, f32, f32, f32);
 void av1_s8gc_00119438(u8 *a0, s32 a1) {
     const u8 *vt = AV1_S8G0B_RD_PTR(a0, 0x1a0);
     const Av1S8GcG0BVtSlot *slot = (const Av1S8GcG0BVtSlot *)(vt + 0x368);
-    ((void (*)(void *))slot->fn)(a0 + (s32)slot->d);
+    ((void (*)(void *))PS2_CALLFN(void, (void), slot->fn))(a0 + (s32)slot->d);
     if (a1 == 0xe) {
         u8 *sub = a0 + 0xd2b0;
         av1_s8gc_c_0033bd40_vp(sub);

@@ -1,4 +1,5 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 
 #ifndef OPENTAK_I2P
 #if defined(__mips__)
@@ -15,11 +16,11 @@ static inline u8 *opentak_addr_ptr(const void *p) { volatile uintptr_t v = (uint
 
 struct S_2bce68 {
     u8 pad[0xf0];
-    u8 *arr[1];
+    s32 arr[1]; /* u8 * */
 };
 
 s32 av1_g50_002bce68(struct S_2bce68 *a0, s32 a1, s32 **a2) {
-    u8 *obj = a0->arr[a1];
+    u8 *obj = (u8 *)PS2_PTR(a0->arr[a1]);
     s32 idx;
     void (*fn)(struct S_2bce68 *, s32, s32);
     if (obj != 0 && *(s32 *)(*(u8 **)(obj + 0x1c) + 0x38) != 0) {

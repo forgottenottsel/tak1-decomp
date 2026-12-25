@@ -1,4 +1,5 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 #if !defined(__mips__)
 #include <stdint.h>
 #include <string.h>
@@ -29,7 +30,7 @@ extern volatile u32 av1_s7as_scratch_dummy[16];
 #endif
 
 typedef struct Av1S7AsPadSlot {
-    u8 *buf;
+    s32 buf; /* u8 * */
     u32 words[3];
     s32 active;
     u32 tail[2];
@@ -37,7 +38,7 @@ typedef struct Av1S7AsPadSlot {
 
 typedef struct Av1S7AsStrm {
     u8 pad0[0x40];
-    u8 *inner;
+    s32 inner; /* u8 * */
 } Av1S7AsStrm;
 
 typedef struct Av1S7AsCmdPair {
@@ -298,8 +299,8 @@ s32 av1_s7as_003806f0(u8 *p) {
 typedef struct Av1S7AsSifQ {
     u32 val;
     u32 f4;
-    u8 *p8;
-    u8 *pc;
+    s32 p8; /* u8 * */
+    s32 pc; /* u8 * */
 } Av1S7AsSifQ;
 
 /* 0x0038d590 (52 B) */

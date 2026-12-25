@@ -9,12 +9,12 @@
 typedef struct {
     u32 length;
     s32 cie_delta;
-    u8 *pc_begin;
+    s32 pc_begin; /* u8 * */
     u32 pc_range;
 } Fde_215238;
 
 typedef struct {
-    Fde_215238 **array;
+    s32 array; /* Fde_215238 ** */
     u32 count;
 } Accu_215238;
 
@@ -29,12 +29,12 @@ void func_00215238(void *fde_p, void *accu_p, void *beg_p, void *end_p) {
         if (this_fde->cie_delta == 0 || this_fde->pc_begin == 0) {
             continue;
         }
-        accu->array[accu->count++] = this_fde;
-        if (this_fde->pc_begin < pc_begin) {
-            pc_begin = this_fde->pc_begin;
+        ((Fde_215238 **)PS2_PTR(accu->array))[accu->count++] = this_fde;
+        if (((u8 *)PS2_PTR(this_fde->pc_begin)) < pc_begin) {
+            pc_begin = (u8 *)PS2_PTR(this_fde->pc_begin);
         }
-        if (this_fde->pc_begin + this_fde->pc_range > pc_end) {
-            pc_end = this_fde->pc_begin + this_fde->pc_range;
+        if (((u8 *)PS2_PTR(this_fde->pc_begin)) + this_fde->pc_range > pc_end) {
+            pc_end = ((u8 *)PS2_PTR(this_fde->pc_begin)) + this_fde->pc_range;
         }
     }
     *beg_ptr = pc_begin;

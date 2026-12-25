@@ -9,7 +9,7 @@ extern u8 av1_g_004257f0[];
 extern void av1_fn_00224a50(void *a0, char *a1);
 
 struct Ent1B25A0 {
-    const char *name;
+    s32 name; /* const char * */
     u8 pad[24];
 };
 
@@ -21,7 +21,7 @@ void func_001B25A0(void *a0)
 
     const char *n;
     av1_fn_00136bf0();
-    n = ((struct Ent1B25A0 *)av1_g_003ded38)[*(s32 *)(s + 4)].name;
+    n = (const char *)PS2_PTR(((struct Ent1B25A0 *)av1_g_003ded38)[*(s32 *)(s + 4)].name);
     buf[0] = av1_g_00422160;
     av1_fn_00380ef8((char *)buf, n);
     av1_fn_00380ef8((char *)buf, (const char *)av1_g_004257f0);

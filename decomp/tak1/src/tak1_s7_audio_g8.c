@@ -1,4 +1,5 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 #if !defined(__mips__)
 #include <stdint.h>
 #include <string.h>
@@ -28,7 +29,7 @@ typedef struct Av1S7AsPair64 {
 
 typedef struct Av1S7AsG8Strm {
     u8 pad0[0x40];
-    u8 *inner;
+    s32 inner; /* u8 * */
 } Av1S7AsG8Strm;
 
 typedef struct Av1S7AsG8Pair64 {
@@ -269,7 +270,7 @@ void av1_s7as_0036eda8(s32 a0, s32 a1, s32 a2) {
 
 /* 0x0036f8e8 (72 B) */
 void av1_s7as_0036f8e8(Av1S7AsG8Strm *s, u32 addr, u32 val) {
-    u8 *p = s->inner;
+    u8 *p = (u8 *)PS2_PTR(s->inner);
     *(u32 *)(p + 0xb0) = 1U;
     *(u32 *)(p + 0xd8) = (addr & 0x0fffffffU) | 0x20000000U;
     *(u32 *)(p + 0xe4) = val;

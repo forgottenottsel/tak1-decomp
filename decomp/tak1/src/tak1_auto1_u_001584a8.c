@@ -6,8 +6,8 @@ void func_001584A8(u8 *o, u8 *src, s32 a2, f32 f) {
     ps2_u128 lo;
 
     if (src != 0) {
-        hi = *(ps2_u128 *)(src + 0x10);
-        lo = *(ps2_u128 *)(src + 0x0);
+        hi = PS2_LQ_FLOOR(src + 0x10);
+        lo = PS2_LQ_FLOOR(src);
         PS2_MMI_MTSAB(PS2_ADDR(src), 0);
         o[0x780] = 1;
         PS2_MMI_QFSRV_NV(lo, hi, lo);

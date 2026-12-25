@@ -1,4 +1,5 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 
 /* Tak 1 (SLUS-20519) Sprint 8 World / HUD tak1_s8_world_snas3 (-G0 -snas -fno-common). */
 
@@ -344,8 +345,8 @@ void av1_s8wh_0030ae00(u8 *self, s32 idx) {
 
 void av1_s8wh_0032ede8(u8 *self, av1_s8wh_u128 q1, av1_s8wh_u128 q2, s32 a3, s32 t0) {
     struct {
-        void *p1;
-        void *p2;
+        s32 p1;
+        s32 p2;
         s32 v;
         s32 pad;
         av1_s8wh_u128 q1;
@@ -354,8 +355,8 @@ void av1_s8wh_0032ede8(u8 *self, av1_s8wh_u128 q1, av1_s8wh_u128 q2, s32 a3, s32
     pkt.q1 = q1;
     pkt.q2 = q2;
     pkt.v = a3;
-    pkt.p1 = &pkt.q1;
-    pkt.p2 = &pkt.q2;
+    pkt.p1 = PS2_ADDR(&pkt.q1);
+    pkt.p2 = PS2_ADDR(&pkt.q2);
     av1_s8wh_c_002c3920(av1_s8wh_g_004442a8, 0x00020028U, &pkt, t0, AV1_OFF(self, 0x200));
     if (t0 != 0) {
         av1_s8wh_c_002c3a80(av1_s8wh_g_004442a8, 0x00020079U, &pkt, self, t0);

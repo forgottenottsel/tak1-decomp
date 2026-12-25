@@ -184,8 +184,9 @@ void av1_s72rn_c_00394918_vpi(void *p, s32 a1) { (void)p; (void)a1; }
 void av1_s72rn_c_0021d348_vp(void *p) { (void)p; }
 void av1_s72rn_c_0021d098_vp(void *p) { (void)p; }
 s32 av1_s72rn_c_002ad0c0_iv(void) { return 0; }
-void av1_s72rn_c_003821d0_vpppp(void *dst, const void *fmt, void *a0, void *a1) {
-    (void)dst; (void)fmt; (void)a0; (void)a1;
+int av1_s72rn_c_003821d0_vpppp(char *dst, const char *fmt, ...) {
+    (void)dst; (void)fmt;
+    return 0;
 }
 void av1_s72rn_c_0023e978_vp(void *p) { (void)p; }
 void av1_s72rn_c_0029cf48_vp(void *p) { (void)p; }

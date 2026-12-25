@@ -217,21 +217,12 @@ extern const Av1S8PhDf58Best av1_s8ph_gp_00427e70;
 extern const u8 av1_s8ph_gp_00427e70[8];
 #endif
 
-#if defined(__mips__)
-extern void *av1_s8ph_g_003e53cc[4];
-extern void *av1_s8ph_g_0042cb10[4];
-extern s32 av1_s8ph_gp_00427e0c[4];
+extern void *av1_s8ph_g_003e53cc[];
+extern void *av1_s8ph_g_0042cb10[];
+extern s32 av1_s8ph_gp_00427e0c[];
 #define AV1_O0_G_003E53CC av1_s8ph_g_003e53cc[0]
 #define AV1_O0_WR_CB10(v) (av1_s8ph_g_0042cb10[0] = (v))
 #define AV1_O0_WR_E0C(v)  (av1_s8ph_gp_00427e0c[0] = (v))
-#else
-extern void *av1_s8ph_g_003e53cc;
-extern void *av1_s8ph_g_0042cb10;
-extern void *av1_s8ph_gp_00427e0c;
-#define AV1_O0_G_003E53CC av1_s8ph_g_003e53cc
-#define AV1_O0_WR_CB10(v) (av1_s8ph_g_0042cb10 = (v))
-#define AV1_O0_WR_E0C(v)  (av1_s8ph_gp_00427e0c = (void *)(uintptr_t)(v))
-#endif
 
 extern u8 av1_s8ph_g_003e54f0[16];
 extern void *av1_s8ph_g_003e5550[4];

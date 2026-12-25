@@ -1,4 +1,5 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 
 /* Byte-matched Tak 1 (SLUS-20519) multi-block & relocated engine/SDK functions. */
 
@@ -34,12 +35,12 @@ void av1_r3_get_tint_00397CF0(u8 *out_dirty, f32 *out_scale) {
 typedef struct Av1VtableSlot {
     s16 delta;
     s16 pad2;
-    void (*fn)(void *self, s32 arg);
+    s32 fn;
 } Av1VtableSlot;
 
 typedef struct Av1VtableObj {
     u8 pad0[0x1a0];
-    const u8 *vptr;
+    s32 vptr; /* const u8 * */
 } Av1VtableObj;
 
 extern Av1VtableObj *av1_slot_0_00421524;
@@ -52,28 +53,28 @@ extern Av1VtableObj *av1_slot_5_00421538;
 void av1_slots_release_0011ECC8(void) {
     const Av1VtableSlot *vt;
     if (av1_slot_0_00421524 != NULL) {
-        vt = (const Av1VtableSlot *)(av1_slot_0_00421524->vptr + 8);
-        vt->fn((u8 *)av1_slot_0_00421524 + vt->delta, 3);
+        vt = (const Av1VtableSlot *)(((const u8 *)PS2_PTR(av1_slot_0_00421524->vptr)) + 8);
+        PS2_CALLFN(void, (void *self, s32 arg), vt->fn)((u8 *)av1_slot_0_00421524 + vt->delta, 3);
     }
     if (av1_slot_1_00421528 != NULL) {
-        vt = (const Av1VtableSlot *)(av1_slot_1_00421528->vptr + 8);
-        vt->fn((u8 *)av1_slot_1_00421528 + vt->delta, 3);
+        vt = (const Av1VtableSlot *)(((const u8 *)PS2_PTR(av1_slot_1_00421528->vptr)) + 8);
+        PS2_CALLFN(void, (void *self, s32 arg), vt->fn)((u8 *)av1_slot_1_00421528 + vt->delta, 3);
     }
     if (av1_slot_2_0042152C != NULL) {
-        vt = (const Av1VtableSlot *)(av1_slot_2_0042152C->vptr + 8);
-        vt->fn((u8 *)av1_slot_2_0042152C + vt->delta, 3);
+        vt = (const Av1VtableSlot *)(((const u8 *)PS2_PTR(av1_slot_2_0042152C->vptr)) + 8);
+        PS2_CALLFN(void, (void *self, s32 arg), vt->fn)((u8 *)av1_slot_2_0042152C + vt->delta, 3);
     }
     if (av1_slot_5_00421538 != NULL) {
-        vt = (const Av1VtableSlot *)(av1_slot_5_00421538->vptr + 8);
-        vt->fn((u8 *)av1_slot_5_00421538 + vt->delta, 3);
+        vt = (const Av1VtableSlot *)(((const u8 *)PS2_PTR(av1_slot_5_00421538->vptr)) + 8);
+        PS2_CALLFN(void, (void *self, s32 arg), vt->fn)((u8 *)av1_slot_5_00421538 + vt->delta, 3);
     }
     if (av1_slot_3_00421530 != NULL) {
-        vt = (const Av1VtableSlot *)(av1_slot_3_00421530->vptr + 8);
-        vt->fn((u8 *)av1_slot_3_00421530 + vt->delta, 3);
+        vt = (const Av1VtableSlot *)(((const u8 *)PS2_PTR(av1_slot_3_00421530->vptr)) + 8);
+        PS2_CALLFN(void, (void *self, s32 arg), vt->fn)((u8 *)av1_slot_3_00421530 + vt->delta, 3);
     }
     if (av1_slot_4_00421534 != NULL) {
-        vt = (const Av1VtableSlot *)(av1_slot_4_00421534->vptr + 8);
-        vt->fn((u8 *)av1_slot_4_00421534 + vt->delta, 3);
+        vt = (const Av1VtableSlot *)(((const u8 *)PS2_PTR(av1_slot_4_00421534->vptr)) + 8);
+        PS2_CALLFN(void, (void *self, s32 arg), vt->fn)((u8 *)av1_slot_4_00421534 + vt->delta, 3);
     }
     av1_slot_0_00421524 = NULL;
     av1_slot_1_00421528 = NULL;
@@ -141,18 +142,18 @@ typedef struct Av1MpegInner {
     u8 pad178[0x38];
     s32 f1b0;
     s32 f1b4;
-    void *f1b8;
-    void *f1bc;
-    void *f1c0;
-    void *f1c4;
-    void *f1c8;
-    void *f1cc;
-    void *f1d0;
-    void *f1d4;
-    void *f1d8;
-    void *f1dc;
-    void *f1e0;
-    void *f1e4;
+    s32 f1b8;
+    s32 f1bc;
+    s32 f1c0;
+    s32 f1c4;
+    s32 f1c8;
+    s32 f1cc;
+    s32 f1d0;
+    s32 f1d4;
+    s32 f1d8;
+    s32 f1dc;
+    s32 f1e0;
+    s32 f1e4;
     u8 pad1e8[0x670];
     s32 f858;
 } Av1MpegInner;
@@ -161,7 +162,7 @@ typedef struct Av1MpegOuter {
     u8 pad0[0x8];
     s32 f08;
     u8 pad0c[0x34];
-    Av1MpegInner *inner;
+    s32 inner; /* Av1MpegInner * */
 } Av1MpegOuter;
 
 typedef struct Av1MpegDim {
@@ -206,7 +207,7 @@ s32 av1_mpeg_skip_ext_0036F010(void *ctx) {
 }
 
 void av1_mpeg_reset_outer_0036F950(Av1MpegOuter *outer) {
-    Av1MpegInner *inner = outer->inner;
+    Av1MpegInner *inner = (Av1MpegInner *)PS2_PTR(outer->inner);
     inner->f00 = 0;
     inner->f04 = 0;
     inner->f08 = 0;
@@ -309,17 +310,17 @@ s32 av1_mpeg_quant_matrix_ext_00374018(Av1MpegInner *ctx) {
 void av1_mpeg_finish_pic_003749F0(Av1MpegInner *s, s32 param_2, s32 param_3) {
     if (param_3 != 0) {
         if (s->f174 == 3) {
-            void *a = (s->f150 == 3) ? s->f1c4 : s->f1b8;
+            void *a = (s->f150 == 3) ? PS2_PTR(s->f1c4) : PS2_PTR(s->f1b8);
             av1_mpeg_setup_mb_00375200(s, a, param_2 - 1);
         } else {
             void *a;
             void *b;
             if (s->f150 == 3) {
-                a = s->f1d4;
-                b = s->f1e4;
+                a = PS2_PTR(s->f1d4);
+                b = PS2_PTR(s->f1e4);
             } else {
-                a = s->f1c8;
-                b = s->f1d8;
+                a = PS2_PTR(s->f1c8);
+                b = PS2_PTR(s->f1d8);
             }
             av1_mpeg_setup_mb2_00375310(s, a, b, param_2 - 1);
         }

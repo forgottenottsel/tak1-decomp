@@ -1,4 +1,5 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 #if !defined(__mips__)
 #include <string.h>
 
@@ -154,7 +155,7 @@ typedef struct Av1S6VtOut32 {
 typedef struct Av1S6VtMfp {
     s16 delta;
     u16 flag;
-    Av1S6VtVoid0Fn fn;
+    s32 fn;
 } Av1S6VtMfp;
 
 #if !defined(__mips__)
@@ -171,7 +172,7 @@ typedef struct Av1S6VtItem512 {
 
 typedef struct Av1S6VtItem1408 {
     u8 pad[416];
-    const u8 *vptr;
+    s32 vptr; /* const u8 * */
     u8 pad2[1408 - 420];
 } Av1S6VtItem1408;
 
@@ -182,7 +183,7 @@ typedef struct Av1S6VtObj432_1408 {
 
 typedef struct Av1S6VtItem512V {
     u8 pad[416];
-    const u8 *vptr;
+    s32 vptr; /* const u8 * */
     u8 pad2[512 - 420];
 } Av1S6VtItem512V;
 

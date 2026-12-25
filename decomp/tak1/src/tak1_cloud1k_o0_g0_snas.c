@@ -1,4 +1,5 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 
 extern f32 av1_c1k_fn_00104b30(f32 a0);
 extern s32 av1_c1k_fn_002218b0(s32 *a0);
@@ -20,7 +21,7 @@ extern void av1_c1k_fn_00380e38(void *dst, s32 val, u32 len);
 struct S21F9D8 {
     s32 f00;
     s32 pad04;
-    void *next;
+    s32 next;
     s32 pad0c[3];
     s32 f18;
     s32 pad1c[2];
@@ -34,7 +35,7 @@ void av1_c1k_0021f9d8(f32 f12, f32 f13, u8 a2) {
 
     av1_c1k_g_0042cb10 = av1_c1k_fn_00221988(av1_c1k_g_0042cae0);
     while (av1_c1k_g_0042cb10 != NULL) {
-        next = (struct S21F9D8 *)((struct S21F9D8 *)av1_c1k_g_0042cb10)->next;
+        next = (struct S21F9D8 *)PS2_PTR(((struct S21F9D8 *)av1_c1k_g_0042cb10)->next);
         if (((a2 != 0) & ((((struct S21F9D8 *)av1_c1k_g_0042cb10)->flags ^ 1) & 1)) & 0xff) {
             av1_c1k_g_0042cb10 = next;
             continue;
@@ -70,14 +71,14 @@ void av1_c1k_0021f9d8(f32 f12, f32 f13, u8 a2) {
 struct Vt102500 {
     s16 delta;
     s16 pad02;
-    void (*fn)(void *self, s32 arg1);
+    s32 fn;
 };
 
 struct Obj102500 {
     u8 pad00[0x10];
     s32 f10;
     u8 pad14[0x18c];
-    struct Vt102500 *vt;
+    s32 vt; /* struct Vt102500 * */
 };
 
 struct S102500 {
@@ -87,13 +88,13 @@ struct S102500 {
     f32 f1c;
     s32 f20;
     s32 pad24;
-    struct Obj102500 *f28;
-    struct Obj102500 *f2c;
+    s32 f28; /* struct Obj102500 * */
+    s32 f2c; /* struct Obj102500 * */
     f32 f30;
     u8 pad34[0x1c];
     u8 f50;
     u8 pad51[0x13];
-    struct Obj102500 *f64;
+    s32 f64; /* struct Obj102500 * */
     u8 pad68[0x104];
     s32 f16c;
 };
@@ -109,10 +110,10 @@ void av1_c1k_00102500(register struct S102500 *a0, f32 dt, void *a1, s32 a2, s32
     (void)t2;
     av1_c1k_fn_00380e38(a1, 0, 0x14);
     if (a0->f50 != 0) {
-        if (a0->f64 != NULL && (av1_c1k_fn_00105130(a0) == 2 || a0->f64->f10 != 5)) {
+        if (a0->f64 != 0 && (av1_c1k_fn_00105130(a0) == 2 || ((struct Obj102500 *)PS2_PTR(a0->f64))->f10 != 5)) {
             av1_c1k_fn_00102f60(a0, 1, 0, a1);
         }
-        if (a0->f64 != NULL && a0->f64->f10 == 5) {
+        if (a0->f64 != 0 && ((struct Obj102500 *)PS2_PTR(a0->f64))->f10 == 5) {
             flag = 1;
         }
         if ((a0->f16c == 0 &&
@@ -125,20 +126,20 @@ void av1_c1k_00102500(register struct S102500 *a0, f32 dt, void *a1, s32 a2, s32
     }
     a0->f30 += dt;
     if (a0->f30 > 5.0f) {
-        if (a0->f28 != NULL) {
-            vt1 = &a0->f28->vt[1];
-            vt1->fn((u8 *)a0->f28 + vt1->delta, 3);
+        if (a0->f28 != 0) {
+            vt1 = &((struct Vt102500 *)PS2_PTR(((struct Obj102500 *)PS2_PTR(a0->f28))->vt))[1];
+            PS2_CALLFN(void, (void *self, s32 arg1), vt1->fn)((u8 *)PS2_PTR(a0->f28) + vt1->delta, 3);
         } else {
         }
-        if (a0->f2c != NULL) {
-            if (a0->f2c != NULL) {
-                vt2 = &a0->f2c->vt[1];
-                vt2->fn((u8 *)a0->f2c + vt2->delta, 3);
+        if (a0->f2c != 0) {
+            if (a0->f2c != 0) {
+                vt2 = &((struct Vt102500 *)PS2_PTR(((struct Obj102500 *)PS2_PTR(a0->f2c))->vt))[1];
+                PS2_CALLFN(void, (void *self, s32 arg1), vt2->fn)((u8 *)PS2_PTR(a0->f2c) + vt2->delta, 3);
             } else {
             }
         }
-        a0->f28 = NULL;
-        a0->f2c = NULL;
+        a0->f28 = 0;
+        a0->f2c = 0;
         a0->f30 = 0.0f;
     }
 }
@@ -154,12 +155,12 @@ struct Arg1009F8 {
     struct Item1009F8 arr[8];
     u8 pad58[0x10];
     f32 f68;
-    struct Arg1009F8 *f6c;
+    s32 f6c; /* struct Arg1009F8 * */
 };
 
 struct Obj1009F8 {
     u8 pad00[0x20];
-    struct Arg1009F8 *f20;
+    s32 f20; /* struct Arg1009F8 * */
 };
 
 void av1_c1k_001009f8(register struct Obj1009F8 *a0, struct Arg1009F8 *a1) {
@@ -186,5 +187,5 @@ void av1_c1k_001009f8(register struct Obj1009F8 *a0, struct Arg1009F8 *a1) {
         }
     }
     p->f6c = a0->f20;
-    a0->f20 = p;
+    a0->f20 = PS2_ADDR(p);
 }

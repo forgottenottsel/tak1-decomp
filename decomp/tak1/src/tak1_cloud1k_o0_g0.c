@@ -1,4 +1,5 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 
 extern const char av1_c1k_g_0041a4a8[];
 extern s32 av1_c1k_fn_0021c360(void);
@@ -17,7 +18,7 @@ extern void av1_c1k_fn_00381fe8(const char *fmt, ...);
 struct Vt356BD8 {
     s16 delta;
     s16 pad02;
-    u32 (*fn)(void *self);
+    s32 fn;
 };
 
 struct Elem356BD8 {
@@ -29,12 +30,12 @@ struct Elem356BD8 {
 
 struct Node356BD8 {
     u8 pad00[0x28];
-    struct Node356BD8 *next;
+    s32 next; /* struct Node356BD8 * */
 };
 
 struct S356BD8 {
     u8 pad00[0x20];
-    struct Vt356BD8 *vt;
+    s32 vt; /* struct Vt356BD8 * */
     u8 pad24[0x08];
     u8 f2c;
     u8 pad2d[0x1b];
@@ -63,12 +64,12 @@ void av1_c1k_00356bd8(register struct S356BD8 *a0) {
     av1_c1k_fn_00357d80(0);
     av1_c1k_fn_0034ce68(a0);
     {
-        register struct Vt356BD8 *vt = &a0->vt[9];
-        if (vt->fn((u8 *)a0 + vt->delta) >= a0->f58) {
+        register struct Vt356BD8 *vt = &((struct Vt356BD8 *)PS2_PTR(a0->vt))[9];
+        if (PS2_CALLFN(u32, (void *self), vt->fn)((u8 *)a0 + vt->delta) >= a0->f58) {
             struct Node356BD8 *p = (struct Node356BD8 *)av1_c1k_fn_00359ad8(a0->f48);
             struct Node356BD8 *next;
             while (p != NULL) {
-                next = p->next;
+                next = (struct Node356BD8 *)PS2_PTR(p->next);
                 if (av1_c1k_fn_0034f688(p) == 0) {
                     av1_c1k_fn_00359b10(a0->f48, p);
                     if (p != NULL) {

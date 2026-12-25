@@ -68,11 +68,7 @@ extern void av1_s8gc_c_00140670_vpi(void *a0, s32 a1);
 extern void av1_s8gc_c_001154f8_vp(void *a0);
 extern void av1_s8gc_c_00136f88_vp(void *a0);
 extern void av1_s8gc_c_001401e0_vpu(void *a0, u32 a1);
-#if defined(__mips__)
-extern void av1_s8gc_c_002174f0_vppp();
-#else
-extern void av1_s8gc_c_002174f0_vppp(const char *a0, void *a1, void *a2, ...);
-#endif
+extern void av1_s8gc_c_002174f0_vppp(const char *a0, ...);
 extern void av1_s8gc_c_0021f8a0_vf(f32 f1);
 extern void av1_s8gc_c_00226b80_vpi(void *a0, s32 a1);
 extern void av1_s8gc_c_00227370_vpfff(void *a0, f32 f1, f32 f2, f32 f3);

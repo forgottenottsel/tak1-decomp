@@ -1,4 +1,5 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 extern void av1_fn_00203a00(void *a0, void *a1);
 extern void av1_fn_001b9458(void *owner, void *p);
 extern void av1_fn_001b9498(void *owner, f32 *a1, f32 *a2);
@@ -14,24 +15,24 @@ struct BodyVt_1dbcd0 {
     u8 pad0[0x10];
     s16 d10;
     s16 p12;
-    void (*f14)(void *);
+    s32 f14;
 };
 
 struct Body_1dbcd0 {
     u8 pad0[4];
-    struct BodyVt_1dbcd0 *vt;
+    s32 vt; /* struct BodyVt_1dbcd0 * */
     u8 pad8[0x587 - 8];
     u8 flag;
 };
 
 struct Obj_1dbcd0 {
-    void *owner;
+    s32 owner;
     u8 pad04[4];
     u8 area8[0x10];
-    u8 *p18;
-    u8 *p1c;
+    s32 p18; /* u8 * */
+    s32 p1c; /* u8 * */
     u8 pad20[0x9c - 0x20];
-    struct Body_1dbcd0 *body;
+    s32 body; /* struct Body_1dbcd0 * */
     u8 pada0[0xc0 - 0xa0];
     u8 areac0[0x20];
     u8 pade0[0x150 - 0xe0];
@@ -49,16 +50,16 @@ void func_001DBCD0(struct Obj_1dbcd0 *self) {
     f32 xy[2];
     f32 y;
 
-    av1_fn_00203a00((u8 *)self->body + 8, (u8 *)self->body + 0x34);
-    self->body->vt->f14((u8 *)self->body + self->body->vt->d10);
-    av1_fn_001b9458(self->owner, self->area8);
-    av1_fn_001b9498(self->owner, &xy[0], &xy[1]);
+    av1_fn_00203a00((u8 *)PS2_PTR(self->body) + 8, (u8 *)PS2_PTR(self->body) + 0x34);
+    PS2_CALLFN(void, (void *), ((struct BodyVt_1dbcd0 *)PS2_PTR(((struct Body_1dbcd0 *)PS2_PTR(self->body))->vt))->f14)((u8 *)PS2_PTR(self->body) + ((struct BodyVt_1dbcd0 *)PS2_PTR(((struct Body_1dbcd0 *)PS2_PTR(self->body))->vt))->d10);
+    av1_fn_001b9458(PS2_PTR(self->owner), self->area8);
+    av1_fn_001b9498(PS2_PTR(self->owner), &xy[0], &xy[1]);
     y = xy[1];
     av1_fn_001dbe18(self, xy[0], y);
-    if (self->body->flag != 0) {
-        self->p18 = (u8 *)self + 0xe0;
-        self->p1c = (u8 *)self + 0xc0;
-        if (av1_fn_001b9470(self->owner, 2) != 0) {
+    if (((struct Body_1dbcd0 *)PS2_PTR(self->body))->flag != 0) {
+        self->p18 = PS2_ADDR((u8 *)self + 0xe0);
+        self->p1c = PS2_ADDR((u8 *)self + 0xc0);
+        if (av1_fn_001b9470(PS2_PTR(self->owner), 2) != 0) {
             self->swimming = 1;
         } else {
             self->swimming = 0;
@@ -66,14 +67,14 @@ void func_001DBCD0(struct Obj_1dbcd0 *self) {
         self->f194 = 0;
         self->depth = self->f168;
         self->mode = 3;
-        av1_fn_001be1d8(self->owner, av1_g_00426520, 2, 0);
-        av1_fn_001c19a0(self->owner, 0x1f00, 1, 1, 0, 1);
+        av1_fn_001be1d8(PS2_PTR(self->owner), av1_g_00426520, 2, 0);
+        av1_fn_001c19a0(PS2_PTR(self->owner), 0x1f00, 1, 1, 0, 1);
     } else {
-        if (av1_fn_001b9470(self->owner, 2) != 0) {
+        if (av1_fn_001b9470(PS2_PTR(self->owner), 2) != 0) {
             av1_fn_001dc030(self);
         } else {
             av1_fn_001dc090(self);
         }
-        av1_fn_001c19a0(self->owner, 0x2000, 1, 1, 0, 1);
+        av1_fn_001c19a0(PS2_PTR(self->owner), 0x2000, 1, 1, 0, 1);
     }
 }

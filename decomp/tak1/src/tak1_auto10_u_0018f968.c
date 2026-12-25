@@ -5,7 +5,7 @@ struct Vt18F968 {
     u8 pad[0x1b0];
     s16 adj;
     u16 pad2;
-    s32 (*fn)(void *);
+    s32 fn;
 };
 
 s32 func_0018F968(u8 *self)
@@ -29,7 +29,7 @@ s32 func_0018F968(u8 *self)
     }
     if (*(s32 *)(self + 0x444) == 0) {
         vt = (struct Vt18F968 *)PS2_PTR(*(s32 *)(self + 0x30));
-        return vt->fn(self + vt->adj) == 0 ? 7 : 5;
+        return PS2_CALLFN(s32, (void *), vt->fn)(self + vt->adj) == 0 ? 7 : 5;
     }
     return 0;
 

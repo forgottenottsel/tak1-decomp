@@ -9,17 +9,17 @@
 typedef struct {
     u32 length;
     s32 cie_delta;
-    u8 *pc_begin;
+    s32 pc_begin; /* u8 * */
     u32 pc_range;
 } Fde_215400;
 
 typedef struct Object_215400 {
-    u8 *pc_begin;
-    u8 *pc_end;
-    void *fde_begin;
-    Fde_215400 **fde_array;
+    s32 pc_begin; /* u8 * */
+    s32 pc_end; /* u8 * */
+    s32 fde_begin;
+    s32 fde_array; /* Fde_215400 ** */
     u32 count;
-    struct Object_215400 *next;
+    s32 next; /* struct Object_215400 * */
 } Object_215400;
 
 extern u8 av1_g_004352c8[];
@@ -32,11 +32,11 @@ void *func_00215400(void *pc_p) {
     u32 hi;
     u32 zero;
 
-    for (ob = *(Object_215400 **)(void *)av1_g_004352c8; ob; ob = ob->next) {
+    for (ob = *(Object_215400 **)(void *)av1_g_004352c8; ob; ob = (struct Object_215400 *)PS2_PTR(ob->next)) {
         if (ob->pc_begin == 0) {
             av1_fn_002152c0(ob);
         }
-        if (pc >= ob->pc_begin && pc < ob->pc_end) {
+        if (pc >= ((u8 *)PS2_PTR(ob->pc_begin)) && pc < ((u8 *)PS2_PTR(ob->pc_end))) {
             break;
         }
     }
@@ -48,11 +48,11 @@ void *func_00215400(void *pc_p) {
 
     for (lo = zero, hi = ob->count; lo < hi;) {
         u32 i = (lo + hi) / 2;
-        Fde_215400 *f = ob->fde_array[i];
+        Fde_215400 *f = ((Fde_215400 **)PS2_PTR(ob->fde_array))[i];
 
-        if (pc < f->pc_begin) {
+        if (pc < ((u8 *)PS2_PTR(f->pc_begin))) {
             hi = i;
-        } else if (pc >= f->pc_begin + f->pc_range) {
+        } else if (pc >= ((u8 *)PS2_PTR(f->pc_begin)) + f->pc_range) {
             lo = i + 1;
         } else {
             return f;

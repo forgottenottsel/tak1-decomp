@@ -1,4 +1,5 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 
 /* Tak 1 (SLUS-20519) Sprint 7.3 Engine & Physics (-O2 -G0 -snas -fno-common). */
 
@@ -453,11 +454,7 @@ extern void  av1_s73ph_c_002b2d18_vi(s32);
 extern void  av1_s73ph_c_002b2d60_vi(s32);
 extern void  av1_s73ph_c_002b2da0_vp(void *);
 extern void  av1_s73ph_c_002b2e10_vi(s32);
-#if defined(__mips__)
-extern void  av1_s73ph_c_002855b0_v3(Av1S73PhU128, Av1S73PhU128, void *);
-#else
-extern void  av1_s73ph_c_002855b0_v3(const void *, const void *, void *);
-#endif
+extern void  av1_s73ph_c_002855b0_v3(ps2_u128, ps2_u128, void *);
 
 /* 0x0022aa80 (92B) */
 void *av1_s73ph_0022aa80(void *self, const void *key) {
@@ -2838,11 +2835,7 @@ void av1_s73ph_0024be98(void *self, void *a1) {
         u8 *idx = AV1_OFF(arr14, i * 8);
         u8 *p0 = AV1_OFF(arr10, AV1_RD_S32(idx, 0) * 0x20);
         u8 *p1 = AV1_OFF(arr10, AV1_RD_S32(idx, 4) * 0x20);
-#if defined(__mips__)
-        av1_s73ph_c_002855b0_v3(*(const Av1S73PhU128 *)p0, *(const Av1S73PhU128 *)p1, a1);
-#else
-        av1_s73ph_c_002855b0_v3(p0, p1, a1);
-#endif
+        av1_s73ph_c_002855b0_v3(*(const ps2_u128 *)(const void *)p0, *(const ps2_u128 *)(const void *)p1, a1);
     }
 }
 

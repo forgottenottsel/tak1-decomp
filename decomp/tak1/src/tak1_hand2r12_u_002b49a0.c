@@ -18,26 +18,26 @@ typedef struct {
 } __attribute__((packed)) T_2b49a0;
 
 typedef struct Node_2b49a0 {
-    struct Node_2b49a0 *next;
+    s32 next; /* struct Node_2b49a0 * */
     u8 pad[0xac];
 } Node_2b49a0;
 
 typedef struct {
-    Node_2b49a0 *free;
+    s32 free; /* Node_2b49a0 * */
     s32 n;
     s32 blocks;
 } Pool_2b49a0;
 
 typedef struct Obj_2b49a0 {
     u8 pad[0xc];
-    struct Obj_2b49a0 *prev;
-    struct Obj_2b49a0 *next;
+    s32 prev; /* struct Obj_2b49a0 * */
+    s32 next; /* struct Obj_2b49a0 * */
     s32 f14;
 } Obj_2b49a0;
 
 typedef struct {
-    Obj_2b49a0 *head;
-    Obj_2b49a0 *tail;
+    s32 head; /* Obj_2b49a0 * */
+    s32 tail; /* Obj_2b49a0 * */
     u32 pad8;
     s32 count;
 } List_2b49a0;
@@ -96,11 +96,11 @@ static __inline__ u8 add_block_2b49a0(Pool_2b49a0 *pool, s32 n) {
     for (i = 0, nd = blk; i < (u32)n; i++) {
         if (i == 0) first = nd;
         if (i == (u32)n - 1) last = nd;
-        nd->next = nd + 1;
+        nd->next = PS2_ADDR(nd + 1);
         nd++;
     }
     last->next = pool->free;
-    pool->free = first;
+    pool->free = PS2_ADDR(first);
     return 1;
 }
 
@@ -122,34 +122,34 @@ static __inline__ Node_2b49a0 *alloc_2b49a0(Pool_2b49a0 *pool) {
         add_block_2b49a0(pool, n);
     }
     if (pool->free == 0 && (pool->n == 0 || !add_block_2b49a0(pool, pool->n))) return 0;
-    node = pool->free;
+    node = (Node_2b49a0 *)PS2_PTR(pool->free);
     pool->free = node->next;
     return node;
 }
 
 typedef struct LNode_2b49a0 {
-    struct LNode_2b49a0 *prev;
-    struct LNode_2b49a0 *next;
+    s32 prev; /* struct LNode_2b49a0 * */
+    s32 next; /* struct LNode_2b49a0 * */
 } LNode_2b49a0;
 
 typedef struct {
-    LNode_2b49a0 *head;
-    LNode_2b49a0 *tail;
+    s32 head; /* LNode_2b49a0 * */
+    s32 tail; /* LNode_2b49a0 * */
     u32 pad8;
     s32 count;
 } LList_2b49a0;
 
 static __inline__ void append_2b49a0(LList_2b49a0 *l, LNode_2b49a0 *o) {
     if (l->head == 0) {
-        l->tail = o;
-        l->head = o;
+        l->tail = PS2_ADDR(o);
+        l->head = PS2_ADDR(o);
         o->next = 0;
         o->prev = 0;
     } else {
         o->next = 0;
         o->prev = l->tail;
-        l->tail->next = o;
-        l->tail = o;
+        ((LNode_2b49a0 *)PS2_PTR(l->tail))->next = PS2_ADDR(o);
+        l->tail = PS2_ADDR(o);
     }
     l->count++;
 }

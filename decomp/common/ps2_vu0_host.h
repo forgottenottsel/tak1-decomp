@@ -17,7 +17,8 @@
  *  - MAC/status/clip flags: only the clip register is updated (vclipw); MAC and status flags are
  *    not tracked, so code that branches on them via cfc2 reads zero.
  *  - vcallms/vcallmsr run microprograms that are not part of the EE binary. They dispatch to
- *    ps2_vu0_microprogram_hook if the runtime installs one and are a no-op otherwise.
+ *    ps2_vu0_microprogram_hook if the runtime installs one. Otherwise only 0x548, which fills ps2_vu0_mem with
+ *    the planes of a view, does something here; the PS2_VU0J_MICRO and PS2_VU0J_VIEW macros have C models of their own.
  */
 
 #include "ps2_types.h"
@@ -44,6 +45,10 @@ typedef struct ps2_vu0_state {
 
 extern ps2_vu0_state ps2_vu0;
 __attribute__((weak)) ps2_vu0_state ps2_vu0;
+
+/* VU0's data memory: 256 quadwords. Microprogram 0x548 writes the planes of the view tests into it. */
+extern ps2_vu_word ps2_vu0_mem[256][4];
+__attribute__((weak)) ps2_vu_word ps2_vu0_mem[256][4];
 
 /* Optional runtime hook for vcallms/vcallmsr. */
 extern void (*ps2_vu0_microprogram_hook)(u32 addr);
@@ -231,8 +236,15 @@ static inline s32 ps2_vu0_cfc2(int idx) {
     return (s32)v;
 }
 
+/* Microprogram 0x548: vf16..vf22 into the seven quadwords of data memory from vi1 on. */
+static inline void ps2_vu0_store_planes(void) {
+    u32 i;
+    for (i = 0; i < 7U; i++) { memcpy(ps2_vu0_mem[(ps2_vu0.vi[1] + i) & 0xffU], ps2_vu0.vf[16U + i], sizeof(ps2_vu0_mem[0])); }
+}
+
 static inline void ps2_vu0_callms(u32 addr) {
     if (ps2_vu0_microprogram_hook != NULL) { ps2_vu0_microprogram_hook(addr); }
+    else if (addr == 0x548U) { ps2_vu0_store_planes(); }
 }
 
 /* Address / operand adapters so the same macro text works with pointers and 32-bit registers. */

@@ -1,4 +1,5 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 
 #if defined(__mips__)
 typedef u32 av1_s8ac_uptr;
@@ -161,7 +162,7 @@ static __attribute__((unused)) inline Av1S8AcU128 av1_s8ac_u128_zero(void) { Av1
 #define AV1_S8AC_U128_ZERO     av1_s8ac_u128_zero()
 #endif
 
-typedef struct { u8 *ptr; u8 pad[12]; } Av1S8AcLuiPtr;
+typedef struct { s32 ptr; u8 pad[12]; } Av1S8AcLuiPtr;
 typedef struct { u32 val; u8 pad[12]; } Av1S8AcLuiU32;
 typedef struct { f32 val; u8 pad[12]; } Av1S8AcLuiF32;
 typedef Av1S8AcLuiPtr Av1S8AcG8LuiPtr;
@@ -170,7 +171,7 @@ typedef Av1S8AcLuiF32 Av1S8AcG8LuiF32;
 typedef Av1S8AcLuiPtr Av1S8AcB4LuiPtr;
 typedef Av1S8AcLuiU32 Av1S8AcB2LuiU32;
 typedef struct { s32 f0; s32 f4; } Av1S8AcB4Entry8;
-typedef struct { void *p[18]; } Av1S8AcPtr18;
+typedef struct { s32 p[18]; } Av1S8AcPtr18;
 typedef struct { u8 c[7]; } Av1S8AcStr7;
 
 extern void av1_s8ac_001afe90(void *a0, f32 f0, f32 f1);

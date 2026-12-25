@@ -1,4 +1,5 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 
 /* Tak 1 (SLUS-20519) Sprint 8 Renderer (-O0 -G8 -fno-common). */
 
@@ -10,7 +11,7 @@ typedef struct {
 } Av1S8RnObj220EF8;
 
 typedef struct {
-    void *f0;
+    s32 f0;
     u8 f4;
     u8 pad5[11];
 } Av1S8RnObj42CB64;
@@ -32,7 +33,7 @@ void *av1_s8rn_00220de0(void) {
     if (av1_s8rn_g_0042cb64.f4 == 0U) {
         return NULL;
     }
-    return av1_s8rn_g_0042cb64.f0;
+    return PS2_PTR(av1_s8rn_g_0042cb64.f0);
 }
 
 void av1_s8rn_00221428(void) {

@@ -7,15 +7,15 @@
 #include "ps2_vu0_mmi.h"
 
 typedef struct {
-    char *augmentation;
-    void *eh_ptr;
+    s32 augmentation; /* char * */
+    s32 eh_ptr;
     s32 code_align;
     s32 data_align;
     u32 ra_regno;
 } CieInfo_2154e8;
 
 typedef union {
-    void *p;
+    s32 p;
 } __attribute__((packed)) Unaligned_2154e8;
 
 extern u8 av1_g_0040d2a0[];
@@ -31,17 +31,17 @@ void *func_002154E8(void *f_p, void *c_p) {
     u8 *p;
     s32 i;
 
-    c->augmentation = (char *)(f + 4 - *(s32 *)(f + 4) + 9);
+    c->augmentation = PS2_ADDR((char *)(f + 4 - *(s32 *)(f + 4) + 9));
 
-    if (av1_fn_003811d0(c->augmentation, (const char *)av1_g_0040d2a0) != 0
-        && av1_fn_003811d0(c->augmentation, (const char *)av1_g_0040d2a8) != 0
-        && c->augmentation[0] != 'z') {
+    if (av1_fn_003811d0((char *)PS2_PTR(c->augmentation), (const char *)av1_g_0040d2a0) != 0
+        && av1_fn_003811d0((char *)PS2_PTR(c->augmentation), (const char *)av1_g_0040d2a8) != 0
+        && ((char *)PS2_PTR(c->augmentation))[0] != 'z') {
         return 0;
     }
 
-    p = (u8 *)c->augmentation + av1_fn_00381438(c->augmentation) + 1;
+    p = (u8 *)PS2_PTR(c->augmentation) + av1_fn_00381438((char *)PS2_PTR(c->augmentation)) + 1;
 
-    if (av1_fn_003811d0(c->augmentation, (const char *)av1_g_0040d2a8) == 0) {
+    if (av1_fn_003811d0((char *)PS2_PTR(c->augmentation), (const char *)av1_g_0040d2a8) == 0) {
         c->eh_ptr = ((Unaligned_2154e8 *)p)->p;
         p += 4;
     } else {
@@ -52,7 +52,7 @@ void *func_002154E8(void *f_p, void *c_p) {
     p = (u8 *)av1_fn_00214e38(p, &c->data_align);
     c->ra_regno = *p++;
 
-    if (c->augmentation[0] == 'z') {
+    if (((char *)PS2_PTR(c->augmentation))[0] == 'z') {
         p = (u8 *)av1_fn_00214df0(p, &i);
         p += i;
     }

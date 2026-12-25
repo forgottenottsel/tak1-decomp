@@ -4,15 +4,16 @@
  * SPDX-License-Identifier: BSD-3-Clause
  * See THIRD_PARTY_NOTICES.md and LICENSES/BSD-3-Clause.txt. */
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 struct Elem_381e80 {
     u8 pad0[0xc];
     s16 on;
     u8 pad0e[0x58 - 0xe];
 };
 struct Node_381e80 {
-    struct Node_381e80 *next;
+    s32 next; /* struct Node_381e80 * */
     s32 count;
-    struct Elem_381e80 *items;
+    s32 items; /* struct Elem_381e80 * */
 };
 s32 func_00381E80(u8 *self, s32 (*cb)(void *)) {
     s32 acc = 0;
@@ -24,7 +25,7 @@ s32 func_00381E80(u8 *self, s32 (*cb)(void *)) {
         do {
             i = n->count;
             i--;
-            e = n->items;
+            e = (struct Elem_381e80 *)PS2_PTR(n->items);
             while (i >= 0) {
                 if (e->on != 0) {
                     acc |= cb(e);
@@ -32,7 +33,7 @@ s32 func_00381E80(u8 *self, s32 (*cb)(void *)) {
                 i--;
                 e++;
             }
-            n = n->next;
+            n = (struct Node_381e80 *)PS2_PTR(n->next);
         } while (n != 0);
     }
     return acc;

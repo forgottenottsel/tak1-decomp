@@ -66,11 +66,16 @@ FORBIDDEN_REPO_TOP_DIRS = {
 
 VALID_COMPILER_KINDS = ("ee-gcc", "ee-gcc-2.96", "ee-gcc-2.95.3-114", "ee-gcc-2.95.3-136", "clang")
 VALID_CODE_SECTIONS = (".text", "text.renderer3")
+_LITERAL_SECTIONS = (".rodata", ".sdata")  # where ee-gcc keeps constants it loads from memory (.sdata: -G8)
 R_MIPS_32 = 2
 R_MIPS_26 = 4
 R_MIPS_HI16 = 5
 R_MIPS_LO16 = 6
 R_MIPS_GPREL16 = 7
+
+
+# The start-up function g++ writes for a file's global objects. It is local to its object file, so several units have one.
+STATIC_INIT_NAME = "__static_initialization_and_destruction_0"
 
 
 class ByteMatchError(RuntimeError):
@@ -451,12 +456,18 @@ def _read_retail_bytes(
 # ee_gcc_flags asks for those templates: compile to assembly, emit the three instructions the way the
 # workaround compilers do, then assemble. Only the compiler's own output templates change; the C source is
 # compiled as is. It is never passed to the compiler.
+# VU0 `vrsqrt` gets the same padding: every one in tak1 (9 of 9) has two nops in front. `vdiv` and `vsqrt` do
+# not occur in the code checked, so they are left alone.
 EE_FPU_NOPS_FLAG = "--opentak-ee-fpu-nops"
-_EE_FPU_BUG_RE = re.compile(r"^(\s*)(?:div|sqrt|rsqrt)\.s\s")
+# Part of the console library was compiled by ee-gcc 2.9 but assembled by binutils 2.10 (the `as` that comes with
+# ee-gcc 2.96), whose delay-slot and padding choices differ from those of the 2.9 assembler. This marker in
+# ee_gcc_flags selects that assembler; it becomes the gcc driver's `-B` option, never reaching the compiler proper.
+EE_AS_210_FLAG = "--opentak-ee-as-2.10"
+_EE_FPU_BUG_RE = re.compile(r"^(\s*)(?:(?:div|sqrt|rsqrt)\.s|vrsqrt)\s")
 
 
 def _apply_ee_fpu_nops(asm: str) -> str:
-    """Rewrite ee-gcc assembly so each div.s/sqrt.s/rsqrt.s is emitted as `.set noreorder; nop; nop; insn;
+    """Rewrite ee-gcc assembly so each div.s/sqrt.s/rsqrt.s/vrsqrt is emitted as `.set noreorder; nop; nop; insn;
     .set reorder`, the workaround template. An instruction the compiler already put in a branch delay slot
     (inside its own noreorder block) is left alone: the workaround compilers never place one there."""
     out: list[str] = []
@@ -505,13 +516,22 @@ def _apply_ee_externs_first(asm: str, *, only_gp: bool = False) -> str:
     return "\n".join(ext + rest)
 
 
+def _ee_as_210_option(repo_root: Path | None) -> str:
+    """The driver option that makes ee-gcc assemble with the `as` of the bundled ee-gcc 2.96."""
+    gcc_296 = _find_bundled_ee_gcc_296(repo_root=repo_root)
+    as_dir = Path(gcc_296).resolve().parents[1] / "ee" / "bin" if gcc_296 else None
+    if as_dir is None or not (as_dir / "as").is_file() or (as_dir / "cc1").exists():
+        raise ByteMatchError(f"{EE_AS_210_FLAG} needs the assembler of ee-gcc 2.96 (cache/tools/ee-gcc-2.96/ee/bin/as)")
+    return f"-B{as_dir}/"
+
+
 def _compile_ee_with_fpu_nops(cmd: list[str], obj_path: Path) -> None:
     """Back-compatible entry: compile with the FPU workaround templates only."""
     _compile_ee_with_asm_fixups(cmd, obj_path, fpu_nops=True, externs_first=False)
 
 
 def _compile_ee_with_asm_fixups(cmd: list[str], obj_path: Path, *, fpu_nops: bool, externs_first: bool,
-                                gp_externs_first: bool = False) -> None:
+                                gp_externs_first: bool = False, cwd: str | None = None) -> None:
     """Run an ee-gcc `-c` command as `-S`, apply the requested toolchain fixups (FPU workaround templates,
     `.extern` ordering), then assemble the result with the same driver and flags."""
     asm_raw = obj_path.with_suffix(".fpn_raw.s")
@@ -520,7 +540,7 @@ def _compile_ee_with_asm_fixups(cmd: list[str], obj_path: Path, *, fpu_nops: boo
     s_cmd = cmd[:i_c] + ["-S"] + cmd[i_c + 1:]
     s_cmd[s_cmd.index("-o") + 1] = str(asm_raw)
     try:
-        cp = subprocess.run(s_cmd, capture_output=True, text=True, timeout=COMPILE_TIMEOUT_S)
+        cp = subprocess.run(s_cmd, capture_output=True, text=True, timeout=COMPILE_TIMEOUT_S, cwd=cwd)
         if cp.returncode != 0:
             raise ByteMatchError(f"Compilation failed for {cmd[i_c + 1]} (exit {cp.returncode}):\n{cp.stderr.strip()}")
         asm_txt = asm_raw.read_text(encoding="utf-8", errors="replace")
@@ -532,7 +552,7 @@ def _compile_ee_with_asm_fixups(cmd: list[str], obj_path: Path, *, fpu_nops: boo
             asm_txt = _apply_ee_externs_first(asm_txt, only_gp=True)
         asm_fix.write_text(asm_txt, encoding="utf-8")
         a_cmd = [c for c in cmd[:i_c] if c not in ("-x", "c++", "c")] + ["-c", str(asm_fix), "-o", str(obj_path)]
-        cp = subprocess.run(a_cmd, capture_output=True, text=True, timeout=COMPILE_TIMEOUT_S)
+        cp = subprocess.run(a_cmd, capture_output=True, text=True, timeout=COMPILE_TIMEOUT_S, cwd=cwd)
         if cp.returncode != 0:
             raise ByteMatchError(f"Assembly failed for {asm_fix} (exit {cp.returncode}):\n{cp.stderr.strip()}")
     except subprocess.TimeoutExpired as exc:
@@ -579,7 +599,18 @@ def _compile_unit_to_obj(
             if inc_p.is_dir() and str(inc_p) not in inc_flags:
                 inc_flags.extend(["-I", str(inc_p)])
 
+    cwd: str | None = None
     if compiler_kind == "ee-gcc":
+        # gcc hashes the text of inline asm statements together with the name of the source file, and stack slots can follow that
+        # hash. So the compiler sees a name relative to the repository: the result must not depend on where the checkout is.
+        src_arg = str(src_path)
+        root = (repo_root or Path(__file__).resolve().parents[2]).resolve()
+        if src_path.resolve().is_relative_to(root):
+            cwd, src_arg = str(root), src_path.resolve().relative_to(root).as_posix()
+            obj_path = obj_path.resolve()
+            inc_flags = [f if f == "-I" else str(Path(f).resolve()) for f in inc_flags]
+            if os.sep in compiler:
+                compiler = str(Path(compiler).absolute())
         is_win_exe = compiler.lower().endswith(".exe") and os.name != "nt"
         default_ee_flags = ["-G8", "-fno-common"] if is_win_exe else ["-G8", "-fno-common", "-mips3", "-mcpu=r5900", "-mabi=eabi"]
         ee_flags_raw = compiler_cfg.get("ee_gcc_flags", default_ee_flags)
@@ -588,10 +619,12 @@ def _compile_unit_to_obj(
         externs_first = EE_EXTERNS_FIRST_FLAG in ee_flags
         gp_externs_first = EE_GP_EXTERNS_FIRST_FLAG in ee_flags
         ee_flags = [f for f in ee_flags if f not in (EE_FPU_NOPS_FLAG, EE_EXTERNS_FIRST_FLAG, EE_GP_EXTERNS_FIRST_FLAG)]
+        if EE_AS_210_FLAG in ee_flags:
+            ee_flags = [_ee_as_210_option(repo_root) if f == EE_AS_210_FLAG else f for f in ee_flags]
         cpp_flags: list[str] = []
         if is_cpp:
-            for fl in ("-fno-exceptions", "-fno-rtti"):
-                if fl not in ee_flags:
+            for fl in ("-fno-exceptions", "-fno-rtti"):  # the last flag wins, so never after its opposite
+                if fl not in ee_flags and fl.replace("-fno-", "-f") not in ee_flags:
                     cpp_flags.append(fl)
         lang_flags = ["-x", "c++"] if is_cpp else []
         prefix: list[str] = []
@@ -601,7 +634,7 @@ def _compile_unit_to_obj(
                 raise ByteMatchError(
                     f"Windows compiler '{compiler}' requires 'wibo' (install cache/tools/wibo or set OPENTAK_WIBO)"
                 )
-            prefix = [wibo]
+            prefix = [str(Path(wibo).absolute()) if os.sep in wibo else wibo]
         cmd = [
             *prefix,
             compiler,
@@ -613,13 +646,13 @@ def _compile_unit_to_obj(
             *inc_flags,
             *lang_flags,
             "-c",
-            str(src_path),
+            src_arg,
             "-o",
             str(obj_path),
         ]
         if fpu_nops or externs_first or gp_externs_first:
             _compile_ee_with_asm_fixups(cmd, obj_path, fpu_nops=fpu_nops, externs_first=externs_first,
-                                        gp_externs_first=gp_externs_first)
+                                        gp_externs_first=gp_externs_first, cwd=cwd)
             return
     else:
         target = str(compiler_cfg.get("target", "mipsel-unknown-elf"))
@@ -627,8 +660,8 @@ def _compile_unit_to_obj(
         abi = str(compiler_cfg.get("abi", "32"))
         cpp_flags = []
         if is_cpp:
-            for fl in ("-fno-exceptions", "-fno-rtti"):
-                if fl not in extra_flags:
+            for fl in ("-fno-exceptions", "-fno-rtti"):  # the last flag wins, so never after its opposite
+                if fl not in extra_flags and fl.replace("-fno-", "-f") not in extra_flags:
                     cpp_flags.append(fl)
         lang_flags = ["-x", "c++"] if is_cpp else []
         cmd = [
@@ -653,7 +686,7 @@ def _compile_unit_to_obj(
     try:
         # ee-gcc under wibo occasionally hangs on pathological input; a hang is a failed compile.
         proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, check=False,
-                              timeout=COMPILE_TIMEOUT_S)
+                              timeout=COMPILE_TIMEOUT_S, cwd=cwd)
     except subprocess.TimeoutExpired as exc:
         raise ByteMatchError(f"Compiler '{compiler}' timed out after {COMPILE_TIMEOUT_S}s on {src_path}") from exc
     except (OSError, ValueError) as exc:
@@ -734,7 +767,7 @@ def _extract_compiled_object_info(obj_path: Path) -> dict[str, Any]:
 
             for entries in relocs_by_shndx.values():
                 for ent in entries:
-                    if ent["sym_type"] == "STT_SECTION" and ent["sym_sec_name"].startswith(".rodata"):
+                    if ent["sym_type"] == "STT_SECTION" and ent["sym_sec_name"].startswith(_LITERAL_SECTIONS):
                         data_sec = elf.get_section(ent["sym_shndx"])
                         ent["sym_sec_data"] = data_sec.data()
                         ent["sym_sec_relocs"] = relocs_by_shndx.get(ent["sym_shndx"], [])
@@ -1173,7 +1206,7 @@ def _validate_units_manifest(game_id: str, unit_defs: list[Any], game_dir: Path 
             ):
                 raise ByteMatchError(f"{game_id} ({unit_name}): invalid function entry in units.json")
             fn_name = fn_spec["name"]
-            if fn_name in seen_fns:
+            if fn_name in seen_fns and fn_name != STATIC_INIT_NAME:
                 raise ByteMatchError(
                     f"{game_id}: duplicate function name '{fn_name}' in units.json"
                 )
@@ -1226,6 +1259,11 @@ def _s16(val: int) -> int:
     return v - 0x10000 if (v & 0x8000) else v
 
 
+# When set to a list (check_func does), a jump table that differs from retail is noted here and placed at 0, so
+# the caller still gets a diff. It cannot match that way. When None, the difference raises ByteMatchError.
+JUMP_TABLE_NOTES: list[str] | None = None
+
+
 def _resolve_jump_tables(
     buf: bytearray,
     fn_relocs: list[dict[str, Any]],
@@ -1249,6 +1287,7 @@ def _resolve_jump_tables(
     except ByteMatchError:
         return {}
     bases: dict[str, int] = {}
+    rejected: set[str] = set()  # sections holding a table that is wrong: placed at 0 even if another table is right
     fn_end = fn_st_value + len(buf)
     for i, hi in enumerate(fn_relocs):
         sec = hi["sym_sec_name"]
@@ -1287,17 +1326,26 @@ def _resolve_jump_tables(
         if n == 0:
             continue
         retail_table = _read_retail_bytes(raw_elf, pt_loads, table_addr, 4 * n)
+        problem = None
         for k in range(n):
             target = struct.unpack_from("<I", data, table_off + 4 * k)[0]
             if not (fn_st_value <= target < fn_end):
-                raise ByteMatchError(f"{ctx_label} at 0x{fn_vaddr:08x}: jump table entry {k} leaves the function")
-            if struct.unpack_from("<I", retail_table, 4 * k)[0] != fn_vaddr + (target - fn_st_value):
-                raise ByteMatchError(
-                    f"{ctx_label} at 0x{fn_vaddr:08x}: jump table entry {k} differs from retail table at 0x{table_addr:08x}"
-                )
+                problem = f"jump table entry {k} leaves the function"
+            elif struct.unpack_from("<I", retail_table, 4 * k)[0] != fn_vaddr + (target - fn_st_value):
+                problem = f"jump table entry {k} differs from retail table at 0x{table_addr:08x}"
+            if problem:
+                break
+        if problem:
+            if JUMP_TABLE_NOTES is None:
+                raise ByteMatchError(f"{ctx_label} at 0x{fn_vaddr:08x}: {problem}")
+            JUMP_TABLE_NOTES.append(problem)
+            rejected.add(sec)
+            continue
         base = (table_addr - table_off) & 0xFFFFFFFF
         if bases.setdefault(sec, base) != base:
             raise ByteMatchError(f"{ctx_label} at 0x{fn_vaddr:08x}: jump tables disagree on the '{sec}' address")
+    for sec in rejected:
+        bases[sec] = 0
     # A jump table the retail code does not line up with (other layout or registers) is placed at 0, so the
     # function still compiles to a readable diff; retail tables lie far above 0, so it can never match.
     for rel in fn_relocs:
@@ -1312,6 +1360,74 @@ def _resolve_jump_tables(
         ):
             bases[sec] = 0
     return bases
+
+
+# Load opcodes a literal can be read with, and how many bytes each reads.
+_LITERAL_LOAD_BYTES = {0x20: 1, 0x24: 1, 0x21: 2, 0x25: 2, 0x23: 4, 0x27: 4, 0x31: 4, 0x37: 8, 0x1E: 16}
+
+
+def _resolve_literal_pool(
+    buf: bytearray,
+    fn_relocs: list[dict[str, Any]],
+    fn_st_value: int,
+    fn_vaddr: int,
+    merged_sec_relocs: dict[str, int],
+) -> dict[str, int]:
+    """Place a function's anonymous constants (.rodata, or .sdata with -G8) at their retail address.
+
+    The address comes from the retail lui/load pair. A section is placed only when every reference to it is
+    a plain lui + load pair that lines up with retail (a further lui may share the load), the bytes at each retail address equal the compiled
+    constant over the width loaded, and all references agree on one section address. Anything else puts
+    the section at 0, which never equals retail, so a wrong constant can never pass.
+    """
+    if _RETAIL_IMAGE is None:
+        return {}
+    raw_elf, pt_loads = _RETAIL_IMAGE
+    try:
+        retail = _read_retail_bytes(raw_elf, pt_loads, fn_vaddr, len(buf))
+    except ByteMatchError:
+        return {}
+    bases: dict[str, int] = {}
+    rejected: set[str] = set()
+    pending: dict[str, dict[str, Any]] = {}
+    for rel in fn_relocs:
+        sec = rel["sym_sec_name"]
+        if rel["sym_type"] != "STT_SECTION" or not sec.startswith(_LITERAL_SECTIONS) or sec in merged_sec_relocs:
+            continue
+        off = rel["r_offset"] - fn_st_value
+        if rel.get("is_rela") or rel.get("sym_sec_relocs") or not (0 <= off <= len(buf) - 4):
+            rejected.add(sec)
+            continue
+        if rel["r_info_type"] == R_MIPS_HI16:
+            pending[sec] = rel
+            continue
+        hi = pending.get(sec)
+        c_lo, r_lo = struct.unpack_from("<I", buf, off)[0], struct.unpack_from("<I", retail, off)[0]
+        width = _LITERAL_LOAD_BYTES.get(c_lo >> 26)
+        if rel["r_info_type"] != R_MIPS_LO16 or hi is None or width is None:
+            rejected.add(sec)
+            continue
+        hi_off = hi["r_offset"] - fn_st_value
+        c_hi, r_hi = struct.unpack_from("<I", buf, hi_off)[0], struct.unpack_from("<I", retail, hi_off)[0]
+        if (c_hi >> 16) != (r_hi >> 16) or (c_lo >> 16) != (r_lo >> 16):
+            rejected.add(sec)
+            continue
+        pool_off = ((_s16(c_hi & 0xFFFF) << 16) + _s16(c_lo & 0xFFFF)) & 0xFFFFFFFF
+        addr = (((r_hi & 0xFFFF) << 16) + _s16(r_lo & 0xFFFF)) & 0xFFFFFFFF
+        want = (rel.get("sym_sec_data") or b"")[pool_off : pool_off + width]
+        try:
+            have = _read_retail_bytes(raw_elf, pt_loads, addr, width)
+        except ByteMatchError:
+            have = b""
+        base = (addr - pool_off) & 0xFFFFFFFF
+        if len(want) != width or want != have or bases.setdefault(sec, base) != base:
+            rejected.add(sec)
+    # gcc copies a lui into a second delay slot, so one load can serve two luis. Only the paired one places the
+    # section; the extra lui is then relocated and compared with retail like any other word.
+    rejected.update(sec for sec in pending if sec not in bases)
+    # A rejected section is placed at 0, like an unaligned jump table: the function still gives a readable
+    # diff, and it can never match because retail constants lie far above 0 (its lui would load 0).
+    return {**{sec: base for sec, base in bases.items() if sec not in rejected}, **{sec: 0 for sec in rejected}}
 
 
 def _patch_function_relocations(
@@ -1336,6 +1452,9 @@ def _patch_function_relocations(
     jt_bases = _resolve_jump_tables(buf, fn_relocs, fn_st_value, fn_vaddr, merged_sec_relocs, ctx_label)
     if jt_bases:
         merged_sec_relocs = {**merged_sec_relocs, **jt_bases}
+    lit_bases = _resolve_literal_pool(buf, fn_relocs, fn_st_value, fn_vaddr, merged_sec_relocs)
+    if lit_bases:
+        merged_sec_relocs = {**merged_sec_relocs, **lit_bases}
     pending_hi16: dict[tuple[int, str, str], list[tuple[int, int, int]]] = {}
     last_hi_addend: dict[tuple[int, str, str], int] = {}
     pending_lo16: dict[tuple[int, str, str], list[tuple[int, int, int]]] = {}

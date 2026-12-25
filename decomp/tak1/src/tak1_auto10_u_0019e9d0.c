@@ -14,7 +14,7 @@ struct Vt19E9D0 {
     u8 pad[0x78];
     s16 adj;
     u16 pad2;
-    s32 (*fn)(void *);
+    s32 fn;
 };
 
 static __inline__ s32 overlap(struct Rect19E9D0 *r, f32 *b)
@@ -34,6 +34,6 @@ void func_0019E9D0(u8 *self, f32 *box)
     if ((u8)overlap(&r, box)) {
         u8 *o = self + 0x1f0;
         struct Vt19E9D0 *vt = (struct Vt19E9D0 *)PS2_PTR(*(s32 *)o);
-        av1_fn_0023e978(vt->fn(o + vt->adj), 4);
+        av1_fn_0023e978(PS2_CALLFN(s32, (void *), vt->fn)(o + vt->adj), 4);
     }
 }

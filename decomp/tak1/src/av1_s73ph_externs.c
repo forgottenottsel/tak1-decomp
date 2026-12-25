@@ -1,4 +1,5 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 
 /* Host extern shims for Sprint 7.3 Engine & Physics units (av1_s73ph_*). */
 
@@ -429,9 +430,4 @@ void  av1_s73ph_c_002b2d18_vi(s32 a0) { (void)a0; }
 void  av1_s73ph_c_002b2d60_vi(s32 a0) { (void)a0; }
 void  av1_s73ph_c_002b2da0_vp(void *a0) { (void)a0; }
 void  av1_s73ph_c_002b2e10_vi(s32 a0) { (void)a0; }
-#if defined(__mips__)
-typedef unsigned int Av1S73PhExtU128 __attribute__((mode(TI)));
-void  av1_s73ph_c_002855b0_v3(Av1S73PhExtU128 a0, Av1S73PhExtU128 a1, void *a2) { (void)a0; (void)a1; (void)a2; }
-#else
-void  av1_s73ph_c_002855b0_v3(const void *a0, const void *a1, void *a2) { (void)a0; (void)a1; (void)a2; }
-#endif
+void  av1_s73ph_c_002855b0_v3(ps2_u128 a0, ps2_u128 a1, void *a2) { (void)a0; (void)a1; (void)a2; }

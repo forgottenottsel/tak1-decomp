@@ -78,9 +78,6 @@ s32 av1_s8ph_001c2a08(u8 *a0, s32 a1) {
 }
 
 /* 0x001c53ac (8B) */
-s32 av1_s8ph_001c53ac(void) {
-    return 0;
-}
 
 /* 0x001e1568 (92B) */
 void av1_s8ph_001e1568(u8 *a0) {

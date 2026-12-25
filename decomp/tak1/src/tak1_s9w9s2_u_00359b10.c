@@ -1,31 +1,32 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 
 extern void av1_s9w9s2_fn_0034fa28(void *self, u32 flags);
 
 struct av1_s9w9s2_00359b10_node {
     u8 pad0[0x24];
-    struct av1_s9w9s2_00359b10_node *prev;
-    struct av1_s9w9s2_00359b10_node *next;
+    s32 prev; /* struct av1_s9w9s2_00359b10_node * */
+    s32 next; /* struct av1_s9w9s2_00359b10_node * */
 };
 
 struct av1_s9w9s2_00359b10_list {
-    struct av1_s9w9s2_00359b10_node *head;
-    struct av1_s9w9s2_00359b10_node *tail;
+    s32 head; /* struct av1_s9w9s2_00359b10_node * */
+    s32 tail; /* struct av1_s9w9s2_00359b10_node * */
     u8 own;
     u8 pad9[3];
     s32 count;
 };
 
 void av1_s9w9s2_00359b10(register struct av1_s9w9s2_00359b10_list *a0, register struct av1_s9w9s2_00359b10_node *a1) {
-    if (a0->head == a1) {
+    if (((struct av1_s9w9s2_00359b10_node *)PS2_PTR(a0->head)) == a1) {
         a0->head = a1->next;
     } else {
-        a1->prev->next = a1->next;
+        ((struct av1_s9w9s2_00359b10_node *)PS2_PTR(a1->prev))->next = a1->next;
     }
-    if (a0->tail == a1) {
+    if (((struct av1_s9w9s2_00359b10_node *)PS2_PTR(a0->tail)) == a1) {
         a0->tail = a1->prev;
     } else {
-        a1->next->prev = a1->prev;
+        ((struct av1_s9w9s2_00359b10_node *)PS2_PTR(a1->next))->prev = a1->prev;
     }
     if (a0->own != 0) {
         if (a1 != 0) {

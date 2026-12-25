@@ -1,4 +1,5 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 
 #if defined(__mips__)
 __extension__ typedef unsigned int qword_32b990 __attribute__((mode(TI)));
@@ -9,11 +10,11 @@ typedef OpenTakVec4 qword_32b990;
 struct Pkt_32b990 {
     s32 f00;
     s32 f04;
-    u8 *f08;
-    qword_32b990 *f0c;
-    qword_32b990 *f10;
+    s32 f08; /* u8 * */
+    s32 f0c; /* qword_32b990 * */
+    s32 f10; /* qword_32b990 * */
     s32 f14;
-    qword_32b990 *f18;
+    s32 f18; /* qword_32b990 * */
 };
 
 extern u8 av1_s9w14s5_g_004442a8[];
@@ -25,11 +26,11 @@ s32 av1_s9w14s5_0032b990(u8 *arg0, s32 arg1, s32 arg2, qword_32b990 arg3, qword_
         struct Pkt_32b990 pkt;
         pkt.f00 = arg2;
         pkt.f04 = arg6;
-        pkt.f08 = arg0;
+        pkt.f08 = PS2_ADDR(arg0);
         pkt.f14 = *(s32 *)(*(u8 **)(arg0 + 0xa4) + 0x78);
-        pkt.f0c = &arg3;
-        pkt.f10 = &arg5;
-        pkt.f18 = &arg4;
+        pkt.f0c = PS2_ADDR(&arg3);
+        pkt.f10 = PS2_ADDR(&arg5);
+        pkt.f18 = PS2_ADDR(&arg4);
         av1_s9w14s5_fn_002c3920(av1_s9w14s5_g_004442a8, 0x2000f, &pkt, arg1, arg0 + 0x200);
     }
     av1_s9w14s5_fn_002c3a80(av1_s9w14s5_g_004442a8, 0x30041, 0, arg0, arg1);

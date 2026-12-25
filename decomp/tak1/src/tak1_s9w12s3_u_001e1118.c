@@ -1,4 +1,5 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -20,7 +21,7 @@ struct Local8 {
 struct SubBase {
     u8 flag;
     u8 pad[3];
-    u8 *vt;
+    s32 vt; /* u8 * */
     s32 f8;
     struct Local8 f12;
 };
@@ -39,16 +40,16 @@ void* av1_s9w12s3_001e1118(void *arg0, s32 arg1) {
     av1_s9w12s3_fn_001d5cb8((u8 *)arg0 + 0x13c, arg1, arg0);
     av1_s9w12s3_fn_001e0660((u8 *)arg0 + 0x290, arg1, arg0);
 
-    s2->vt = av1_s9w12s3_g_004030f0;
+    s2->vt = PS2_ADDR(av1_s9w12s3_g_004030f0);
     *(u8 *)((u8 *)arg0 + 0x350) = 0;
-    s2->vt = av1_s9w12s3_g_00401cd0;
+    s2->vt = PS2_ADDR(av1_s9w12s3_g_00401cd0);
     av1_s9w12s3_fn_00380e38(&tmp1, 0, 8);
     s2->f8 = 0;
     s2->f12 = tmp1;
 
-    s3->vt = av1_s9w12s3_g_004030f0;
+    s3->vt = PS2_ADDR(av1_s9w12s3_g_004030f0);
     *(u8 *)((u8 *)arg0 + 0x368) = 0;
-    s3->vt = av1_s9w12s3_g_00401cb0;
+    s3->vt = PS2_ADDR(av1_s9w12s3_g_00401cb0);
     av1_s9w12s3_fn_00380e38(&tmp2, 0, 8);
     s3->f8 = 0;
     s3->f12 = tmp2;

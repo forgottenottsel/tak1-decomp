@@ -13,12 +13,12 @@ extern u8 av1_g_00382250[];
 extern s32 av1_fn_00381438(const char *s);
 extern s32 av1_fn_00382460(void *fp, const char *fmt, void *ap);
 typedef struct {
-    u8 *p;
+    s32 p; /* u8 * */
     s32 r;
     s32 w;
     s16 flags;
     s16 file;
-    u8 *base;
+    s32 base; /* u8 * */
     s32 size;
     s32 lbfsize;
     s32 cookie;
@@ -26,13 +26,13 @@ typedef struct {
     s32 write;
     s32 seek;
     s32 close;
-    u8 *ub_base;
+    s32 ub_base; /* u8 * */
     s32 ub_size;
-    u8 *up;
+    s32 up; /* u8 * */
     s32 ur;
     u8 ubuf[3];
     u8 nbuf[1];
-    u8 *lb_base;
+    s32 lb_base; /* u8 * */
     s32 lb_size;
     s32 blksize;
     s32 offset;
@@ -50,7 +50,7 @@ s32 func_00382258(const char *str, const char *fmt, ...)
     va_list ap;
 #endif
     f.flags = 4;
-    f.base = f.p = (u8 *)str;
+    f.base = f.p = PS2_ADDR((u8 *)str);
     f.size = f.r = av1_fn_00381438(str);
     f.read = PS2_ADDR(av1_g_00382250);
     f.ub_base = 0;

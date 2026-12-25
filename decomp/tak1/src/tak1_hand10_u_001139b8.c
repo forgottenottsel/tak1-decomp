@@ -1,0 +1,130 @@
+#include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
+
+typedef struct { s16 delta; s16 pad; s32 fn; } MenuSlot010;
+typedef struct { s16 delta; s16 pad; s32 fn; } MenuSlot080;
+typedef struct {
+    u8 p010[0x10];
+    MenuSlot010 m010;
+    u8 p080[0x68];
+    MenuSlot080 m080;
+    u8 p100[0x78];
+    struct { s16 delta; s16 pad; s32 fn; } m100;
+    u8 p190[0x88];
+    struct { s16 delta; s16 pad; s32 fn; } m190;
+    u8 p320[0x188];
+    struct { s16 delta; s16 pad; s32 fn; } m320;
+    struct { s16 delta; s16 pad; s32 fn; } m328;
+    u8 p340[0x10];
+    struct { s16 delta; s16 pad; s32 fn; } m340;
+    struct { s16 delta; s16 pad; s32 fn; } m348;
+    struct { s16 delta; s16 pad; s32 fn; } m350;
+    u8 p360[0x8];
+    struct { s16 delta; s16 pad; s32 fn; } m360;
+    u8 p370[0x8];
+    struct { s16 delta; s16 pad; s32 fn; } m370;
+    u8 p420[0xa8];
+    struct { s16 delta; s16 pad; s32 fn; } m420;
+} MenuVtbl;
+typedef struct { u8 p0[0x2c]; f32 width; f32 height; u8 p1[0x16c]; s32 vt; u8 p2[0x2fbc]; u8 title[0x31a0]; u8 hints[0x5240]; u8 game_list[0xb340]; u8 info[0x6100]; u8 fade[4]; } LoadMenu;
+extern u8 av1_g_003efe70[];
+extern u8 av1_g_00420da8[];
+extern u8 av1_g_00420db0[];
+extern u8 av1_g_00420eb8[];
+extern u8 av1_g_00420ec0[];
+extern u8 av1_g_00420ed0[];
+extern u8 av1_g_00420ee0[];
+extern u8 av1_g_00420ee8[];
+extern u8 av1_g_00420ef0[];
+extern u8 av1_g_00420ef8[];
+extern u8 av1_gp_00420c74;
+extern f32 av1_fn_0033f728(void);
+extern f32 av1_fn_0033f760(void);
+extern void av1_fn_00287fe0(const void *name, s32 a1, f32 a2, f32 a3);
+extern void av1_fn_00335e88(void *self, s32 slot, const void *label, s32 font, s32 icon);
+extern void av1_fn_00336040(void *self, f32 a1, f32 a2, f32 a3);
+extern void av1_fn_003360c8(void *self, s32 a1, f32 a2, f32 a3, f32 a4);
+extern void av1_fn_003362c0(void *self, s32 a1, f32 a2, f32 a3);
+extern void av1_fn_0033aaa8(void *self, s32 a1, f32 a2);
+extern void av1_fn_0033b310(void *self, const void *title);
+extern void av1_fn_0033b338(void *self, f32 r, f32 g, f32 b, f32 a);
+extern void av1_fn_0033b358(void *self, f32 a1, f32 a2, f32 a3);
+extern void av1_fn_0033b3b0(void *self, s32 a1, s32 a2, s32 a3, s32 a4);
+extern void av1_fn_0033b8e0(void *self);
+extern void av1_fn_0033bc00(void *self, const void *label, s32 key);
+extern void av1_fn_0033bf08(void *self, f32 r, f32 g, f32 b, f32 a);
+extern void av1_fn_0033bf28(void *self, f32 r, f32 g, f32 b, f32 a);
+extern void av1_fn_0033bf48(void *self, f32 a1, f32 a2);
+extern void av1_fn_0033bf60(void *self, s32 a1, s32 a2, s32 a3, s32 a4);
+extern void av1_fn_0033bf80(void *self, f32 a1, f32 a2, f32 a3);
+extern void av1_fn_0033bfd8(void *self, f32 r, f32 g, f32 b, f32 a);
+extern void av1_fn_0033bff8(void *self, f32 a1, f32 a2, f32 a3);
+extern void av1_fn_0033c050(void *self, s32 a1, s32 a2, s32 a3, s32 a4);
+extern void av1_fn_0033c080(void *self, f32 left, f32 top, f32 right, f32 bottom);
+extern void av1_fn_0033c328(void *self, s32 key);
+extern void av1_fn_00340248(void *self, f32 x, f32 y);
+extern void av1_fn_00340318(void *self, f32 x, f32 y);
+extern void av1_fn_00340348(void *self, f32 w, f32 h);
+extern void av1_fn_003404c8(void *self, f32 r, f32 g, f32 b, f32 a);
+extern void av1_fn_00345800(void *self, f32 a1);
+
+/* Builds the load-game screen: title, button hints, the list of three saved games and the info box. */
+void func_001139B8(LoadMenu *self, s32 allow_new) {
+    u8 *hints = self->hints;
+    PS2_CALLFN(void, (void *self, const void *path), ((const MenuVtbl *)PS2_PTR(self->vt))->m360.fn)((u8 *)self + ((const MenuVtbl *)PS2_PTR(self->vt))->m360.delta, av1_g_003efe70);
+    {
+        const MenuSlot010 *slot = &((const MenuVtbl *)PS2_PTR(self->vt))->m010;
+        PS2_CALLFN(void, (void *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5), slot->fn)((u8 *)self + slot->delta, PS2_CALLFN(s32, (void *self), ((const MenuVtbl *)PS2_PTR(self->vt))->m370.fn)((u8 *)self + ((const MenuVtbl *)PS2_PTR(self->vt))->m370.delta), 9, 0, 1, 1);
+    }
+    PS2_CALLFN(void, (void *self, f32 size, f32 y, f32 z), ((const MenuVtbl *)PS2_PTR(self->vt))->m348.fn)((u8 *)self + ((const MenuVtbl *)PS2_PTR(self->vt))->m348.delta, 56.0f, -4.0f, 0.5f);
+    PS2_CALLFN(void, (void *self, s32 a1, s32 a2, s32 a3, s32 a4), ((const MenuVtbl *)PS2_PTR(self->vt))->m350.fn)((u8 *)self + ((const MenuVtbl *)PS2_PTR(self->vt))->m350.delta, 1, 0xff, 2, 2);
+    {
+        const MenuSlot080 *slot = &((const MenuVtbl *)PS2_PTR(self->vt))->m080;
+        PS2_CALLFN(void, (void *self, f32 x, f32 y), slot->fn)((u8 *)self + slot->delta, av1_fn_0033f728() * 0.7f, av1_fn_0033f760() * 0.62f);
+    }
+    PS2_CALLFN(void, (void *self, s32 a1, f32 f), ((const MenuVtbl *)PS2_PTR(self->vt))->m328.fn)((u8 *)self + ((const MenuVtbl *)PS2_PTR(self->vt))->m328.delta, 0, 0.75f);
+    PS2_CALLFN(void, (void *self, s32 a1), ((const MenuVtbl *)PS2_PTR(self->vt))->m320.fn)((u8 *)self + ((const MenuVtbl *)PS2_PTR(self->vt))->m320.delta, 1);
+    PS2_CALLFN(void, (void *self, f32 r, f32 g, f32 b, f32 a), ((const MenuVtbl *)PS2_PTR(self->vt))->m340.fn)((u8 *)self + ((const MenuVtbl *)PS2_PTR(self->vt))->m340.delta, 0.82f, 0.48f, 0.14f, 1.0f);
+    PS2_CALLFN(void, (void *self, f32 r, f32 g, f32 b, f32 a), ((const MenuVtbl *)PS2_PTR(self->vt))->m100.fn)((u8 *)self + ((const MenuVtbl *)PS2_PTR(self->vt))->m100.delta, 0.0f, 0.0f, 0.0f, 0.0f);
+    av1_fn_003404c8(self->title, 1.0f, 1.0f, 1.0f, 1.0f);
+    PS2_CALLFN(void, (void *self, f32 a, f32 b, f32 c, f32 d), ((const MenuVtbl *)PS2_PTR(self->vt))->m420.fn)((u8 *)self + ((const MenuVtbl *)PS2_PTR(self->vt))->m420.delta, 0.0f, 0.0f, 0.0f, 40.0f);
+    PS2_CALLFN(void, (void *self, s32 flags), ((const MenuVtbl *)PS2_PTR(self->vt))->m190.fn)((u8 *)self + ((const MenuVtbl *)PS2_PTR(self->vt))->m190.delta, 0x6000);
+    av1_fn_00335e88(hints, 0, av1_g_00420da8, PS2_CALLFN(s32, (void *self), ((const MenuVtbl *)PS2_PTR(self->vt))->m370.fn)((u8 *)self + ((const MenuVtbl *)PS2_PTR(self->vt))->m370.delta), 0x1e);
+    av1_fn_00335e88(hints, 1, av1_g_00420db0, PS2_CALLFN(s32, (void *self), ((const MenuVtbl *)PS2_PTR(self->vt))->m370.fn)((u8 *)self + ((const MenuVtbl *)PS2_PTR(self->vt))->m370.delta), 0x17);
+    if (av1_gp_00420c74 == 0) av1_fn_00335e88(hints, 2, av1_g_00420eb8, PS2_CALLFN(s32, (void *self), ((const MenuVtbl *)PS2_PTR(self->vt))->m370.fn)((u8 *)self + ((const MenuVtbl *)PS2_PTR(self->vt))->m370.delta), 0x16);
+    av1_fn_00340318(hints, 1.0f, 1.25f);
+    av1_fn_00336040(hints, 28.0f, -4.0f, 0.0f);
+    av1_fn_003362c0(hints, 0, 0.8f, 0.8f);
+    av1_fn_003360c8(hints, 0, 35.0f, -4.0f, 0.0f);
+    av1_fn_0033b8e0(self->game_list);
+    av1_fn_0033c080(self->game_list, 16.0f, 16.0f, 16.0f, 16.0f);
+    av1_fn_00340248(self->game_list, self->width * 0.2f, self->height * 0.58f);
+    av1_fn_00340348(self->game_list, self->width * 0.3f, self->height * 0.7f);
+    av1_fn_0033bf80(self->game_list, 32.0f, -4.0f, 0.0f);
+    av1_fn_0033bf60(self->game_list, 0, 0xff, 2, 2);
+    av1_fn_0033bf48(self->game_list, 1.0f, 1.0f);
+    av1_fn_0033bf08(self->game_list, 0.87f, 0.66f, 0.24f, 1.0f);
+    av1_fn_0033bf28(self->game_list, 0.91f, 0.79f, 0.55f, 1.0f);
+    av1_fn_0033b310(self->game_list, av1_g_00420ec0);
+    av1_fn_0033b358(self->game_list, 40.0f, -4.0f, 0.5f);
+    av1_fn_0033b3b0(self->game_list, 1, 0xff, 2, 2);
+    av1_fn_0033b338(self->game_list, 0.82f, 0.48f, 0.14f, 1.0f);
+    if (allow_new) av1_fn_0033bc00(self->game_list, av1_g_00420ed0, 0x213);
+    av1_fn_0033bc00(self->game_list, av1_g_00420ee0, 0x210);
+    av1_fn_0033bc00(self->game_list, av1_g_00420ee8, 0x211);
+    av1_fn_0033bc00(self->game_list, av1_g_00420ef0, 0x212);
+    av1_fn_0033c328(self->game_list, 0x210);
+    av1_fn_0033aaa8(self->game_list, 0, 0.0f);
+    av1_fn_0033b8e0(self->info);
+    av1_fn_0033c080(self->info, 16.0f, 16.0f, 16.0f, 16.0f);
+    av1_fn_00340248(self->info, self->width * 0.65f, self->height * 0.58f);
+    av1_fn_00340348(self->info, self->width * 0.6f, self->height * 0.7f);
+    av1_fn_0033b358(self->info, 40.0f, -4.0f, 0.5f);
+    av1_fn_0033b338(self->info, 0.82f, 0.48f, 0.14f, 1.0f);
+    av1_fn_0033bfd8(self->info, 1.0f, 0.75f, 0.3f, 1.0f);
+    av1_fn_0033bff8(self->info, 32.0f, -4.0f, 0.5f);
+    av1_fn_0033c050(self->info, 1, 0xff, 2, 2);
+    av1_fn_0033aaa8(self->info, 0, 0.0f);
+    av1_fn_00345800(self->fade, self->width * 0.6f);
+    av1_fn_00287fe0(av1_g_00420ef8, 0, 1.0f, 0.0f);
+}

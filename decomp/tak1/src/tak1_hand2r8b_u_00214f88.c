@@ -9,12 +9,12 @@
 typedef struct {
     u32 length;
     s32 cie_delta;
-    u8 *pc_begin;
+    s32 pc_begin; /* u8 * */
     u32 pc_range;
 } Fde_214f88;
 
 typedef struct {
-    Fde_214f88 **array;
+    s32 array; /* Fde_214f88 ** */
     u32 count;
 } Vec_214f88;
 
@@ -29,13 +29,13 @@ extern void av1_fn_00214e88(void *v1, void *v2);
 extern void av1_fn_00383290(void *p);
 
 static __inline__ s32 fde_compare_214f88(Fde_214f88 *x, Fde_214f88 *y) {
-    return (s32)(x->pc_begin - y->pc_begin);
+    return (s32)(((u8 *)PS2_PTR(x->pc_begin)) - ((u8 *)PS2_PTR(y->pc_begin)));
 }
 
 #define SWAP_214f88(x, y) do { Fde_214f88 *tmp = x; x = y; y = tmp; } while (0)
 
 static __inline__ void frame_heapsort_214f88(Vec_214f88 *erratic) {
-    Fde_214f88 **a = erratic->array;
+    Fde_214f88 **a = (Fde_214f88 **)PS2_PTR(erratic->array);
     u32 n = erratic->count;
     u32 m = n;
     u32 i;
@@ -86,6 +86,6 @@ void *func_00214F88(void *accu_p, u32 count) {
     }
     frame_heapsort_214f88(&accu->erratic);
     av1_fn_00214e88(&accu->linear, &accu->erratic);
-    av1_fn_00383290(accu->erratic.array);
-    return accu->linear.array;
+    av1_fn_00383290((Fde_214f88 **)PS2_PTR(accu->erratic.array));
+    return (Fde_214f88 **)PS2_PTR(accu->linear.array);
 }

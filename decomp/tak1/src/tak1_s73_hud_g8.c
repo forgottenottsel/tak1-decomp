@@ -1,4 +1,5 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 
 /* Tak 1 (SLUS-20519) Sprint 7.3 HUD / UI (-G8 -fno-common -snas). */
 
@@ -63,7 +64,7 @@ extern s8 av1_s73wh_g_0042b8a8;
 extern void *av1_s73wh_g_0042b8a4;
 extern void *av1_s73wh_g_0042b8e8;
 extern void *av1_s73wh_g_0042d2c4;
-typedef struct { void *ptr; u8 pad[12]; } Av1S73whPtr16;
+typedef struct { s32 ptr; u8 pad[12]; } Av1S73whPtr16;
 extern Av1S73whPtr16 av1_s73wh_g_0042d2c8;
 extern const u8 av1_s73wh_vt_00417a20[];
 

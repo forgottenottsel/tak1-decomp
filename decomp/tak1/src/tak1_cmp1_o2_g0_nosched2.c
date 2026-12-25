@@ -94,63 +94,6 @@ extern s32 av1_fn_00383178();
 extern s32 av1_fn_00385298(s32, s32);
 extern s32 av1_fn_00385390(s32, s32, s32);
 
-s32 func_0010CF60(s32 a0) {
-s32 v0 = 0;
-s32 v1 = 0;
-s32 a1 = 0;
-s32 a2 = 0;
-s32 s0 = 0;
-(void)v0;
-(void)v1;
-(void)a1;
-(void)a2;
-(void)s0;
-(void)a0;
-v1 = *(s32 *)PS2_PTR(a0 + 144);
-v0 = *(u8 *)PS2_PTR(v1 + 229);
-v0 = v0 & 0x1;
-{ int c6 = (v0 != 0);
-a2 = 0;
-if (c6) goto L_0010cfa8; }
-a1 = a0 + 144;
-a2 = a2 + 1;
-L_0010cf88:;
-v0 = a2 < 5;
-{ int c11 = (v0 == 0);
-a1 = a1 + 4;
-if (c11) goto L_0010cfa8; }
-v1 = *(s32 *)PS2_PTR(a1 + 0);
-v0 = *(u8 *)PS2_PTR(v1 + 229);
-v0 = v0 & 0x1;
-{ int c16 = (v0 == 0);
-if (c16) { a2 = a2 + 1; goto L_0010cf88; } }
-L_0010cfa8:;
-v0 = 5;
-{ int c19 = (a2 != v0);
-v0 = a2 << 2;
-if (c19) goto L_0010cfcc; }
-a0 = 464;
-v0 = av1_fn_0021d158(a0, a1, a2);
-a0 = v0;
-v0 = av1_fn_00107fd8(a0);
-{ int c25 = (0 == 0);
-if (c25) goto L_0010cffc; }
-L_0010cfcc:;
-s0 = a0 + 144;
-s0 = s0 + v0;
-a0 = -257;
-v1 = *(s32 *)PS2_PTR(s0 + 0);
-a1 = 0;
-v0 = *(s32 *)PS2_PTR(v1 + 228);
-v0 = v0 & a0;
-*(s32 *)PS2_PTR(v1 + 228) = v0;
-a0 = *(s32 *)PS2_PTR(s0 + 0);
-v0 = av1_fn_00108088(a0, a1);
-v0 = *(s32 *)PS2_PTR(s0 + 0);
-L_0010cffc:;
-return v0;
-return 0;
-}
 void func_00199B60(s32 a0, s32 a1) {
 s32 v0 = 0;
 s32 v1 = 0;
@@ -221,50 +164,5 @@ a0 = s1;
 L_00199c18:;
 a1 = s2;
 v0 = av1_fn_0032b8f8(a0, a1);
-return;
-}
-void func_00302548(void) {
-s32 v0 = 0;
-s32 v1 = 0;
-s32 a0 = 0;
-s32 a1 = 0;
-s32 s0 = 0;
-s32 s1 = 0;
-s32 s2 = 0;
-(void)v0;
-(void)v1;
-(void)a0;
-(void)a1;
-(void)s0;
-(void)s1;
-(void)s2;
-v0 = av1_fn_002be098();
-s1 = v0;
-a1 = 0;
-a0 = *(s32 *)PS2_PTR(s1 + 164);
-v0 = av1_fn_002aeb28(a0, a1);
-v0 = *(s32 *)PS2_PTR(s1 + 192);
-{ int c12 = (v0 == 0);
-if (c12) goto L_003025c0; }
-v0 = *(s32 *)PS2_PTR(v0 + 4);
-{ int c15 = (v0 <= 0);
-s0 = 0;
-if (c15) goto L_003025bc; }
-s2 = 0;
-L_00302590:;
-v0 = *(s32 *)PS2_PTR(s1 + 192);
-a1 = 0;
-s0 = s0 + 1;
-a0 = *(s32 *)PS2_PTR(v0 + 12);
-a0 = a0 + s2;
-v0 = av1_fn_002aeb28(a0, a1);
-v1 = *(s32 *)PS2_PTR(s1 + 192);
-v0 = *(s32 *)PS2_PTR(v1 + 4);
-v0 = s0 < v0;
-{ int c27 = (v0 != 0);
-s2 = s2 + 176;
-if (c27) goto L_00302590; }
-L_003025bc:;
-L_003025c0:;
 return;
 }

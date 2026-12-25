@@ -1,0 +1,160 @@
+#include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
+
+extern void av1_fn_0020c258(void *block, void *heap);
+extern s32 av1_fn_002f13b8(s32 a0, s32 a1, void *body, void *pool);
+extern s32 av1_g_0042861c;
+
+#define NO_BLOCK 0xffffffffU
+
+typedef struct {
+    s16 this_offset;
+    s16 unk2;
+    s32 call;
+} Method;
+
+typedef struct {
+    u8 unk0[8];
+    Method destroy;
+} BlockMethods;
+
+/* A block of a heap; the places of its neighbours and its end count from the start of the heap's memory. */
+typedef struct {
+    s32 heap;
+    u32 previous;
+    u32 next;
+    u32 end;
+    s32 vtable;
+    u8 unk14[12];
+} Block;
+
+typedef struct {
+    s32 memory;
+    s32 unk4;
+    s32 unk8;
+    u32 used;
+    u32 last;
+    u32 size;
+    u8 unk18[0x14];
+    s32 newest;
+} Heap;
+
+/* Holds a block and gives it back when done; the holders of one heap form a list. */
+typedef struct {
+    s32 block;
+    s32 older;
+    s32 newer;
+    u32 end;
+    u32 start;
+} Holder;
+
+typedef struct {
+    s32 unk0;
+    Heap heap;
+    s32 first_pool[0x414];
+    s32 second_pool[1];
+} Globals;
+
+typedef struct {
+    u8 unk0[0x108];
+    Method pool_changed;
+} BodyMethods;
+
+typedef struct {
+    u8 unk0[0x30];
+    s32 vtable;
+} Body;
+
+#define HEAP(address) ((Heap *)PS2_PTR(address))
+#define HOLDER(address) ((Holder *)PS2_PTR(address))
+#define BLOCK_AT(heap, place) ((Block *)PS2_PTR((heap)->memory + (place)))
+#define GLOBALS ((Globals *)PS2_PTR(av1_g_0042861c))
+
+static __inline__ void holder_clear(Holder *holder) {
+    holder->block = 0;
+    holder->older = 0;
+    holder->newer = 0;
+    holder->end = 0;
+    holder->start = NO_BLOCK;
+}
+
+static __inline__ Block *heap_extend(Heap *heap, u32 size) {
+    u32 start = heap->used;
+    Block *block;
+    if (start + size >= heap->size) return NULL;
+    block = BLOCK_AT(heap, start);
+    block->previous = heap->last;
+    heap->last = heap->used;
+    heap->used += size;
+    block->next = heap->used;
+    block->end = heap->used;
+    return block;
+}
+
+static __inline__ void holder_take(Holder *holder, Heap *heap) {
+    u32 start = heap->used;
+    Block *block = heap_extend(heap, sizeof(Block));
+    if (block) {
+        av1_fn_0020c258(block, heap);
+        holder->block = PS2_ADDR(block);
+        holder->older = heap->newest;
+        holder->newer = 0;
+        holder->end = heap->used;
+        holder->start = start;
+        HOLDER(heap->newest)->newer = PS2_ADDR(holder);
+        heap->newest = PS2_ADDR(holder);
+    }
+}
+
+static __inline__ void block_destroy(Block *block) {
+    const Method *destroy = &((const BlockMethods *)PS2_PTR(block->vtable))->destroy;
+    PS2_CALLFN(void, (s32, s32), destroy->call)(PS2_ADDR(block) + destroy->this_offset, 2);
+}
+
+static __inline__ void heap_remove(Heap *heap, const Block *block) {
+    if (block->end == heap->used) {
+        heap->last = block->previous;
+        if (heap->last == NO_BLOCK) {
+            heap->used = 0;
+        } else {
+            Block *last = BLOCK_AT(heap, heap->last);
+            heap->used = last->end;
+            last->next = heap->used;
+        }
+    } else {
+        BLOCK_AT(heap, block->next)->previous = block->previous;
+        if (block->previous != NO_BLOCK) BLOCK_AT(heap, block->previous)->next = block->next;
+    }
+}
+
+static __inline__ void holder_release(Holder *holder) {
+    if (holder->block) {
+        Heap *heap = HEAP(((Block *)PS2_PTR(holder->block))->heap);
+        if (PS2_ADDR(holder) == heap->newest) heap->newest = holder->older;
+        HOLDER(holder->older)->newer = holder->newer;
+        if (holder->newer) HOLDER(holder->newer)->older = holder->older;
+        block_destroy((Block *)PS2_PTR(holder->block));
+        heap_remove(heap, (const Block *)PS2_PTR(holder->block));
+        holder_clear(holder);
+    }
+}
+
+static __inline__ void body_pool_changed(Body *body, void *pool, s32 by) {
+    const Method *changed = &((const BodyMethods *)PS2_PTR(body->vtable))->pool_changed;
+    PS2_CALLFN(void, (s32, s32, s32), changed->call)(PS2_ADDR(body) + changed->this_offset, PS2_ADDR(pool), by);
+}
+
+/* Fills both pools for the body, with a temporary block on the heap meanwhile, and tells the body what came of each. */
+void func_002F1050(s32 a0, Body *body, s32 a2) {
+    Holder holder;
+    s32 result;
+
+    holder_clear(&holder);
+    holder_take(&holder, &GLOBALS->heap);
+    result = av1_fn_002f13b8(a0, a2, body, GLOBALS->first_pool);
+    if (result) body_pool_changed(body, GLOBALS->first_pool, result);
+    result = av1_fn_002f13b8(a0, a2, body, GLOBALS->second_pool);
+    if (result) body_pool_changed(body, GLOBALS->second_pool, result);
+    holder_release(&holder);
+    holder_release(&holder);
+}

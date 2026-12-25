@@ -1,4 +1,5 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 
 /* Tak 1 (SLUS-20519) Sprint 7.3 Actor / Camera / AI (-G0 -fno-common, ee-gcc-2.95.3-136). */
 
@@ -217,7 +218,7 @@ static inline f32 av1_s73_sqrtf(f32 a) { return sqrtf(a); }
 #endif
 
 typedef struct {
-    void *a;
+    s32 a;
     u8 b;
 } Av1S73Tbl8;
 
@@ -319,12 +320,6 @@ extern u8 av1_s73ac_g_004442a8[];
 extern u8 av1_s73ac_g_00444350[];
 
 /* 0x001f9da8 (20 B) */
-void av1_s73ac_001f9da8(void *a0, u8 *a1) {
-    (void)a0;
-    if (AV1_S73_RD_U8(a1, 0x109) != 0U) {
-        AV1_S73_WR_U8(a1, 0x108, 0U);
-    }
-}
 
 /* 0x001c2730 (32 B) */
 void av1_s73ac_001c2730(u8 *self, u32 a1, s32 a2, s32 a3) {

@@ -1,10 +1,11 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 
 /* Tak 1 (SLUS-20519) Sprint 8 GameCore (-O0 -snas -G0 -mno-split-addresses -mno-check-zero-division -fno-common). */
 
 typedef struct Av1S8O0BNode {
     u8 pad0[0x24];
-    struct Av1S8O0BNode *f24;
+    s32 f24; /* struct Av1S8O0BNode * */
 } Av1S8O0BNode;
 
 typedef struct Av1S8O0BSubEntry {
@@ -19,30 +20,30 @@ typedef struct Av1S8O0BSub64 {
     Av1S8O0BSubEntry entries[8];
     u8 pad58[0x10];
     f32 f68;
-    void *f6c;
+    s32 f6c;
 } Av1S8O0BSub64;
 
 typedef struct Av1S8O0BObj28 {
     u8 pad0[0x1a0];
-    u8 *f1a0;
+    s32 f1a0; /* u8 * */
 } Av1S8O0BObj28;
 
 typedef struct Av1S8O0BHead {
     u8 pad0[0x08];
     f32 f08[3];
     f32 f14[3];
-    void *f20;
+    s32 f20;
     u8 pad24[0x04];
-    Av1S8O0BObj28 *f28;
+    s32 f28; /* Av1S8O0BObj28 * */
     u8 pad2c[0x24];
     u8 f50;
     u8 pad51[0x03];
     u32 f54;
     u8 pad58[0x0c];
-    Av1S8O0BSub64 *f64;
+    s32 f64; /* Av1S8O0BSub64 * */
     u32 f68;
     Av1S8O0BSubEntry f6c[32];
-    Av1S8O0BNode *f16c;
+    s32 f16c; /* Av1S8O0BNode * */
     f32 f170[3];
     u32 f17c;
     u32 f180;
@@ -104,32 +105,32 @@ void av1_s8gc_00100798(register Av1S8O0BHead *a0, f32 a1, u8 a2) {
 void av1_s8gc_00100db8(register Av1S8O0BHead *a0, f32 a1, s32 a2, u8 a3) {
     if (a3 != 0U) {
         av1_s8gc_c_00101060_vpf(a0, a1);
-    } else if (a0->f16c != NULL) {
+    } else if (a0->f16c != 0) {
         Av1S8O0BNode *tail = NULL;
         Av1S8O0BNode *prev = NULL;
-        tail = a0->f16c;
+        tail = (Av1S8O0BNode *)PS2_PTR(a0->f16c);
         if (tail != NULL) {
-            while (tail->f24 != NULL) {
-                tail = tail->f24;
+            while (tail->f24 != 0) {
+                tail = (struct Av1S8O0BNode *)PS2_PTR(tail->f24);
             }
         }
-        prev = a0->f16c;
+        prev = (Av1S8O0BNode *)PS2_PTR(a0->f16c);
         if (prev != NULL) {
-            while (prev->f24 != NULL && prev->f24 != tail) {
-                prev = prev->f24;
+            while (prev->f24 != 0 && ((struct Av1S8O0BNode *)PS2_PTR(prev->f24)) != tail) {
+                prev = (struct Av1S8O0BNode *)PS2_PTR(prev->f24);
             }
         }
         if (prev == tail) {
             prev = NULL;
         }
-        if (a0->f16c == tail) {
-            a0->f16c = NULL;
+        if (((Av1S8O0BNode *)PS2_PTR(a0->f16c)) == tail) {
+            a0->f16c = 0;
         } else {
-            prev->f24 = NULL;
+            prev->f24 = 0;
         }
         av1_s8gc_c_0021d2b8_vp(tail);
     }
-    a0->f64 = NULL;
+    a0->f64 = 0;
     av1_s8gc_c_00105100_vpuu(a0, 0U, 0U);
     av1_s8gc_c_00101800_vpi(a0, a2);
 }
@@ -236,14 +237,14 @@ typedef struct Av1S8O0BGridF32 {
     s32 w;
     s32 h;
     u8 pad8[0x0c];
-    f32 *data;
+    s32 data; /* f32 * */
 } Av1S8O0BGridF32;
 
 typedef struct Av1S8O0BGridU8 {
     s32 w;
     s32 h;
     u8 pad8[0x0c];
-    u8 *data;
+    s32 data; /* u8 * */
 } Av1S8O0BGridU8;
 
 f32 av1_s8gc_00104688(register const Av1S8O0BGridF32 *a0, f32 u, f32 v) {
@@ -255,10 +256,10 @@ f32 av1_s8gc_00104688(register const Av1S8O0BGridF32 *a0, f32 u, f32 v) {
     f32 fy = (f32)a0->h * v - (f32)y0;
     f32 ix = 1.0f - fx;
     f32 iy = 1.0f - fy;
-    return a0->data[y0 * a0->w + x0] * (ix * iy) +
-           a0->data[y0 * a0->w + x1] * (fx * iy) +
-           a0->data[y1 * a0->w + x1] * (fx * fy) +
-           a0->data[y1 * a0->w + x0] * (ix * fy);
+    return ((f32 *)PS2_PTR(a0->data))[y0 * a0->w + x0] * (ix * iy) +
+           ((f32 *)PS2_PTR(a0->data))[y0 * a0->w + x1] * (fx * iy) +
+           ((f32 *)PS2_PTR(a0->data))[y1 * a0->w + x1] * (fx * fy) +
+           ((f32 *)PS2_PTR(a0->data))[y1 * a0->w + x0] * (ix * fy);
 }
 
 u8 av1_s8gc_00104860(register const Av1S8O0BGridU8 *a0, f32 u, f32 v) {
@@ -270,10 +271,10 @@ u8 av1_s8gc_00104860(register const Av1S8O0BGridU8 *a0, f32 u, f32 v) {
     f32 fy = (f32)a0->h * v - (f32)y0;
     f32 ix = 1.0f - fx;
     f32 iy = 1.0f - fy;
-    return (u8)((f32)a0->data[y0 * a0->w + x0] * (ix * iy) +
-                (f32)a0->data[y0 * a0->w + x1] * (fx * iy) +
-                (f32)a0->data[y1 * a0->w + x1] * (fx * fy) +
-                (f32)a0->data[y1 * a0->w + x0] * (ix * fy));
+    return (u8)((f32)((u8 *)PS2_PTR(a0->data))[y0 * a0->w + x0] * (ix * iy) +
+                (f32)((u8 *)PS2_PTR(a0->data))[y0 * a0->w + x1] * (fx * iy) +
+                (f32)((u8 *)PS2_PTR(a0->data))[y1 * a0->w + x1] * (fx * fy) +
+                (f32)((u8 *)PS2_PTR(a0->data))[y1 * a0->w + x0] * (ix * fy));
 }
 
 void av1_s8gc_00105100(register u32 *a0, register u32 a1, register u32 a2) {

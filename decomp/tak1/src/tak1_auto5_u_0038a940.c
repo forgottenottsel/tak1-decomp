@@ -6,7 +6,7 @@
 #include "ps2_vu0_mmi.h"
 
 typedef struct Bigint_0038A940 {
-    struct Bigint_0038A940 *next;
+    s32 next; /* struct Bigint_0038A940 * */
     s32 k;
     s32 maxwds;
     s32 sign;

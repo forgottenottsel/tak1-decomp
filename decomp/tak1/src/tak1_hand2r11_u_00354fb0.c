@@ -14,26 +14,26 @@ typedef struct {
 } __attribute__((packed)) T_354fb0;
 
 typedef struct Node_354fb0 {
-    struct Node_354fb0 *next;
+    s32 next; /* struct Node_354fb0 * */
     u8 pad[0xdc];
 } Node_354fb0;
 
 typedef struct {
-    Node_354fb0 *free;
+    s32 free; /* Node_354fb0 * */
     s32 n;
     s32 blocks;
 } Pool_354fb0;
 
 typedef struct Obj_354fb0 {
     u8 pad[0xc];
-    struct Obj_354fb0 *prev;
-    struct Obj_354fb0 *next;
+    s32 prev; /* struct Obj_354fb0 * */
+    s32 next; /* struct Obj_354fb0 * */
     s32 f14;
 } Obj_354fb0;
 
 typedef struct {
-    Obj_354fb0 *head;
-    Obj_354fb0 *tail;
+    s32 head; /* Obj_354fb0 * */
+    s32 tail; /* Obj_354fb0 * */
     u32 pad8;
     s32 count;
 } List_354fb0;
@@ -92,11 +92,11 @@ static __inline__ u8 add_block_354fb0(Pool_354fb0 *pool, s32 n) {
     for (i = 0, nd = blk; i < (u32)n; i++) {
         if (i == 0) first = nd;
         if (i == (u32)n - 1) last = nd;
-        nd->next = nd + 1;
+        nd->next = PS2_ADDR(nd + 1);
         nd++;
     }
     last->next = pool->free;
-    pool->free = first;
+    pool->free = PS2_ADDR(first);
     return 1;
 }
 
@@ -118,7 +118,7 @@ static __inline__ Node_354fb0 *alloc_354fb0(Pool_354fb0 *pool) {
         add_block_354fb0(pool, n);
     }
     if (pool->free == 0 && (pool->n == 0 || !add_block_354fb0(pool, pool->n))) return 0;
-    node = pool->free;
+    node = (Node_354fb0 *)PS2_PTR(pool->free);
     pool->free = node->next;
     return node;
 }

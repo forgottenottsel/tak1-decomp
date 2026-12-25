@@ -19,7 +19,7 @@ struct Vt1C28C8 {
     u8 pad[8];
     s16 adj;
     u16 pad2;
-    void (*fn)(void *);
+    s32 fn;
 };
 
 void func_001C28C8(s32 *self)
@@ -35,7 +35,7 @@ void func_001C28C8(s32 *self)
                 av1_fn_00122e28(self[1], k->id, k->flag) != 0) {
                 u8 *o = (u8 *)PS2_PTR(((struct Ent1C28C8 *)((u8 *)PS2_PTR(self[0]) + off))->obj);
                 struct Vt1C28C8 *vt = (struct Vt1C28C8 *)PS2_PTR(*(s32 *)o);
-                vt->fn(o + vt->adj);
+                PS2_CALLFN(void, (void *), vt->fn)(o + vt->adj);
             }
         }
     }

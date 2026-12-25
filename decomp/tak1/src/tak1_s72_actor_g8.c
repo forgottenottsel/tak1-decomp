@@ -1,4 +1,5 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 
 /* Tak 1 (SLUS-20519) Sprint 7.2 Actor / Camera (-G8 -fno-common, ee-gcc-2.95.3-136). */
 
@@ -90,7 +91,7 @@ static inline u8 *av1_s72_off(u8 *base, s32 off) {
 #endif
 
 typedef struct {
-    void *fn;
+    s32 fn;
     u8 pad[0x14];
     s32 id;
     u8 pad2[0x34];

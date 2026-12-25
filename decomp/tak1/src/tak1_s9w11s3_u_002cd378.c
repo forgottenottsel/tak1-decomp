@@ -1,4 +1,5 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 
 extern u8 av1_s9w11s3_g_004113c8[];
 extern u8 av1_s9w11s3_g_004115c8[];
@@ -14,14 +15,14 @@ struct s_002cd378_ct {
 
 struct s_002cd378_state {
     u8 pad0[8];
-    u8 *pending_buf;
+    s32 pending_buf; /* u8 * */
     u8 padC[8];
     s32 pending;
     u8 pad18[0x1678];
-    u8 *l_buf;
+    s32 l_buf; /* u8 * */
     u8 pad1694[4];
     u32 last_lit;
-    u16 *d_buf;
+    s32 d_buf; /* u16 * */
     u8 pad16a0[0xc];
     s32 last_eob_len;
     u16 bi_buf;
@@ -30,8 +31,8 @@ struct s_002cd378_state {
 };
 
 #define PUT_SHORT(s, w) { \
-    (s)->pending_buf[(s)->pending++] = (u8)((w) & 0xff); \
-    (s)->pending_buf[(s)->pending++] = (u8)((u16)(w) >> 8); \
+    ((u8 *)PS2_PTR((s)->pending_buf))[(s)->pending++] = (u8)((w) & 0xff); \
+    ((u8 *)PS2_PTR((s)->pending_buf))[(s)->pending++] = (u8)((u16)(w) >> 8); \
 }
 
 #define SEND_BITS(s, value, length) { \
@@ -64,8 +65,8 @@ void av1_s9w11s3_002cd378(void *arg0, void *arg1, void *arg2) {
     s32 extra;
 
     if (s->last_lit != 0) do {
-        dist = s->d_buf[lx];
-        lc = s->l_buf[lx++];
+        dist = ((u16 *)PS2_PTR(s->d_buf))[lx];
+        lc = ((u8 *)PS2_PTR(s->l_buf))[lx++];
         if (dist == 0) {
             SEND_CODE(s, lc, ltree);
         } else {

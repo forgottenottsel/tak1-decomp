@@ -53,11 +53,7 @@ extern u8 av1_s8as_0035f3d0(void);
 extern u32 av1_s8as_0035f418(void);
 extern void av1_s8as_0035f9c8(void);
 extern void av1_s8as_00360160(void);
-#if defined(__mips__)
 extern void av1_s8as_00360c20(u16 a0, u16 a1);
-#else
-extern void av1_s8as_00360c20(s16 a0, s16 a1);
-#endif
 extern s32 av1_s8as_003613d8(void);
 extern void av1_s8as_003621d8(void);
 extern s32 av1_s8as_003831e0(u32 a0, u32 a1);

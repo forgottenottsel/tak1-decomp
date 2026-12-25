@@ -1,4 +1,5 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 
 /* Tak 1 (SLUS-20519) Sprint 7.3 Actor / Camera / AI small functions (-G0 profiles). */
 
@@ -116,7 +117,7 @@ static inline u8 *av1_s73_off(u8 *base, s32 off) { return (base != NULL) ? (base
 #endif
 
 typedef struct {
-    void *a;
+    s32 a;
     u8 b;
 } Av1S73Tbl8;
 
@@ -353,21 +354,21 @@ void av1_s73ac_001a4c58(u8 *self) {
 /* 0x001c2978 (68 B) */
 void av1_s73ac_001c2978(u8 *self, s32 idx) {
     if (AV1_S73_RD_U8(self, 8) != 0U) {
-        av1_s73ac_00122e28(AV1_S73_RD_PTR(self, 4), av1_s73ac_tbl_003fc0b0[idx].a, av1_s73ac_tbl_003fc0b0[idx].b);
+        av1_s73ac_00122e28(AV1_S73_RD_PTR(self, 4), PS2_PTR(av1_s73ac_tbl_003fc0b0[idx].a), av1_s73ac_tbl_003fc0b0[idx].b);
     }
 }
 
 /* 0x001c29c0 (68 B) */
 void av1_s73ac_001c29c0(u8 *self, s32 idx) {
     if (AV1_S73_RD_U8(self, 8) != 0U) {
-        av1_s73ac_00122c08(AV1_S73_RD_PTR(self, 4), av1_s73ac_tbl_003fc0b0[idx].a, av1_s73ac_tbl_003fc0b0[idx].b);
+        av1_s73ac_00122c08(AV1_S73_RD_PTR(self, 4), PS2_PTR(av1_s73ac_tbl_003fc0b0[idx].a), av1_s73ac_tbl_003fc0b0[idx].b);
     }
 }
 
 /* 0x001c2a08 (68 B) */
 void av1_s73ac_001c2a08(u8 *self, s32 idx) {
     if (AV1_S73_RD_U8(self, 8) != 0U) {
-        av1_s73ac_00122d18(AV1_S73_RD_PTR(self, 4), av1_s73ac_tbl_003fc0b0[idx].a, av1_s73ac_tbl_003fc0b0[idx].b);
+        av1_s73ac_00122d18(AV1_S73_RD_PTR(self, 4), PS2_PTR(av1_s73ac_tbl_003fc0b0[idx].a), av1_s73ac_tbl_003fc0b0[idx].b);
     }
 }
 

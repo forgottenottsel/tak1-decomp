@@ -4,7 +4,7 @@
   "elf_sha256": "cc22e74d465b99dd97bc7dac3be7156f608aea91ba02298e1f2d00340249dae6",
   "total_functions": 10071,
   "auto_named_symbols": 157,
-  "known_decomp_symbols": 6709,
+  "known_decomp_symbols": 8593,
   "ee_syscalls_identified": 149,
   "sce_sdk_xrefs_identified": 0,
   "subsystems": {

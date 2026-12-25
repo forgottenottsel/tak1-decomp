@@ -1,9 +1,10 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 
 extern void av1_s9w1s4_fn_00380e38(void *dst, s32 val, u32 len);
 
 typedef struct {
-    void *ptr;
+    s32 ptr;
     s32 unk4;
     s32 count;
     s32 unkC;
@@ -30,40 +31,40 @@ void av1_s9w1s4_00158aa8(void *arg0) {
 
     s1 = (Sub158AA8 *)(base + 0x564);
     if (s1->flag != 0) {
-        if (s1->ptr != NULL) {
-            av1_s9w1s4_fn_00380e38(s1->ptr, 0, (u32)(s1->count * 16));
+        if (s1->ptr != 0) {
+            av1_s9w1s4_fn_00380e38(PS2_PTR(s1->ptr), 0, (u32)(s1->count * 16));
         }
     }
     s1->unk4 = 0;
 
     s1 = (Sub158AA8 *)(base + 0x578);
     if (s1->flag != 0) {
-        if (s1->ptr != NULL) {
-            av1_s9w1s4_fn_00380e38(s1->ptr, 0, (u32)(s1->count * 4));
+        if (s1->ptr != 0) {
+            av1_s9w1s4_fn_00380e38(PS2_PTR(s1->ptr), 0, (u32)(s1->count * 4));
         }
     }
     s1->unk4 = 0;
 
     s1 = (Sub158AA8 *)(base + 0x58C);
     if (s1->flag != 0) {
-        if (s1->ptr != NULL) {
-            av1_s9w1s4_fn_00380e38(s1->ptr, 0, (u32)(s1->count * 16));
+        if (s1->ptr != 0) {
+            av1_s9w1s4_fn_00380e38(PS2_PTR(s1->ptr), 0, (u32)(s1->count * 16));
         }
     }
     s1->unk4 = 0;
 
     s1 = (Sub158AA8 *)(base + 0x5A0);
     if (s1->flag != 0) {
-        if (s1->ptr != NULL) {
-            av1_s9w1s4_fn_00380e38(s1->ptr, 0, (u32)(s1->count * 16));
+        if (s1->ptr != 0) {
+            av1_s9w1s4_fn_00380e38(PS2_PTR(s1->ptr), 0, (u32)(s1->count * 16));
         }
     }
     s1->unk4 = 0;
 
     s1 = (Sub158AA8 *)(base + 0x5B4);
     if (s1->flag != 0) {
-        if (s1->ptr != NULL) {
-            av1_s9w1s4_fn_00380e38(s1->ptr, 0, (u32)(s1->count * 4));
+        if (s1->ptr != 0) {
+            av1_s9w1s4_fn_00380e38(PS2_PTR(s1->ptr), 0, (u32)(s1->count * 4));
         }
     }
     s1->unk4 = 0;

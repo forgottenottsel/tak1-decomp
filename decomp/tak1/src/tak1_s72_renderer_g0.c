@@ -643,11 +643,7 @@ extern void av1_s72rn_c_00394918_vpi(void *p, s32 a1);
 extern void av1_s72rn_c_0021d348_vp(void *p);
 extern void av1_s72rn_c_0021d098_vp(void *p);
 extern s32 av1_s72rn_c_002ad0c0_iv(void);
-#if !defined(__mips__)
-extern void av1_s72rn_c_003821d0_vpppp(void *dst, const void *fmt, void *a0, void *a1);
-#else
 extern int av1_s72rn_c_003821d0_vpppp(char *dst, const char *fmt, ...);
-#endif
 extern void av1_s72rn_c_0023e978_vp(void *p);
 extern void av1_s72rn_c_0029cf48_vp(void *p);
 extern void av1_s72rn_c_0029ff00_vp(void *p);
@@ -1122,14 +1118,8 @@ void av1_s72rn_00297d98(u8 *obj) {
 }
 
 void *av1_s72rn_002826f0(const char *a0, s32 a1) {
-#if !defined(__mips__)
-    av1_s72rn_c_003821d0_vpppp(av1_s72rn_g_004376a0, av1_s72rn_g_004294a0,
-                               (void *)(uintptr_t)(s64)a1, (void *)(uintptr_t)a0);
+    av1_s72rn_c_003821d0_vpppp((char *)av1_s72rn_g_004376a0, (const char *)av1_s72rn_g_004294a0, a1, a0);
     return av1_s72rn_g_004376a0;
-#else
-    av1_s72rn_c_003821d0_vpppp((char *)av1_s72rn_g_004376a0, av1_s72rn_g_004294a0, a1, a0);
-    return av1_s72rn_g_004376a0;
-#endif
 }
 
 void av1_s72rn_00299e08(u8 *obj) {

@@ -1,4 +1,5 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 
 /* Tak 1 (SLUS-20519) Sprint 8 World / HUD tak1_s8_world_snas4 (-G0 -snas -fno-common). */
 
@@ -43,7 +44,7 @@ typedef uintptr_t av1_s8wh_uptr;
 typedef struct { u8 pad[304]; } Av1S8whItem304;
 typedef struct { u8 pad[2416]; } Av1S8whItem2416;
 typedef struct { u8 pad[0x1c]; u32 vals[8]; } Av1S8whArr1c;
-typedef struct { u8 pad[8]; u8 *entries[32]; } Av1S8whArr8;
+typedef struct { u8 pad[8]; s32 entries[32]; } Av1S8whArr8;
 typedef struct { u8 pad[0xf0]; u32 vals[4]; } Av1S8whArrF0;
 typedef struct { u32 x; u32 y; f32 z; } Av1S8whVec3;
 extern void av1_s8wh_ptr32_write(void *base, s32 off, const void *val);
@@ -593,7 +594,7 @@ void *av1_s8wh_002d30f0(void *self, av1_s8wh_u128 a1, u32 mask)
     f32 best = av1_s8wh_g_0042a260;
     s32 i;
     for (i = 0; i < 32; i++) {
-        u8 *entry = ((Av1S8whArr8 *)self)->entries[i];
+        u8 *entry = (u8 *)PS2_PTR(((Av1S8whArr8 *)self)->entries[i]);
         if (entry != NULL && (mask & AV1_RD_U32(entry, 0x4)) != 0U) {
             u8 *cur = AV1_RD_PTR(entry, 0xc);
             while (cur != NULL) {

@@ -6,7 +6,7 @@ extern u8 av1_g_003f9db0[];
 extern u8 av1_g_004221b0[];
 
 struct Ent1C3DC0 {
-    const char *name;
+    s32 name; /* const char * */
     u8 pad[0x18];
     s32 val;
     u8 pad2[0x30];
@@ -20,8 +20,8 @@ u32 func_001C3DC0(void *a0, const char *key)
     (void)a0;
     if (key != 0 && key[0] != 0) {
     i = 0;
-    while (av1_fn_00385298(((struct Ent1C3DC0 *)av1_g_003f9db0)[i].name, (const char *)av1_g_004221b0) != 0) {
-        if (av1_fn_00385298(((struct Ent1C3DC0 *)av1_g_003f9db0)[i].name, key) == 0) {
+    while (av1_fn_00385298((const char *)PS2_PTR(((struct Ent1C3DC0 *)av1_g_003f9db0)[i].name), (const char *)av1_g_004221b0) != 0) {
+        if (av1_fn_00385298((const char *)PS2_PTR(((struct Ent1C3DC0 *)av1_g_003f9db0)[i].name), key) == 0) {
             return *(s32 *)(av1_g_003f9db0 + i * 0x50 + 0x1c);
         }
         i++;

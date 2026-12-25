@@ -1,8 +1,9 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 
 typedef struct {
     u8 pad0[0x10];
-    void *vtbl;
+    s32 vtbl;
     u8 pad1[0xD0 - 0x14];
     u8 unkD0[0x280 - 0xD0];
     s32 arr0[18];
@@ -30,7 +31,7 @@ u8 * av1_s9w1s3_00337630(u8 *arg0_raw) {
     s32 i;
 
     av1_s9w1s3_fn_00336818(arg0);
-    arg0->vtbl = av1_s9w1s3_g_00417cc0;
+    arg0->vtbl = PS2_ADDR(av1_s9w1s3_g_00417cc0);
     av1_s9w1s3_fn_0033f410(arg0->unkD0);
     av1_s9w1s3_fn_00334288(arg0->unk3A0);
     arg0->unk464 = 0;

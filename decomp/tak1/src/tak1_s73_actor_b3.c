@@ -1,4 +1,5 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 
 /* Tak 1 (SLUS-20519) Sprint 7.3 Actor / Camera / AI (-G0 batch 3, ee-gcc-2.95.3-136). */
 
@@ -207,7 +208,7 @@ typedef struct {
 } Av1S73Entry48;
 
 typedef struct {
-    const void *name;
+    s32 name; /* const void * */
     u32 f4;
     s32 id;
 } Av1S73NameId12;
@@ -478,7 +479,7 @@ s32 av1_s73ac_001905f8(void *a0, const void *name) {
     Av1S73NameId12 *end = av1_s73ac_arr_0040a930 + 18;
     (void)a0;
     while (p < end) {
-        if (av1_s73ac_003811d0(p->name, name) == 0) {
+        if (av1_s73ac_003811d0(PS2_PTR(p->name), name) == 0) {
             return p->id;
         }
         p++;

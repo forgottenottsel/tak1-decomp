@@ -1,4 +1,5 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 
 extern void av1_s9w6s1_fn_0033a948(u8 *self);
 extern void av1_s9w6s1_fn_00343b40(u8 *a0);
@@ -7,7 +8,7 @@ extern void av1_s9w6s1_fn_003404c8(u8 *a0, f32 f0, f32 f1, f32 f2, f32 f3);
 struct Av1VSlot {
     s16 delta;
     s16 pad;
-    void (*fn)(void);
+    s32 fn;
 };
 
 void av1_s9w6s1_0033d4e8(u8 *arg0) {
@@ -16,7 +17,7 @@ void av1_s9w6s1_0033d4e8(u8 *arg0) {
     av1_s9w6s1_fn_0033a948(arg0);
     av1_s9w6s1_fn_00343b40(arg0 + 0x6100);
     s = (struct Av1VSlot *)(*(u8 **)(arg0 + 0x1A0) + 0x80);
-    ((void (*)(u8 *, f32, f32))s->fn)(arg0 + s->delta, 320.0f, 256.0f);
+    ((void (*)(u8 *, f32, f32))PS2_CALLFN(void, (void), s->fn))(arg0 + s->delta, 320.0f, 256.0f);
     (*(void (**)(u8 *, f32, f32))(*(u8 **)(arg0 + 0x1A0) + 0xE4))(
         arg0 + *(s16 *)(*(u8 **)(arg0 + 0x1A0) + 0xE0), 0.5f, 0.5f);
     (*(void (**)(u8 *, f32, f32))(*(u8 **)(arg0 + 0x1A0) + 0xB4))(

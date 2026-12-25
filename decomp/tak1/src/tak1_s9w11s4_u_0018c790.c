@@ -19,7 +19,7 @@ struct av1_sub_18c790 {
 
 struct av1_obj_18c790 {
     u8 pad0[0xa4];
-    u8 *fa4;
+    s32 fa4; /* u8 * */
     u8 pada8[0x720];
     s32 f7c8;
     u8 pad7cc[8];
@@ -35,7 +35,7 @@ struct av1_obj_18c790 {
     f32 f7f8;
     f32 f7fc;
     f32 f800;
-    struct av1_sub_18c790 *f804;
+    s32 f804; /* struct av1_sub_18c790 * */
     u8 f808;
     u8 pad809[2];
     u8 f80b[6];
@@ -60,7 +60,7 @@ struct av1_obj_18c790 {
     u8 pad8f2[2];
     u32 f8f4;
     u8 pad8f8[4];
-    struct av1_sub_18c790 *f8fc[3];
+    s32 f8fc[3]; /* struct av1_sub_18c790 * */
 };
 
 struct av1_pkt_18c790 {
@@ -133,12 +133,12 @@ void av1_s9w11s4_0018c790(u8 *arg0, u8 *arg1, s32 arg2) {
         p->f45 = o->f814;
         p->f46 = o->f815;
         p->f47 = o->f816;
-        if (o->f804 != NULL) {
-            p->f2c = o->f804->f160;
+        if (o->f804 != 0) {
+            p->f2c = ((struct av1_sub_18c790 *)PS2_PTR(o->f804))->f160;
         }
         for (i = 0; i < 3; i++) {
-            if (o->f8fc[i] != NULL) {
-                p->f30[i] = o->f8fc[i]->f160;
+            if (o->f8fc[i] != 0) {
+                p->f30[i] = ((struct av1_sub_18c790 *)PS2_PTR(o->f8fc[i]))->f160;
             }
         }
         if (av1_s9w11s4_fn_002a8c08(o->f8f4) != 0) {
@@ -184,13 +184,13 @@ void av1_s9w11s4_0018c790(u8 *arg0, u8 *arg1, s32 arg2) {
         if (p->f96 != 0) {
             av1_s9w11s4_fn_002a8b38(o->f8f4);
         }
-        av1_s9w11s4_fn_002be390(o->fa4, NULL, av1_s9w11s4_g_00424500, (u8 *)(size_t)o->f8f4);
+        av1_s9w11s4_fn_002be390((u8 *)PS2_PTR(o->fa4), NULL, av1_s9w11s4_g_00424500, (u8 *)(size_t)o->f8f4);
         if (p->f2c != 0) {
-            o->f804 = (struct av1_sub_18c790 *)av1_s9w11s4_fn_002b8c28(p->f2c);
+            o->f804 = PS2_ADDR((struct av1_sub_18c790 *)av1_s9w11s4_fn_002b8c28(p->f2c));
         }
         for (i = 0; i < 3; i++) {
             if (p->f30[i] != 0) {
-                o->f8fc[i] = (struct av1_sub_18c790 *)av1_s9w11s4_fn_002b8c28(p->f30[i]);
+                o->f8fc[i] = PS2_ADDR((struct av1_sub_18c790 *)av1_s9w11s4_fn_002b8c28(p->f30[i]));
             }
         }
     }

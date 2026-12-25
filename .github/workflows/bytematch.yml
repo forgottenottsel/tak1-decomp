@@ -83,25 +83,30 @@ jobs:
           )
           PY
 
-      - name: Host C11 Syntax Check
+      - name: Host C11 / C++11 Syntax Check
         run: |
           gcc --version
+          g++ --version
           python3 - <<'PY'
           import concurrent.futures, glob, subprocess, sys
-          files = sorted(glob.glob("decomp/tak1/src/*.c"))
-          if not files:
+          c_files = sorted(glob.glob("decomp/tak1/src/*.c"))
+          cpp_files = sorted(glob.glob("decomp/tak1/src/*.cpp"))
+          if not c_files:
               print("No C files found under decomp/tak1/src/", file=sys.stderr)
               sys.exit(1)
-          def check(path):
+          def check(item):
+              path, is_cpp = item
+              cc = ["g++", "-std=c++11"] if is_cpp else ["gcc", "-std=c11"]
               r = subprocess.run(
-                  ["gcc", "-std=c11", "-fsyntax-only", "-I", "decomp/common", "-I", "decomp/tak1/include", path],
+                  cc + ["-fsyntax-only", "-I", "decomp/common", "-I", "decomp/tak1/include", path],
                   capture_output=True, text=True,
               )
               return path, r.returncode, r.stderr.strip()
+          tasks = [(p, False) for p in c_files] + [(p, True) for p in cpp_files]
           with concurrent.futures.ThreadPoolExecutor() as ex:
-              results = list(ex.map(check, files))
+              results = list(ex.map(check, tasks))
           failed = [x for x in results if x[1] != 0]
-          print(f"Host C11 syntax check: {len(results)} checked, {len(failed)} failed")
+          print(f"Host syntax check: {len(c_files)} C + {len(cpp_files)} C++ checked, {len(failed)} failed")
           for path, _, err in failed[:10]:
               print(f"FAIL: {path}\n{err}", file=sys.stderr)
           sys.exit(1 if failed else 0)

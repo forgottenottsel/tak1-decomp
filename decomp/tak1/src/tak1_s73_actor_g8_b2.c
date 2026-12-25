@@ -1,4 +1,5 @@
 #include "ps2_types.h"
+#include "ps2_vu0_mmi.h"
 
 /* Tak 1 (SLUS-20519) Sprint 7.3 Actor / Camera / AI (-G8 batch 2). */
 
@@ -127,12 +128,12 @@ static inline u8 *av1_s73_off(u8 *base, s32 off) { return (base != NULL) ? (base
 #endif
 
 typedef struct {
-    u8 *ptr;
+    s32 ptr; /* u8 * */
 } Av1S73LuiPtr;
 
 typedef struct {
     u32 f0;
-    void *f4;
+    s32 f4;
     u32 pad[5];
 } Av1S73Entry28;
 
@@ -487,7 +488,7 @@ void av1_s73ac_00169538(void *self, void *a1) {
         char buf[112];
         u8 *sub = (u8 *)av1_s73ac_00136bf0();
         idx = av1_s73ac_00122298(AV1_S73_RD_PTR(sub, 0x218), p);
-        av1_s73ac_003821d0(buf, (const char *)(void *)av1_s73ac_str_003f3bd0, av1_s73ac_arr_003ded38_t[idx].f4);
+        av1_s73ac_003821d0(buf, (const char *)(void *)av1_s73ac_str_003f3bd0, PS2_PTR(av1_s73ac_arr_003ded38_t[idx].f4));
         av1_s73ac_00124220(AV1_S73_OFF(av1_s73ac_g_00421628, 0x5114), buf, 0, 0.0f);
     } else {
         av1_s73ac_00124280(AV1_S73_OFF(av1_s73ac_g_00421628, 0x5114));
